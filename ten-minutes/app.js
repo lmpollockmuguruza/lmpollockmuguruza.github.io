@@ -12,18 +12,24 @@ const INTRO = {
     id: 'intro', rail: 'Before',
     setup(L) { L.prep(Engine.A, 1, { override: () => ['kick'] }); },
     steps: [
-        { big: true, t: 'Ten minutes', s: 'How to DJ, from nothing to your first ten minutes on two decks. One part at a time.', go: 'Begin' },
-        { t: 'Where are you coming from?', s: 'It only changes a few comparisons along the way.',
+        { big: true, t: 'Ten minutes', s: 'Learn how DJs mix, from scratch, one piece at a time.', go: 'Start the lessons',
+          run(L) { const b = L.box('alt'); b.innerHTML = '<button class="link" id="toFree">Or skip ahead and just play</button>'; b.firstChild.addEventListener('click', () => chapter(CH.length - 1)); } },
+        { t: 'Where are you coming from?', s: 'Optional. It tweaks a few comparisons.',
           run(L) {
               const box = L.box('chips');
               const paint = () => box.innerHTML = ORIGINS.map(([k, n]) => `<button class="chip" role="radio" data-o="${k}" aria-checked="${S.origin === k}">${n}</button>`).join('');
               paint();
               box.addEventListener('click', e => { const b = e.target.closest('[data-o]'); if (!b) return; S.origin = S.origin === b.dataset.o ? null : b.dataset.o; save(); paint(); });
           } },
-        { t: 'Headphones, if you have them.', s: `A phone speaker can’t play the bass. On an iPhone, turn silent mode off. To check, tap the ${w('kick', 'kick')} and the ${w('bass', 'bass')}.`, go: 'Start' }
+        { t: 'Headphones help.', s: `Phone speakers can’t play bass. On an iPhone, turn off silent mode. Test: ${w('kick', 'kick')}, ${w('bass', 'bass')}.`, go: 'Start' }
     ]
 };
-const CH = [INTRO, ...LESSONS];
+const FREE = {
+    id: 'free', rail: 'Free play', free: true,
+    setup(L) { const { A, B } = Engine; L.prep(A, 0, {}); L.prep(B, 1, { fader: 0 }); },
+    steps: [{ t: 'The whole board.', s: 'Play with anything. If something sounds off, a tip will show up here.', go: 'Lessons', run(L) { Helper(L); } }]
+};
+const CH = [INTRO, ...LESSONS, FREE];
 const ALL = [...new Set(CH.flatMap(c => c.steps.flatMap(s => s.show || [])))];
 const FROM = { latin: 'From reggaeton', hiphop: 'From hip-hop', pop: 'From pop', rock: 'From rock', house: 'From house', none: 'For anyone' };
 
@@ -76,7 +82,7 @@ function kit() {
         },
         seq(items) {
             const d = K.box('seq');
-            const o = { at: 0, next() { o.at++; paint(); if (o.at >= items.length) K.pass(''); } };
+            const o = { at: 0, next() { o.at++; K.base = Demo.snapshot(); paint(); if (o.at >= items.length) K.pass(''); } };
             const paint = () => { d.innerHTML = `<span class="seq-n">${Math.min(o.at + 1, items.length)} of ${items.length}</span><span class="seq-t">${items[Math.min(o.at, items.length - 1)]}</span><span class="dots">${items.map((_, i) => `<i class="${i < o.at ? 'on' : ''}"></i>`).join('')}</span>`; K.say(''); };
             paint(); return o;
         },
@@ -112,14 +118,14 @@ function kit() {
 
 /* which pieces are on the board at chapter c, step j */
 function keysAt(ci, sj) {
-    if (S.all) return ALL;
+    if (S.all || CH[ci].free) return ALL;
     const k = [];
     CH.forEach((C, i) => C.steps.forEach((st, n) => { if (i < ci || (i === ci && n <= sj)) k.push(...(st.show || [])); }));
     return k;
 }
 function earsAt(ci) {
     Board.heard.clear();
-    if (S.all || ci > 2) Engine.STEMS.forEach(k => Board.heard.add(k)); else if (ci === 2) Board.heard.add('kick');
+    if (S.all || ci > 2 || CH[ci].free) Engine.STEMS.forEach(k => Board.heard.add(k)); else if (ci === 2) Board.heard.add('kick');
     Board.paintDeck(Engine.A); Board.paintDeck(Engine.B);
 }
 
@@ -143,12 +149,13 @@ function step(sj) {
     const cap = $('#cap'); cap.classList.remove('in'); void cap.offsetWidth; cap.classList.add('in');
     cap.classList.toggle('big', !!(C.steps[sj] && C.steps[sj].big));
     cap.classList.toggle('fin', sj >= n);
+    cap.classList.toggle('free', !!C.free); cap.classList.remove('tipping');
 
-    $('#kNum').textContent = c ? `${C.rail}, lesson ${c} of ${LESSONS.length}` : '';
-    $('#pips').innerHTML = c ? Array.from({ length: n + 1 }, (_, i) => `<i class="${i < sj ? 'on' : i === sj ? 'now' : ''}"></i>`).join('') : '';
-    $('#wNum').textContent = c ? String(c) : ''; $('#wName').textContent = c ? C.rail : 'Lessons';
+    $('#kNum').textContent = C.free ? 'Free play' : c ? `${C.rail}, lesson ${c} of ${LESSONS.length}` : '';
+    $('#pips').innerHTML = c && !C.free ? Array.from({ length: n + 1 }, (_, i) => `<i class="${i < sj ? 'on' : i === sj ? 'now' : ''}"></i>`).join('') : '';
+    $('#wNum').textContent = c && !C.free ? String(c) : ''; $('#wName').textContent = c ? C.rail : 'Lessons';
     $('#back').hidden = sj === 0;
-    $('#again').hidden = c === 0;
+    $('#again').hidden = c === 0 || !!C.free;
     const bridge = sj === 0 && S.origin && C.bridge && C.bridge[S.origin];
     $('#capB').hidden = !bridge; if (bridge) $('#capB').innerHTML = `<b>${FROM[S.origin]}</b> ${bridge}`;
 
@@ -161,7 +168,7 @@ function step(sj) {
         $('#capT').textContent = L.line || C.done;
         const nx = CH[c + 1];
         $('#capS').textContent = nx ? `Next: ${nx.rail.toLowerCase()}.` : 'That’s the course. There’s more out there.';
-        $('#goWord').textContent = nx ? 'Next lesson' : 'Where to go next';
+        $('#goWord').textContent = nx ? (nx.free ? 'Keep playing' : 'Next lesson') : 'Where to go next';
         progress(); menu();
         return;
     }
@@ -177,6 +184,7 @@ function step(sj) {
         go.disabled = !before; $('#skip').hidden = before;
         st.task(L);
     }
+    L.base = Demo.snapshot();
     /* show me: the first time here it plays by itself, unless demos are off */
     const key = C.id + ':' + sj;
     if (DEMOS[key]) {
@@ -190,7 +198,7 @@ async function demo() {
     S.seen.add(key); save();
     const cap = $('#cap'); cap.classList.add('demo'); $('#demoSay').textContent = 'Watch.';
     Board.focus(null);
-    const done = await Demo.play(script, L);
+    const done = await Demo.play(script, L, L.base);
     if (CH[c].id + ':' + j !== key) return;
     cap.classList.remove('demo');
     const st = CH[c].steps[j]; if (st && st.focus) Board.focus(st.focus[0], st.focus[1], st.focus[2]);
@@ -202,6 +210,7 @@ let resuming = false;
 function advance() {
     if (resuming) { resuming = false; chapter(c); return; }
     const C = CH[c];
+    if (C.free) { sheet('#menu'); return; }
     if (c === 0 && j >= C.steps.length - 1) { chapter(1); return; }
     if (j >= C.steps.length) { if (CH[c + 1]) chapter(c + 1); else sheet('#after'); return; }
     step(j + 1);
@@ -244,7 +253,7 @@ document.addEventListener('DOMContentLoaded', () => {
     $$('.sheet').forEach(s => s.addEventListener('click', e => { if (e.target === s || e.target.closest('[data-close]')) sheet(null); }));
     document.addEventListener('keydown', e => { if (e.key === 'Escape') sheet(null); });
     $('#lessons').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (b) { sheet(null); chapter(+b.dataset.c); } });
-    $('#openAll').addEventListener('click', () => { S.all = true; save(); sheet(null); chapter(CH.length - 1); toast('The whole board is out. Lesson ten is free play.'); });
+    $('#openAll').addEventListener('click', () => { sheet(null); chapter(CH.length - 1); });
     $('#showMe').addEventListener('click', demo);
     $('#demoSkip').addEventListener('click', () => Demo.stop());
     $('#stage').addEventListener('pointerdown', e => { if (e.isTrusted && Demo.running()) Demo.stop(); }, true);
@@ -280,9 +289,9 @@ document.addEventListener('DOMContentLoaded', () => {
         Board.setOpen(keysAt(c, -1), false); menu();
         $('#cap').classList.add('in');
         $('#kNum').textContent = ''; $('#capT').textContent = 'Welcome back.';
-        $('#capS').textContent = `You were on lesson ${c}, ${CH[c].rail.toLowerCase()}.`;
+        $('#capS').textContent = CH[c].free ? 'You were on the free board.' : `You were on lesson ${c}, ${CH[c].rail.toLowerCase()}.`;
         $('#goWord').textContent = 'Carry on'; $('#back').hidden = true; $('#again').hidden = true; $('#skip').hidden = true;
-        $('#wNum').textContent = String(c); $('#wName').textContent = CH[c].rail;
+        $('#wNum').textContent = CH[c].free ? '' : String(c); $('#wName').textContent = CH[c].rail;
         resuming = true;
     } else chapter(0);
 });

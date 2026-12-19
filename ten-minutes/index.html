@@ -18,7 +18,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=EB+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=3">
+    <link rel="stylesheet" href="styles.css?v=4">
     <script src="../palette.js"></script>
     <script src="../lpm-mark.js" defer></script>
     <script src="../cursor-trace.js" defer></script>
@@ -71,7 +71,7 @@
             <ol class="lessons" id="lessons"></ol>
             <div class="sheet-acts">
                 <button class="util" id="demoToggle"></button>
-                <button class="util" id="openAll">Free play, with the whole board</button>
+                <button class="util" id="openAll">Just play: the whole board</button>
                 <button class="util" id="showAfter">Where to go next</button>
                 <button class="util" id="restart">Start everything over</button>
             </div>
@@ -103,10 +103,11 @@
 
     <script src="engine.js?v=2"></script>
     <script src="board.js?v=2"></script>
-    <script src="lessons.js?v=2"></script>
-    <script src="demo.js?v=3"></script>
-    <script src="demos.js?v=3"></script>
-    <script src="app.js?v=3"></script>
+    <script src="lessons.js?v=4"></script>
+    <script src="demo.js?v=4"></script>
+    <script src="demos.js?v=4"></script>
+    <script src="helper.js?v=4"></script>
+    <script src="app.js?v=4"></script>
 <script>(function(){if(!('highlights' in CSS)||typeof Highlight!=='function')return;var iOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);if(!iOS)return;document.addEventListener('selectionchange',function(){var s=document.getSelection();if(!s||s.isCollapsed||!s.rangeCount){CSS.highlights.delete('selmirror');return}var h=new Highlight();for(var i=0;i<s.rangeCount;i++)h.add(s.getRangeAt(i));CSS.highlights.set('selmirror',h)})})();</script>
 </body>
 </html>

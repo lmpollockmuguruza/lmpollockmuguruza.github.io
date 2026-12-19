@@ -167,7 +167,7 @@ em { font-family: var(--serif); font-style: italic; font-size: 1.08em; }
 /* once the mixer fills, everything tightens to fit one screen */
 .board.dense { gap: 18px 26px; }
 .dense .deck { width: 250px; gap: 11px; }
-.dense .platter { width: 172px; }
+.dense .platter { --pl: 172px; }
 .dense .tempo-fader { height: 140px; }
 .dense .fader.v.chan-fader { height: 112px; }
 .dense .mixer { gap: 14px; padding: 14px 18px; }
@@ -195,9 +195,9 @@ em { font-family: var(--serif); font-style: italic; font-size: 1.08em; }
 .map-h { position: absolute; top: -3px; bottom: -3px; left: 0; width: 2px; margin-left: -1px; border-radius: 1px; background: var(--burgundy); }
 
 .d-mid { display: flex; align-items: center; gap: 16px; }
-.platter { position: relative; width: 210px; aspect-ratio: 1; flex: none; border-radius: 50%; padding: 7%; background: var(--cap); box-shadow: var(--cap-shadow); touch-action: none; }
+.platter { position: relative; --pl: 210px; width: var(--pl); height: var(--pl); min-width: var(--pl); min-height: var(--pl); flex: none; border-radius: 50%; padding: calc(var(--pl) * 0.07); background: var(--cap); box-shadow: var(--cap-shadow); touch-action: none; }
 .platter.held { cursor: grabbing; }
-.disc { position: relative; width: 100%; height: 100%; border-radius: 50%; will-change: transform;
+.disc { position: relative; width: 100%; height: 100%; aspect-ratio: 1; border-radius: 50%; will-change: transform;
     background: radial-gradient(circle, transparent 0 30%, var(--groove) 30.5% 31%, transparent 31.5%), repeating-radial-gradient(circle, var(--vinyl) 0 2px, #1f1c19 2px 2.6px, var(--vinyl) 2.6px 4px);
     box-shadow: inset 0 0 0 1px rgba(0,0,0,0.4), inset 0 0 22px rgba(0,0,0,0.5); }
 .disc::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 20deg, transparent 0 40deg, rgba(255,255,255,0.07) 60deg, transparent 90deg 220deg, rgba(255,255,255,0.05) 240deg, transparent 270deg); }
@@ -335,7 +335,7 @@ em { font-family: var(--serif); font-style: italic; font-size: 1.08em; }
 .board.denser { gap: 12px 26px; }
 .denser .ph-read { min-height: 1.3em; margin-top: 6px; }
 .denser .mixer { gap: 11px; padding: 12px 16px; }
-.denser .platter { width: 150px; }
+.denser .platter { --pl: 150px; }
 .denser .tempo-fader { height: 120px; }
 .denser .fader.v.chan-fader { height: 92px; }
 .denser .knob { width: 30px; height: 30px; }
@@ -367,6 +367,23 @@ em { font-family: var(--serif); font-style: italic; font-size: 1.08em; }
 @keyframes breathe { 50% { box-shadow: 0 0 0 6px var(--burgundy-wash); } }
 .show-me { color: var(--burgundy); }
 .show-me svg { fill: none; stroke: currentColor; stroke-width: 1.6; }
+
+/* the helper's tip, and the quiet way out of the intro */
+.tip { max-width: 520px; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 14px 18px; border-radius: 20px; background: var(--bg-card); box-shadow: inset 0 0 0 1px var(--border-hover); }
+.tip.in { animation: rise 0.5s var(--spring) both; }
+.tip p { font-size: 0.98rem; color: var(--ink); line-height: 1.4; }
+.tip-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.tip .chip { min-height: 36px; padding: 0.35rem 0.9rem; font-size: 0.85rem; }
+.tip .chip:first-child { background: var(--ink); color: var(--bg); box-shadow: none; }
+.tip .chip.quiet:first-child { background: var(--bg-card); color: var(--ink-soft); box-shadow: inset 0 0 0 1px var(--border-subtle); }
+.alt { display: flex; justify-content: center; }
+.link { border: 0; background: none; cursor: pointer; font-size: 0.92rem; color: var(--ink-muted); text-decoration: underline; text-decoration-color: var(--border-hover); text-underline-offset: 4px; transition: color var(--t); }
+.link:hover { color: var(--burgundy); }
+
+.cap.free .cap-k { display: none; }
+.cap.free .cap-t { font-size: 1.2rem; }
+.cap.tipping .cap-s { display: none; }
+.cap.tipping .cap-x { margin-top: 0.6rem; }
 
 /* ═══════════════ TYPE: small words in DM Sans, figures tabular ═══════════════ */
 .cap-k, .k-lab, .strip-id, .xf, .tempo-read, .ph-read, .bpm, .cr i, .crate-list i, .lessons .n, .sheet-h, .seq-n, .clock, .where #wNum, .d-id, .disc-label { font-variant-numeric: tabular-nums; letter-spacing: 0; }
@@ -403,7 +420,7 @@ em { font-family: var(--serif); font-style: italic; font-size: 1.08em; }
     .cap.big .cap-t { font-size: 3rem; }
     .topbar { background: var(--bg-glass-strong); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
     .back-link span { display: none; }
-    .platter { width: 180px; }
+    .platter { --pl: 180px; }
     .pad { width: 80px; height: 80px; }
     .nb { padding: 0 0.55rem; }
     .crate-list li, .list li { grid-template-columns: minmax(0, 1fr); gap: 0.15rem; }

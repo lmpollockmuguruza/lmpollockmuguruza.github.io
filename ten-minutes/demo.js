@@ -119,9 +119,20 @@ const Demo = (() => {
     }
     function hideHands() { hands.forEach(h => h && h.el.classList.remove('on', 'down')); }
 
-    async function play(script, L) {
+    /* put the board back to how the step began, so a replay starts in the right place */
+    function rewind(s) {
+        restoring = true;
+        try {
+            Object.keys(s.ctl).forEach(k => { if (Board.ctl[k] && Math.abs(Board.ctl[k].value - s.ctl[k]) > 1e-6) Board.setControl(k, s.ctl[k]); });
+            s.decks.forEach(({ D, playing }) => { D.nudge = 0; if (!playing && D.playing) D.toCue(); else if (playing && !D.playing) D.play(); });
+        } finally { restoring = false; }
+    }
+
+    async function play(script, L, base) {
         stop();
-        const tok = run = { touched: new Set(), started: new Set() }, snap = snapshot();
+        const snap = base || snapshot();
+        if (base) rewind(base);
+        const tok = run = { touched: new Set(), started: new Set() };
         document.body.classList.add('demoing');
         let done = false;
         try { await script(make(tok), L); done = true; }
@@ -137,5 +148,5 @@ const Demo = (() => {
     }
     function stop() { run = null; }
 
-    return { play, stop, busy: () => !!run || restoring, running: () => !!run };
+    return { snapshot, play, stop, busy: () => !!run || restoring, running: () => !!run };
 })();

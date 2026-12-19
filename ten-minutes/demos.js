@@ -20,13 +20,13 @@ async function nextOne(d, lead) {
 }
 
 const tempo = async d => {
-    d.say('B’s tempo fader goes up until the two numbers match.');
+    d.say('B’s tempo goes up until the numbers match.');
     await d.zoom('#deck-b', 1.35);
     const t = matchValue(), v = Board.ctl['tmp-b'].value;
     await d.drag(0, 'tmp-b', t + (t - v) * 0.15, 1800);
     d.say('A touch too far. Back a little…');
     await d.drag(0, 'tmp-b', t, 900);
-    d.say('Same number on both decks. Now the kicks drift slowly instead of galloping.');
+    d.say('Matched. The kicks stop clashing.');
     await d.wait(2600); await d.unzoom();
 };
 
@@ -35,7 +35,7 @@ const onTheOne = async d => {
     if (!Engine.A.playing) await d.click(0, '#deck-a .t-play');
     if (B.playing) B.toCue();
     await nextOne(d, 5200);
-    d.say('Watch A’s bars fill up towards eight.');
+    d.say('Watch A’s bars count to eight.');
     await d.zoom('#deck-a .count', 2.4);
     await d.until(() => d.msToOne() < 2600, 16000);
     d.say('Eight is glowing. Get ready…');
@@ -43,7 +43,7 @@ const onTheOne = async d => {
     await d.to(0, '#deck-b .t-play', 700);
     await d.wait(Math.max(0, d.msToOne() - 40));
     await d.tap(0); document.querySelector('#deck-b .t-play').click();
-    d.say('On the one. Both records turn their corners together now.');
+    d.say('On the one.');
     await d.wait(3200);
 };
 
@@ -62,15 +62,15 @@ const DEMOS = {
     'tempo:1': async d => { await bothPlaying(d); await tempo(d); },
     'tempo:2': Object.assign(async d => {
         await bothPlaying(d);
-        d.say('Hold the arrow and watch the dot drift into the middle.');
+        d.say('Hold the arrow until the dot is in the middle.');
         const p = Engine.phase();
         await d.hold(0, p && p.ms < 0 ? '#deck-b .n-slow' : '#deck-b .n-fast', () => { const q = Engine.phase(); return q && Math.abs(q.ms) < 8; });
-        d.say('In step: one kick, not two. Let go.');
+        d.say('In step. Let go.');
         await d.wait(2600);
     }, { after: () => { if (Engine.B.playing) Engine.B.next += 0.09; } }),
     'one:1': onTheOne,
     'faders:1': async d => {
-        d.say('Slowly, over about four bars, like a light coming up.');
+        d.say('Slowly, over about four bars.');
         await d.zoom('.strips', 1.6);
         await d.drag(0, 'vol-b', 1, barsMs(4));
         d.say('Both records are in the room now.');
@@ -80,7 +80,7 @@ const DEMOS = {
     'colour:0': async d => {
         await d.zoom('#flt-a', 2.4);
         d.say('Left: underwater.'); await d.drag(0, 'flt-a', -0.85, 1500); await d.wait(1700);
-        d.say('Right: thin, all rattle.'); await d.drag(0, 'flt-a', 0.85, 2000); await d.wait(1700);
+        d.say('Right: thin.'); await d.drag(0, 'flt-a', 0.85, 2000); await d.wait(1700);
         d.say('And home.'); await d.drag(0, 'flt-a', 0, 900); await d.unzoom();
     },
     'colour:1': async d => {
@@ -104,7 +104,7 @@ const DEMOS = {
             if (Engine.B.eq.low > -0.6) { await d.zoom('.strips', 1.6); await d.drag(1, 'eql-b', -1, 700); await d.unzoom(); }
             return swap(d);
         }
-        d.say('A’s fader down. The room is B’s.');
+        d.say('A’s fader down. Done.');
         await d.zoom('.strips', 1.6); await d.drag(0, 'vol-a', 0, 3000); await d.wait(1200); return d.unzoom();
     }
 };
