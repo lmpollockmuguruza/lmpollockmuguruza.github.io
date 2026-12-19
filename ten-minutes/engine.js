@@ -202,6 +202,8 @@ const Engine = (() => {
         play() {
             boot(); ctx.resume();
             if (this.playing || !this.track) return;
+            /* a record that has run out starts again from the top */
+            if (this.step >= (this.limit || this.track.bars * 16) - 1) this.step = 0;
             const now = ctx.currentTime, o = this === A ? B : this === B ? A : null;
             let at = now + 0.05, otherStep = null;
             /* Quantise: land on the other record's beat grid */
@@ -284,6 +286,20 @@ const Engine = (() => {
         emit('start', D, { at: D.next, step: D.step, otherStep: x });
     }
 
+    /* Join the other record right now, already in step and on its phrase, so there's no wait */
+    function joinNow(D, phraseOffset = 2) {
+        boot(); ctx.resume();
+        const O = D === A ? B : A;
+        if (!D.track) return;
+        if (!O.playing || !O.track) { D.play(); return; }
+        if (D.playing) D.stop();
+        D.rate = O.shown / D.track.bpm;
+        const t = O.next, st = O.step;
+        D.step = Math.min(D.track.bars * 16 - 256, phraseOffset * 128) + (((st % 128) + 128) % 128);
+        D.next = D.startAt = t; D.playing = true;
+        emit('start', D, { at: t, step: D.step, otherStep: st });
+    }
+
     const now = () => ctx ? ctx.currentTime : 0;
     const latency = () => ctx ? (ctx.outputLatency || ctx.baseLatency || 0) : 0;
     /* turn an event's timeStamp into audio-clock time */
@@ -298,5 +314,5 @@ const Engine = (() => {
 
     const resume = () => ctx && ctx.state !== 'running' && ctx.resume();
 
-    return { resume, STEMS, NAMES, TRACKS, A, B, P, boot, preview, previewing, stopPreview, phase, sync, startOnPhrase, on, now, latency, clock, ready: () => !!ctx };
+    return { joinNow, resume, STEMS, NAMES, TRACKS, A, B, P, boot, preview, previewing, stopPreview, phase, sync, startOnPhrase, on, now, latency, clock, ready: () => !!ctx };
 })();
