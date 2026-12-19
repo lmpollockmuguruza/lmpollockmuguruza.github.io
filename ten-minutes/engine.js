@@ -202,6 +202,8 @@ const Engine = (() => {
         play() {
             boot(); ctx.resume();
             if (this.playing || !this.track) return;
+            /* a record that has run out starts again from the top */
+            if (this.step >= (this.limit || this.track.bars * 16) - 1) this.step = 0;
             const now = ctx.currentTime, o = this === A ? B : this === B ? A : null;
             let at = now + 0.05, otherStep = null;
             /* Quantise: land on the other record's beat grid */
