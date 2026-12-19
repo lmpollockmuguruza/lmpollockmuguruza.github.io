@@ -74,7 +74,12 @@ const Board = (() => {
                 input: v => { D.fader = v; D.apply(); emit('input', 'vol-' + s, v, D); } });
             control($('#tmp-' + s), { kind: 'v', label: `Deck ${D.id} tempo`, min: -1, max: 1, value: 0, def: 0, bipolar: true, fine: 0.35, step: 0.005,
                 fmt: v => D.track ? (D.track.bpm * (1 + v * 0.08)).toFixed(1) + ' BPM' : '',
-                input: v => { D.rate = 1 + v * 0.08; emit('input', 'tmp-' + s, v, D); } });
+                input: v => {
+                    /* a soft detent: within a hair of the other record, the speeds lock */
+                    const O = D === A ? B : A; let r = 1 + v * 0.08;
+                    if (O.track && D.track && Math.abs(D.track.bpm * r - O.shown) < 0.15) r = O.shown / D.track.bpm;
+                    D.rate = r; emit('input', 'tmp-' + s, v, D);
+                } });
 
             const deck = $('#deck-' + s);
             $('.t-play', deck).addEventListener('click', () => { D.playing ? D.stop() : D.play(); emit('press', 'play-' + s, D); });

@@ -357,7 +357,7 @@ const LESSONS = [
           task(L) {
               const { A, B } = Engine;
               if (!A.playing) A.play();
-              const seq = L.seq(['Match B’s tempo to A’s.', 'Start B on the one.', 'Bring B up, its low turned down.', 'Swap the basslines on a phrase.', 'Take A out.']);
+              const seq = L.state.seq = L.seq(['Match B’s tempo to A’s.', 'Start B on the one.', 'Bring B up, its low turned down.', 'Swap the basslines on a phrase.', 'Take A out.']);
               const watch = swapWatch(r => { if (seq.at === 3) { L.line = r.clean ? null : 'That’s a mix, a little rough at the swap, which is how everyone’s first one sounds.'; seq.next(); } });
               L.on('frame', () => { if (seq.at === 0 && Math.abs(B.shown - A.shown) < 0.05) seq.next(); });
               L.on('start', (D, info) => {

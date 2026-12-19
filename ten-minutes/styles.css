@@ -344,6 +344,30 @@ em { font-family: var(--serif); font-style: italic; font-size: 1.08em; }
 .denser .stems { max-width: 290px; }
 .denser .deck { width: 280px; }
 
+/* ═══════════════ SHOW ME: the ghost hand ═══════════════ */
+.ghost { position: fixed; left: 0; top: 0; z-index: 260; width: 34px; height: 34px; pointer-events: none; opacity: 0; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.28)); }
+.ghost.on { opacity: 1; }
+.ghost svg { width: 100%; height: 100%; overflow: visible; }
+.g-arrow { fill: var(--bg); stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; transform-origin: 6px 4px; transition: transform 0.18s var(--spring); }
+.g-dot { fill: var(--burgundy); transform-origin: 24.5px 7.5px; transition: transform 0.25s var(--spring); }
+.g-ring { fill: none; stroke: var(--burgundy); stroke-width: 1.5; opacity: 0; transform-origin: 6px 4px; }
+.ghost.down .g-arrow { transform: scale(0.86); }
+.ghost.down .g-dot { transform: scale(1.35); }
+.ghost.tap .g-ring { animation: gring 0.6s ease-out; }
+@keyframes gring { from { opacity: 0.95; transform: scale(0.3); } to { opacity: 0; transform: scale(2.6); } }
+.demoing .spot { opacity: 0 !important; }
+.demoing .stage { overflow: hidden; }
+.demoing { overflow-x: clip; }
+.board { transition: transform 0.9s var(--spring); }
+
+.demo-bar { display: none; align-items: center; justify-content: center; gap: 12px; min-height: 46px; margin-top: 0.9rem; font-size: 0.95rem; color: var(--ink-soft); }
+.cap.demo .demo-bar { display: flex; }
+.cap.demo .cap-nav, .cap.demo .cap-x, .cap.demo .cap-say { display: none; }
+.demo-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--burgundy); animation: breathe 1.4s ease-in-out infinite; }
+@keyframes breathe { 50% { box-shadow: 0 0 0 6px var(--burgundy-wash); } }
+.show-me { color: var(--burgundy); }
+.show-me svg { fill: none; stroke: currentColor; stroke-width: 1.6; }
+
 /* ═══════════════ TYPE: small words in DM Sans, figures tabular ═══════════════ */
 .cap-k, .k-lab, .strip-id, .xf, .tempo-read, .ph-read, .bpm, .cr i, .crate-list i, .lessons .n, .sheet-h, .seq-n, .clock, .where #wNum, .d-id, .disc-label { font-variant-numeric: tabular-nums; letter-spacing: 0; }
 .cap-k { font-family: var(--serif); font-style: italic; font-size: 1.02rem; color: var(--ink-faint); }

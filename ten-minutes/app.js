@@ -31,9 +31,9 @@ const FROM = { latin: 'From reggaeton', hiphop: 'From hip-hop', pop: 'From pop',
 const S = (() => {
     let s = {};
     try { s = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
-    return { cur: Math.min(CH.length - 1, s.cur | 0), done: new Set(s.done || []), origin: s.origin || null, all: !!s.all, passed: new Set(s.passed || []) };
+    return { cur: Math.min(CH.length - 1, s.cur | 0), done: new Set(s.done || []), origin: s.origin || null, all: !!s.all, passed: new Set(s.passed || []), demos: s.demos !== false, seen: new Set(s.seen || []) };
 })();
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ cur: S.cur, done: [...S.done], origin: S.origin, all: S.all, passed: [...S.passed] })); } catch (e) {} };
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ cur: S.cur, done: [...S.done], origin: S.origin, all: S.all, passed: [...S.passed], demos: S.demos, seen: [...S.seen] })); } catch (e) {} };
 
 /* ─── Theme, as on the rest of the site ─── */
 (function () {
@@ -52,7 +52,7 @@ function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.ad
 
 /* ─── The kit each chapter and step gets ─── */
 let c = 0, j = 0, L = null;
-const fire = (e, ...a) => L && (L.handlers[e] || []).forEach(fn => fn(...a));
+const fire = (e, ...a) => L && !Demo.busy() && (L.handlers[e] || []).forEach(fn => fn(...a));
 
 function kit() {
     const x = $('#capX'), sideOf = D => D === Engine.A ? 'a' : 'b';
@@ -124,6 +124,7 @@ function earsAt(ci) {
 }
 
 function chapter(ci, sj = 0) {
+    Demo.stop();
     Engine.stopPreview();
     c = ci; S.cur = ci; save();
     earsAt(ci);
@@ -136,6 +137,7 @@ function chapter(ci, sj = 0) {
 
 function step(sj) {
     const C = CH[c], n = C.steps.length;
+    Demo.stop(); clearTimeout(step.auto); $('#cap').classList.remove('demo'); $('#showMe').hidden = true;
     j = sj; L.handlers = {}; L.padFn = null;
     $('#capX').innerHTML = ''; L.say(''); L.row = (() => { let r = null; return () => r || (r = L.box('row')); })();
     const cap = $('#cap'); cap.classList.remove('in'); void cap.offsetWidth; cap.classList.add('in');
@@ -175,7 +177,26 @@ function step(sj) {
         go.disabled = !before; $('#skip').hidden = before;
         st.task(L);
     }
+    /* show me: the first time here it plays by itself, unless demos are off */
+    const key = C.id + ':' + sj;
+    if (DEMOS[key]) {
+        $('#showMe').hidden = false;
+        if (S.demos && !S.seen.has(key)) step.auto = setTimeout(() => { if (CH[c].id + ':' + j === key) demo(); }, 1100);
+    }
 }
+
+async function demo() {
+    const key = CH[c].id + ':' + j, script = DEMOS[key]; if (!script) return;
+    S.seen.add(key); save();
+    const cap = $('#cap'); cap.classList.add('demo'); $('#demoSay').textContent = 'Watch.';
+    Board.focus(null);
+    const done = await Demo.play(script, L);
+    if (CH[c].id + ':' + j !== key) return;
+    cap.classList.remove('demo');
+    const st = CH[c].steps[j]; if (st && st.focus) Board.focus(st.focus[0], st.focus[1], st.focus[2]);
+    if (done) L.say('Your turn.');
+}
+const demoWord = () => { $('#demoToggle').textContent = S.demos ? 'Show-me demos: on' : 'Show-me demos: off'; };
 
 let resuming = false;
 function advance() {
@@ -224,6 +245,11 @@ document.addEventListener('DOMContentLoaded', () => {
     document.addEventListener('keydown', e => { if (e.key === 'Escape') sheet(null); });
     $('#lessons').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (b) { sheet(null); chapter(+b.dataset.c); } });
     $('#openAll').addEventListener('click', () => { S.all = true; save(); sheet(null); chapter(CH.length - 1); toast('The whole board is out. Lesson ten is free play.'); });
+    $('#showMe').addEventListener('click', demo);
+    $('#demoSkip').addEventListener('click', () => Demo.stop());
+    $('#stage').addEventListener('pointerdown', e => { if (e.isTrusted && Demo.running()) Demo.stop(); }, true);
+    demoWord();
+    $('#demoToggle').addEventListener('click', () => { S.demos = !S.demos; save(); demoWord(); toast(S.demos ? 'Demos will play the first time you reach a tricky step.' : 'Demos off. “Show me” is still there when you want one.'); });
     $('#showAfter').addEventListener('click', () => sheet('#after'));
     $('#restart').addEventListener('click', e => {
         const b = e.currentTarget;
