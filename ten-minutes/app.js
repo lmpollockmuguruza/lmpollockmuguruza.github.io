@@ -202,7 +202,9 @@ async function demo() {
     if (CH[c].id + ':' + j !== key) return;
     cap.classList.remove('demo');
     const st = CH[c].steps[j]; if (st && st.focus) Board.focus(st.focus[0], st.focus[1], st.focus[2]);
-    if (done) L.say('Your turn.');
+    /* let the lesson see the board as it really is now, not as it was before the demo */
+    Object.keys(Board.ctl).forEach(k => fire('input', k, Board.ctl[k].value));
+    L.say('Your turn.');
 }
 const demoWord = () => { $('#demoToggle').textContent = S.demos ? 'Show-me demos: on' : 'Show-me demos: off'; };
 

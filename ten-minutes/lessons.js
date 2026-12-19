@@ -42,7 +42,8 @@ function lineUp(L, o = {}) {
     if (!B.track) L.prep(B, 2, {});
     B.override = null; B.muted.clear();
     const ph = Engine.phase();
-    if (!B.playing || !ph || !ph.phrased || Math.abs(ph.ms) > 25 || Math.abs(ph.bpm) > 0.05) { B.toCue(); B.cue = 0; B.step = 0; Engine.startOnPhrase(B); }
+    const waiting = B.playing && (B.startAt || 0) > Engine.now() + 0.3;
+    if (!B.playing || waiting || !ph || !ph.phrased || Math.abs(ph.ms) > 25 || Math.abs(ph.bpm) > 0.05) Engine.joinNow(B);
     Board.tempoTo(B); Board.paintDeck(B);
     L.mix(o);
 }
