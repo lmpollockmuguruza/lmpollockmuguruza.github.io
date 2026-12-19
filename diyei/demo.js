@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════
-   Ten minutes — show me
+   Diyéi — show me
    A ghost hand: an outlined cursor with the accent dot,
    the same L-and-dot idea as the mark. It zooms in on the
    part that matters, does the move for real, puts the board

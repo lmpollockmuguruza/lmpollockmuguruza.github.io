@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════
-   Ten minutes — the demonstrations
+   Diyéi — the demonstrations
    One per step that is hard to describe in words. Keyed
    "lesson:step". Each one does the move for real; the board
    is put back afterwards, so the reader does it next.
