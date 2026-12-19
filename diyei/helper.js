@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════
-   Ten minutes — the helper
+   Diyéi — the helper
    On the free board (and in the ten-minute set) it watches
    what's happening and, when something's off for a few
    seconds, offers one short tip: what's wrong, which control

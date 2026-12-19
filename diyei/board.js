@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════
-   Ten minutes — the board
+   Diyéi — the board
    It assembles itself. At first there is one record; each
    control arrives when it is introduced, and what is
    already there moves aside to make room.
@@ -238,7 +238,7 @@ const Board = (() => {
     function paintStems(D) {
         const s = D === A ? 'a' : 'b', T = D.track;
         $(`#deck-${s} .stems`).innerHTML = (T ? T.stems : STEMS).filter(k => heard.has(k)).map(k =>
-            `<button data-stem="${k}" aria-pressed="${!D.muted.has(k)}"><i></i>${k === 'clap' && T && T.voice && T.voice.clap ? 'Dembow' : NAMES[k]}</button>`).join('');
+            `<button data-stem="${k}" aria-pressed="${!D.muted.has(k)}"><i></i>${(T && T.names && T.names[k]) || NAMES[k]}</button>`).join('');
     }
     const tempoTo = D => { const s = D === A ? 'a' : 'b'; if (ctl['tmp-' + s]) ctl['tmp-' + s].set((D.rate - 1) / 0.08, true); };
     function paintPlay(D) {

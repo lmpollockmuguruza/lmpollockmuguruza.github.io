@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="color-scheme" content="light dark">
+    <title>Diyéi — learn to DJ, by ear</title>
+    <meta name="claude:search" content="Diyéi, an interactive DJ lesson in the browser: ten short lessons from finding the kick to playing a ten-minute tech house set on two synthesised decks. One sentence at a time, the reader taps along, names the parts of a record, counts phrases, beatmatches, swaps basslines and mixes, while the board assembles itself piece by piece. Also: DJ trainer, learn to mix, beatmatching tutorial.">
+    <meta name="description" content="How to DJ, from nothing to your first ten minutes on two decks. A board that assembles itself, one part at a time.">
+    <meta property="og:title" content="Diyéi">
+    <meta property="og:description" content="From nothing to your first ten minutes on two decks. Learned by ear, one part at a time.">
+    <meta property="og:type" content="website">
+
+    <link rel="icon" href="../favicon.ico" sizes="32x32">
+    <link rel="icon" href="../lpm-favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=EB+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=5">
+    <script src="../palette.js"></script>
+    <script src="../lpm-mark.js" defer></script>
+    <script src="../cursor-trace.js" defer></script>
+    <script src="../re-ink.js" defer></script>
+</head>
+<body>
+    <div class="progress" aria-hidden="true"><div class="progress-bar" id="bar"></div></div>
+
+    <nav class="topbar">
+        <a href="../" class="back-link">
+            <svg viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+            <lpm-mark class="brandmark" trigger="a" aria-hidden="true" weight="9"></lpm-mark>
+            <span class="reink">lucas</span>
+        </a>
+        <button class="where" id="where" aria-haspopup="dialog"><span id="wNum"></span><span id="wName">Lessons</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+            <svg class="icon-moon" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"/></svg>
+        </button>
+    </nav>
+
+    <main class="app">
+        <section class="stage" id="stage" aria-label="The board"><div class="board" id="board"></div></section>
+
+        <section class="cap" id="cap" aria-live="polite">
+            <p class="cap-k"><span id="kNum"></span><span class="pips" id="pips"></span></p>
+            <h1 class="cap-t" id="capT"></h1>
+            <p class="cap-s" id="capS"></p>
+            <div class="cap-x" id="capX"></div>
+            <p class="cap-say" id="capSay"></p>
+            <p class="cap-b" id="capB" hidden></p>
+            <div class="demo-bar" id="demoBar"><span class="demo-dot" aria-hidden="true"></span><span id="demoSay">Watch.</span><button class="nb" id="demoSkip">Skip</button></div>
+            <nav class="cap-nav">
+                <button class="nb" id="back">Back</button>
+                <button class="nb" id="again" title="Start this lesson again"><svg viewBox="0 0 24 24"><path d="M4 4v6h6"/><path d="M5.5 15a7 7 0 1 0 1.6-7.3L4 10"/></svg>Again</button>
+                <span class="sp"></span>
+                <button class="nb show-me" id="showMe" hidden><svg viewBox="0 0 24 24"><path d="M5 3.5l13 7.3-5.6 1.3 3.2 6.6-2.4 1.1-3.1-6.6-4.6 3.5z"/></svg>Show me</button>
+                <button class="nb" id="skip">Skip</button>
+                <button class="go" id="go"><span id="goWord">Continue</span><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg></button>
+            </nav>
+        </section>
+    </main>
+
+    <div class="spot" id="spot" aria-hidden="true"><span></span></div>
+
+    <!-- Lessons -->
+    <div class="sheet" id="menu" hidden role="dialog" aria-modal="true" aria-label="Lessons">
+        <div class="sheet-in">
+            <div class="sheet-h"><p>Lessons</p><button class="x" data-close aria-label="Close">×</button></div>
+            <ol class="lessons" id="lessons"></ol>
+            <div class="sheet-acts">
+                <button class="util" id="demoToggle"></button>
+                <button class="util" id="openAll">Just play: the whole board</button>
+                <button class="util" id="showAfter">Where to go next</button>
+                <button class="util" id="restart">Start everything over</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- After -->
+    <div class="sheet" id="after" hidden role="dialog" aria-modal="true" aria-label="Where to go next">
+        <div class="sheet-in wide">
+            <div class="sheet-h"><p>Where to go next</p><button class="x" data-close aria-label="Close">×</button></div>
+            <h2>When the board gets small</h2>
+            <p class="after-lede">This page is the part before the app. When it starts to feel small, you’re ready for one.</p>
+            <ul class="list">
+                <li><b>djay</b><span>Free to start, on an iPhone, iPad or Mac. The gentlest next step, and it splits real records into parts the way this page does.</span></li>
+                <li><b>rekordbox</b><span>What most club booths are set up for. Learn it when you want to play on someone else’s equipment.</span></li>
+                <li><b>Serato DJ</b><span>Popular with hip-hop and open-format DJs. A natural home if that’s where you came from.</span></li>
+                <li><b>Traktor</b><span>The long-standing choice of a lot of techno people.</span></li>
+                <li><b>Mixxx</b><span>Free and open source, on any computer. No account, no subscription.</span></li>
+            </ul>
+            <p class="after-p">And go and watch somebody’s hands. Stand near the booth at a daytime party, where the light is good, and see what they do just before the one.</p>
+            <h3>A crate to practise with</h3>
+            <p class="after-p">Eight real records between 124 and 130 beats a minute that sit together the way the ones on this page do.</p>
+            <ol class="list crate-list" id="crateList"></ol>
+            <p class="colophon">Every sound here is made in your browser while you play. Nothing leaves this device; your progress stays in this browser.</p>
+        </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="engine.js?v=5"></script>
+    <script src="board.js?v=5"></script>
+    <script src="lessons.js?v=5"></script>
+    <script src="demo.js?v=4"></script>
+    <script src="demos.js?v=4"></script>
+    <script src="helper.js?v=4"></script>
+    <script src="app.js?v=5"></script>
+<script>(function(){if(!('highlights' in CSS)||typeof Highlight!=='function')return;var iOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);if(!iOS)return;document.addEventListener('selectionchange',function(){var s=document.getSelection();if(!s||s.isCollapsed||!s.rangeCount){CSS.highlights.delete('selmirror');return}var h=new Highlight();for(var i=0;i<s.rangeCount;i++)h.add(s.getRangeAt(i));CSS.highlights.set('selmirror',h)})})();</script>
+</body>
+</html>

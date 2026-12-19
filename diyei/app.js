@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════
-   Ten minutes — the page
+   Diyéi — the page
    One screen. A stage that assembles itself and a caption
    underneath, like a subtitle: one sentence, one thing to
    do, then the next.
@@ -12,7 +12,7 @@ const INTRO = {
     id: 'intro', rail: 'Before',
     setup(L) { L.prep(Engine.A, 1, { override: () => ['kick'] }); },
     steps: [
-        { big: true, t: 'Ten minutes', s: 'Learn how DJs mix, from scratch, one piece at a time.', go: 'Start the lessons',
+        { big: true, t: 'Diyéi', s: 'Learn how DJs mix, from scratch, one piece at a time. Ten minutes of music by the end.', go: 'Start the lessons',
           run(L) { const b = L.box('alt'); b.innerHTML = '<button class="link" id="toFree">Or skip ahead and just play</button>'; b.firstChild.addEventListener('click', () => chapter(CH.length - 1)); } },
         { t: 'Where are you coming from?', s: 'Optional. It tweaks a few comparisons.',
           run(L) {

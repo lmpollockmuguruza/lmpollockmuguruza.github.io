@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════
-   Ten minutes — the lessons
+   Diyéi — the lessons
    Each lesson is a handful of small steps. A step says one
    thing, may bring one new piece onto the board ("show"),
    may point at it ("focus"), and may ask for one thing
@@ -391,7 +391,7 @@ const LESSONS = [
     },
     setup(L) { const { A, B } = Engine; L.prep(A, 0, {}); L.prep(B, 1, { fader: 0 }); },
     steps: [
-        { t: 'That’s everything.', s: 'Four records in the crate, and Sync, which matches tempo for you in one press.',
+        { t: 'That’s everything.', s: 'Six records in the crate, and Sync, which matches tempo for you in one press.',
           show: ['crate', 'sync', 'tempo-a', 'nudge-a', 'cue-a', 'stems-b'] },
         { t: 'Play for ten minutes.', s: 'The clock starts with the first record. Tips will help if you get stuck.',
           task(L) {
