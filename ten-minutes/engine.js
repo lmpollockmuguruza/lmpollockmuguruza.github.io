@@ -213,7 +213,7 @@ const Engine = (() => {
                 else { this.step += (mine ? 4 - mine : 0); at = t + (4 - sub) * od; otherStep = st + 4 - sub; }
                 this.step = Math.max(0, this.step);
             }
-            this.next = at; this.playing = true;
+            this.next = at; this.startAt = at; this.playing = true;
             emit('start', this, { at, step: this.step, otherStep });
         }
         stop(ended) {
@@ -254,6 +254,7 @@ const Engine = (() => {
     /* How far apart the two records are, in beats and milliseconds */
     function phase() {
         if (!ctx || !A.playing || !B.playing) return null;
+        if ((A.startAt || 0) > ctx.currentTime || (B.startAt || 0) > ctx.currentTime) return null;
         const now = ctx.currentTime, pa = A.pos(now) / 4, pb = B.pos(now) / 4;
         const d = (((pa - pb) % 1) + 1.5) % 1 - 0.5;
         const k = Math.round(pa - pb), bars = ((k % 32) + 32) % 32;
@@ -270,6 +271,19 @@ const Engine = (() => {
         emit('sync', D);
     }
 
+    /* Start D exactly on the other record's next phrase, at its tempo: the board doing a lesson you've already done */
+    function startOnPhrase(D) {
+        boot(); ctx.resume();
+        const O = D === A ? B : A;
+        if (!D.track) return;
+        if (!O.playing || !O.track) { D.play(); return; }
+        if (D.playing) D.stop();
+        D.rate = O.shown / D.track.bpm; D.step = D.cue;
+        const t0 = ctx.currentTime + 0.15, p = O.pos(t0), x = Math.ceil(p / 128) * 128;
+        D.next = D.startAt = t0 + (x - p) * O.dur(); D.playing = true;
+        emit('start', D, { at: D.next, step: D.step, otherStep: x });
+    }
+
     const now = () => ctx ? ctx.currentTime : 0;
     const latency = () => ctx ? (ctx.outputLatency || ctx.baseLatency || 0) : 0;
     /* turn an event's timeStamp into audio-clock time */
@@ -282,5 +296,7 @@ const Engine = (() => {
         return ctx.currentTime - latency();
     }
 
-    return { STEMS, NAMES, TRACKS, A, B, P, boot, preview, previewing, stopPreview, phase, sync, on, now, latency, clock, ready: () => !!ctx };
+    const resume = () => ctx && ctx.state !== 'running' && ctx.resume();
+
+    return { resume, STEMS, NAMES, TRACKS, A, B, P, boot, preview, previewing, stopPreview, phase, sync, startOnPhrase, on, now, latency, clock, ready: () => !!ctx };
 })();

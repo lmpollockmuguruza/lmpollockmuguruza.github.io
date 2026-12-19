@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="color-scheme" content="light dark">
     <title>Ten minutes — learn to DJ, by ear</title>
-    <meta name="claude:search" content="An interactive DJ lesson in the browser: ten short steps from finding the kick to playing a ten-minute tech house set on two synthesised decks. The reader taps along, names the parts of a record, counts phrases, beatmatches, swaps basslines and mixes. A quiet paper-and-ink page with a ghosted two-deck mixer whose controls light up as they are learned. Also: DJ trainer, learn to mix, beatmatching tutorial.">
-    <meta name="description" content="How to DJ, from nothing to your first ten minutes on a pair of decks. A two-deck board in your browser that teaches one part at a time: the kick, the bass, the phrase, the blend.">
+    <meta name="claude:search" content="An interactive DJ lesson in the browser: ten short lessons from finding the kick to playing a ten-minute tech house set on two synthesised decks. One sentence at a time, the reader taps along, names the parts of a record, counts phrases, beatmatches, swaps basslines and mixes, while the board assembles itself piece by piece. Also: DJ trainer, learn to mix, beatmatching tutorial.">
+    <meta name="description" content="How to DJ, from nothing to your first ten minutes on two decks. A board that assembles itself, one part at a time.">
     <meta property="og:title" content="Ten minutes">
-    <meta property="og:description" content="From nothing to your first ten minutes on a pair of decks. Learned by ear, one part at a time.">
+    <meta property="og:description" content="From nothing to your first ten minutes on two decks. Learned by ear, one part at a time.">
     <meta property="og:type" content="website">
 
     <link rel="icon" href="../favicon.ico" sizes="32x32">
@@ -18,7 +18,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=EB+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=1">
+    <link rel="stylesheet" href="styles.css?v=2">
     <script src="../palette.js"></script>
     <script src="../lpm-mark.js" defer></script>
     <script src="../cursor-trace.js" defer></script>
@@ -27,99 +27,81 @@
 <body>
     <div class="progress" aria-hidden="true"><div class="progress-bar" id="bar"></div></div>
 
-    <nav class="topbar" id="topbar">
+    <nav class="topbar">
         <a href="../" class="back-link">
             <svg viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
             <lpm-mark class="brandmark" trigger="a" aria-hidden="true" weight="9"></lpm-mark>
             <span class="reink">lucas</span>
         </a>
+        <button class="where" id="where" aria-haspopup="dialog"><span id="wNum"></span><span id="wName">Lessons</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
         <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
             <svg class="icon-moon" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/></svg>
             <svg class="icon-sun" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"/></svg>
         </button>
     </nav>
 
-    <main class="page">
+    <main class="app">
+        <section class="stage" id="stage" aria-label="The board"><div class="board" id="board"></div></section>
 
-        <!-- ═══ HERO ═══ -->
-        <header class="hero" id="top">
-            <lpm-mark class="hero-mark" weight="5" aria-hidden="true"></lpm-mark>
-            <h1>Ten minutes</h1>
-            <p class="hero-lede">How to DJ, from nothing to your first ten minutes on a pair of decks. <em>Learned by ear, one part at a time.</em></p>
-
-            <div class="origin">
-                <p class="label">Where are you coming from? <span class="opt">so the comparisons land</span></p>
-                <div class="chips" id="origin" role="radiogroup" aria-label="Where are you coming from?"></div>
-            </div>
-
-            <ol class="hero-steps">
-                <li><span>01</span>Hear the parts</li>
-                <li><span>02</span>Count the room</li>
-                <li><span>03</span>Mix two records</li>
-            </ol>
-            <a href="#studio" class="hero-cue" id="begin">
-                <span id="beginWord">Begin</span>
-                <svg viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M19 12l-7 7-7-7"/></svg>
-            </a>
-            <p class="hero-meta">Ten short lessons, in as many sittings as you like · Headphones help: a phone speaker can’t play the bass · On an iPhone, turn silent mode off</p>
-        </header>
-
-        <!-- ═══ STUDIO: the rail, the lesson, the board ═══ -->
-        <section class="studio" id="studio" aria-label="Lessons and the board">
-            <ol class="rail" id="rail" aria-label="Lessons"></ol>
-
-            <article class="coach" id="coach" aria-live="polite">
-                <div class="coach-top"><span class="coach-num" id="cNum">01</span><span class="coach-kicker" id="cKicker"></span></div>
-                <h2 id="cTitle"></h2>
-                <div class="coach-body" id="cBody"></div>
-                <div class="task" id="cTask"></div>
-                <div class="coach-done" id="cDone" hidden>
-                    <p class="done-line" id="cDoneLine"></p>
-                    <button class="next" id="cNext">Next <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg></button>
-                </div>
-                <p class="bridge" id="cBridge" hidden></p>
-            </article>
-
-            <div class="board" id="board"></div>
-            <p class="board-note">Synthesised in your browser as you play. Sketches of a style, not anyone’s records.</p>
+        <section class="cap" id="cap" aria-live="polite">
+            <p class="cap-k"><span id="kNum"></span><span class="pips" id="pips"></span></p>
+            <h1 class="cap-t" id="capT"></h1>
+            <p class="cap-s" id="capS"></p>
+            <div class="cap-x" id="capX"></div>
+            <p class="cap-say" id="capSay"></p>
+            <p class="cap-b" id="capB" hidden></p>
+            <nav class="cap-nav">
+                <button class="nb" id="back">Back</button>
+                <button class="nb" id="again" title="Start this lesson again"><svg viewBox="0 0 24 24"><path d="M4 4v6h6"/><path d="M5.5 15a7 7 0 1 0 1.6-7.3L4 10"/></svg>Again</button>
+                <span class="sp"></span>
+                <button class="nb" id="skip">Skip</button>
+                <button class="go" id="go"><span id="goWord">Continue</span><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg></button>
+            </nav>
         </section>
+    </main>
 
-        <!-- ═══ AFTER ═══ -->
-        <section class="after" id="after">
-            <p class="after-kicker">After this</p>
+    <div class="spot" id="spot" aria-hidden="true"><span></span></div>
+
+    <!-- Lessons -->
+    <div class="sheet" id="menu" hidden role="dialog" aria-modal="true" aria-label="Lessons">
+        <div class="sheet-in">
+            <div class="sheet-h"><p>Lessons</p><button class="x" data-close aria-label="Close">×</button></div>
+            <ol class="lessons" id="lessons"></ol>
+            <div class="sheet-acts">
+                <button class="util" id="openAll">Free play, with the whole board</button>
+                <button class="util" id="showAfter">Where to go next</button>
+                <button class="util" id="restart">Start everything over</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- After -->
+    <div class="sheet" id="after" hidden role="dialog" aria-modal="true" aria-label="Where to go next">
+        <div class="sheet-in wide">
+            <div class="sheet-h"><p>Where to go next</p><button class="x" data-close aria-label="Close">×</button></div>
             <h2>When the board gets small</h2>
             <p class="after-lede">This page is the part before the app. When it starts to feel small, you’re ready for one.</p>
-
-            <ul class="tools">
-                <li><b>djay</b><span>Free to start, on an iPhone, iPad or Mac. The gentlest next step, and it can split real records into parts the way this page does.</span></li>
+            <ul class="list">
+                <li><b>djay</b><span>Free to start, on an iPhone, iPad or Mac. The gentlest next step, and it splits real records into parts the way this page does.</span></li>
                 <li><b>rekordbox</b><span>What most club booths are set up for. Learn it when you want to play on someone else’s equipment.</span></li>
                 <li><b>Serato DJ</b><span>Popular with hip-hop and open-format DJs. A natural home if that’s where you came from.</span></li>
                 <li><b>Traktor</b><span>The long-standing choice of a lot of techno people.</span></li>
                 <li><b>Mixxx</b><span>Free and open source, on any computer. No account, no subscription.</span></li>
             </ul>
-            <p class="after-p">And go and watch somebody’s hands. Stand near the booth at a daytime party, where the light is good, and see what they do just before the one. Most DJs don’t mind being watched, as long as you don’t ask for anything.</p>
-
+            <p class="after-p">And go and watch somebody’s hands. Stand near the booth at a daytime party, where the light is good, and see what they do just before the one.</p>
             <h3>A crate to practise with</h3>
-            <p class="after-p">Eight real records between 124 and 130 beats a minute that sit together the way the ones on this page do. Buy them wherever you buy music; a DJ who pays for records is a DJ who chooses them.</p>
-            <ol class="crate-list" id="crateList"></ol>
-
-            <p class="colophon">Every sound here is made in your browser while you play. Nothing you do leaves this device; your progress stays in this browser and nowhere else.</p>
-            <div class="util-row">
-                <button class="util" id="openAll">Open the whole board</button>
-                <button class="util" id="restart">Start over</button>
-            </div>
-        </section>
-
-        <div class="theme-toggle-end"><button class="theme-toggle" id="themeToggleEnd" aria-label="Toggle theme"><svg class="icon-moon" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/></svg><svg class="icon-sun" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"/></svg></button></div>
-    </main>
+            <p class="after-p">Eight real records between 124 and 130 beats a minute that sit together the way the ones on this page do.</p>
+            <ol class="list crate-list" id="crateList"></ol>
+            <p class="colophon">Every sound here is made in your browser while you play. Nothing leaves this device; your progress stays in this browser.</p>
+        </div>
+    </div>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <script src="engine.js?v=1"></script>
-    <script src="board.js?v=1"></script>
-    <script src="lessons.js?v=1"></script>
-    <script src="app.js?v=1"></script>
-<script>document.getElementById("themeToggleEnd").addEventListener("click",function(){document.getElementById("themeToggle").click()});</script>
+    <script src="engine.js?v=2"></script>
+    <script src="board.js?v=2"></script>
+    <script src="lessons.js?v=2"></script>
+    <script src="app.js?v=2"></script>
 <script>(function(){if(!('highlights' in CSS)||typeof Highlight!=='function')return;var iOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);if(!iOS)return;document.addEventListener('selectionchange',function(){var s=document.getSelection();if(!s||s.isCollapsed||!s.rangeCount){CSS.highlights.delete('selmirror');return}var h=new Highlight();for(var i=0;i<s.rangeCount;i++)h.add(s.getRangeAt(i));CSS.highlights.set('selmirror',h)})})();</script>
 </body>
 </html>
