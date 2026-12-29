@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>architecture — lucas pollock muguruza</title>
+    <title>architecture | lucas pollock muguruza</title>
     <link rel="icon" href="../favicon.ico" sizes="32x32">
     <link rel="icon" href="../lpm-favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -183,7 +183,7 @@
         <header class="header">
             <lpm-mark class="header-mark" weight="6" aria-hidden="true"></lpm-mark>
             <h1>Architecture</h1>
-            <p class="header-intro">Spaces and places characterised by something that is best left to images rather than words. A personal collection — the stuff I think is worth looking up from your phone for.</p>
+            <p class="header-intro">Spaces and places characterised by something that is best left to images rather than words. A personal collection: the stuff I think is worth looking up from your phone for.</p>
         </header>
         <div class="toolbar">
             <div class="tabs">
@@ -200,7 +200,7 @@
         <div class="panel active" id="panel-az"></div>
         <div class="panel" id="panel-region"></div>
         <div class="panel" id="panel-works"></div>
-        <div class="panel" id="panel-map"><div id="mapContainer"></div><p class="map-legend">Click a marker to learn more about the work.<br><span style="font-size:.65rem;color:var(--ink-ghost);font-style:normal">⚠ Locations are approximate and may not reflect exact addresses—please verify before visiting.</span></p></div>
+        <div class="panel" id="panel-map"><div id="mapContainer"></div><p class="map-legend">Click a marker to learn more about the work.<br><span style="font-size:.65rem;color:var(--ink-ghost);font-style:normal">⚠ Locations are approximate and may not reflect exact addresses; please verify before visiting.</span></p></div>
         <div class="theme-toggle-end"><button class="theme-toggle" id="themeToggleEnd" aria-label="Toggle theme"><svg class="icon-moon" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/></svg><svg class="icon-sun" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"/></svg></button></div>
         <footer class="page-footer">
             <div class="footer-left"><a href="../">&#8592; lucas</a></div>
@@ -507,7 +507,7 @@ function buildMap(list){
   /* Esri Canvas tiles: keyless (CARTO basemaps now require an API key) */
   var canvas='https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_'+(isDark?'Dark':'Light')+'_Gray_';
   var tileOpts={maxNativeZoom:16,maxZoom:19};
-  L.tileLayer(canvas+'Base/MapServer/tile/{z}/{y}/{x}',L.extend({attribution:'Tiles &copy; <a href="https://www.esri.com/">Esri</a> &mdash; Esri, HERE, Garmin, &copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> contributors'},tileOpts)).addTo(map);
+  L.tileLayer(canvas+'Base/MapServer/tile/{z}/{y}/{x}',L.extend({attribution:'Tiles &copy; <a href="https://www.esri.com/">Esri</a>. Source: Esri, HERE, Garmin, &copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> contributors'},tileOpts)).addTo(map);
   L.tileLayer(canvas+'Reference/MapServer/tile/{z}/{y}/{x}',tileOpts).addTo(map);
   var burg=getComputedStyle(document.documentElement).getPropertyValue('--burgundy').trim()||(isDark?'#c4707f':'#6b2737');
   markers=[];

@@ -23,11 +23,11 @@ const MOOD_BRIEF = { 'Rough': 'had a rough day, feeling low', 'Meh': 'flat, a bi
 /* Mood management in plain clothes: match, repair, catharsis, escape, amplify. */
 DATA.TRAJECTORY = ['Match my mood', 'Cheer me up', 'Help me let it out', 'Take my mind off things', 'Turn it up'];
 const TRAJECTORY_BRIEF = {
-    'Match my mood': 'stay in the key they’re in — keep them company, don’t try to fix the mood',
-    'Cheer me up': 'lift them gently — warmth that earns itself, no forced cheer',
+    'Match my mood': 'stay in the key they’re in: keep them company, don’t try to fix the mood',
+    'Cheer me up': 'lift them gently, warmth that earns itself, no forced cheer',
     'Help me let it out': 'take the feeling all the way to catharsis, through it rather than around it',
-    'Take my mind off things': 'total escape — somewhere else entirely, the day switched off at the wall',
-    'Turn it up': 'more voltage, not relief — intensify where they already are'
+    'Take my mind off things': 'total escape, somewhere else entirely, the day switched off at the wall',
+    'Turn it up': 'more voltage, not relief: intensify where they already are'
 };
 
 /* What people actually say to each other when choosing a film. */
@@ -59,7 +59,7 @@ DATA.ERA = ['Brand new', 'Last 10 years', '’80s to ’00s', 'Old classics', 'A
 const ERA_BRIEF = { 'Brand new': 'brand new (the last couple of years)', 'Last 10 years': 'from the last ten years', '’80s to ’00s': 'from the 1980s to the 2000s', 'Old classics': 'older classics (before 1980)', 'Any era': 'any era' };
 
 DATA.ENDINGS = ['Tie it up', 'Open is fine', 'Leave me hanging'];
-const ENDINGS_BRIEF = { 'Tie it up': 'wants resolution — an ending that closes the loop', 'Open is fine': 'comfortable with open endings', 'Leave me hanging': 'actively wants ambiguity — an ending that keeps working after the credits' };
+const ENDINGS_BRIEF = { 'Tie it up': 'wants resolution, an ending that closes the loop', 'Open is fine': 'comfortable with open endings', 'Leave me hanging': 'actively wants ambiguity, an ending that keeps working after the credits' };
 
 DATA.LAST_DIR = ['More like it', 'Something different', 'Either'];
 const LAST_DIR_BRIEF = { 'More like it': 'wants something in the same register', 'Something different': 'wants a deliberate contrast', 'Either': 'no strong pull either way' };
@@ -70,7 +70,7 @@ const STILLS_POOL = [
     'A motorway at dusk, filmed from the back seat; nobody is speaking.',
     'A crowded dance floor, and one person standing perfectly still in the middle of it.',
     'Snow falling on a city that almost never gets snow.',
-    'A long lunch in a garden — wine, wasps, someone about to say the wrong thing.',
+    'A long lunch in a garden: wine, wasps, someone about to say the wrong thing.',
     'An empty office at night; the photocopier hums; one desk lamp left on.',
     'A ferry deck in high wind, someone laughing into the noise.',
     'A hotel corridor with patterned carpet, and a door just clicking shut.',
@@ -96,10 +96,10 @@ DATA.DEPTH = [
     { word: 'Film is my life',  gloss: 'I’ve seen most of it, or work in it' }
 ];
 const DEPTH_BRIEF = {
-    'The big ones': 'casual, mostly the well-known films — stay legible, but don’t just hand them blockbusters they already know',
-    'A fair bit': 'enthusiast who seeks things out — go a step past the obvious',
-    'Loads': 'cinephile who knows the canon — skip the usual entry points',
-    'Film is my life': 'obsessive, or works in film, and has seen most of it — reach for the far shelves'
+    'The big ones': 'casual, mostly the well-known films; stay legible, but don’t just hand them blockbusters they already know',
+    'A fair bit': 'enthusiast who seeks things out; go a step past the obvious',
+    'Loads': 'cinephile who knows the canon; skip the usual entry points',
+    'Film is my life': 'obsessive, or works in film, and has seen most of it; reach for the far shelves'
 };
 
 DATA.REWATCH = ['New to me', 'Seen it is fine', 'I want a rewatch'];
@@ -376,7 +376,7 @@ function buildMarkdown() {
     const p = (...lines) => { L.push(...lines); L.push(''); };
     const section = (title, items) => { if (items.length) p(title, items.join('\n')); };
 
-    p(`# Cinefilematic — a brief for tonight`);
+    p(`# Cinefilematic: a brief for tonight`);
     p(`*Print № ${no} · ${fmtDate()}*`);
     p('---');
     p(`## For the curator`);
@@ -395,7 +395,7 @@ function buildMarkdown() {
     );
     p(`For each film:`);
     p(
-        `> **Title** — Director, Year, Country · runtime  `,
+        `> **Title**, Director, Year, Country · runtime  `,
         `> Two or three sentences on why it suits *this* evening, with one concrete reason to trust it: an image, a sound, a scene. Not an adjective.  `,
         `> One line on where it came from: who made it, and out of what.`
     );

@@ -156,7 +156,7 @@
         state(
             ICONS.phone,
             'Best read in your PDF viewer',
-            'Inline PDFs are unreliable on small screens &mdash; open or ' +
+            'Inline PDFs are unreliable on small screens; open or ' +
             'download it above and your device&rsquo;s own reader takes over.'
         );
     }

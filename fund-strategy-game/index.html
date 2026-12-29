@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Fund Strategy — Private Markets Simulator</title>
+  <title>Fund Strategy: Private Markets Simulator</title>
   <link rel="icon" href="../favicon.ico" sizes="32x32">
   <link rel="icon" href="../lpm-favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -546,7 +546,7 @@
           { text: 'Match the offer with more carry', effect: { cash: -1.5, rep: 2 }, outcome: 'They stay. Your carry share is thinner.' },
           { text: 'Let them go and promote internally', effect: { rep: -6, lp: -8 }, outcome: 'LPs ask hard questions about key-person risk.' },
         ] },
-      { title: 'Co-Investment Request', text: 'Two large LPs want to co-invest alongside your next deals. Their capital sits beside yours, so you can write bigger cheques — but you share the upside on those positions.',
+      { title: 'Co-Investment Request', text: 'Two large LPs want to co-invest alongside your next deals. Their capital sits beside yours, so you can write bigger cheques, but you share the upside on those positions.',
         choices: [
           { text: 'Offer co-invest rights', effect: { lp: 10, cashPct: 0.04 }, outcome: 'Co-invest capital pledged. LPs are delighted.' },
           { text: 'Keep the allocation', effect: { lp: -4 }, outcome: 'You keep the economics. LPs note the answer.' },
@@ -700,7 +700,7 @@
         ] },
       irDesk: { name: 'Investor Relations', icon: '🤝', short: 'IR',
         tip: 'Keeps LPs patient, and makes the next fund bigger and easier to raise.',
-        detail: 'LPs fund the next vehicle, not the last one. Honest, timely reporting buys patience through a bad vintage — and re-ups are the difference between a fund and a firm.',
+        detail: 'LPs fund the next vehicle, not the last one. Honest, timely reporting buys patience through a bad vintage, and re-ups are the difference between a fund and a firm.',
         levels: [
           { name: 'GP does IR', c: 0, o: 0.01, patience: 0, raise: 0, recycle: 0 },
           { name: 'Part-time IR', c: 0.7, o: 0.03, patience: 0.12, raise: 0.06, recycle: 0.02 },
@@ -799,31 +799,31 @@
       'Board seat': 'A position on the company\'s board of directors, giving you voting power on major decisions like fundraising, M&A, and executive hiring.',
       'Moic': 'Multiple on invested capital. If you invest $10M and return $30M, your MOIC is 3x.',
       'Dry powder': 'Uncommitted capital available to invest. Money sitting ready to deploy into new deals.',
-      'Due diligence': 'Deep investigation into a company before investing — verifying financials, checking references, assessing risks.',
+      'Due diligence': 'Deep investigation into a company before investing, verifying financials, checking references, assessing risks.',
       'Down round': 'A funding round at a lower valuation than the previous round. Often comes with punitive terms for existing investors.',
       'Dilution': 'Reduction in your ownership percentage when new shares are issued to other investors.',
       'Liquidation preference': 'In an exit, investors with liquidation preference get paid before common shareholders. 1x means they get their money back first.',
       'Tam': 'Total addressable market. The total revenue opportunity if you captured 100% of the market.',
       'Churn': 'The rate at which customers cancel or stop using a product. Lower is better.',
       'Arr': 'Annual recurring revenue. Predictable, subscription-based revenue measured yearly.',
-      'Exit': 'How investors get their money back — usually through acquisition (M&A) or IPO.',
+      'Exit': 'How investors get their money back, usually through acquisition (M&A) or IPO.',
       'Exits': 'Realized investments where you\'ve sold your stake and received cash back.',
       'Reputation': 'Your standing in the market. Higher reputation improves deal flow, gives you an edge in competitive deals, and makes founders more willing to negotiate. Grows with successful investments and network upgrades. Drops when deals are lost or founders walk.',
       'Multiple': 'Valuation multiple (e.g., 15x revenue). Higher multiples mean you pay more for each dollar of revenue. In bull markets, multiples expand; in bear markets, they contract.',
       'Lp': 'Limited Partner. The investors (pensions, endowments, wealthy families) who put money into a fund. They commit capital but don\'t make the investment decisions.',
-      'Lps': 'Limited Partners — the pensions, endowments and family offices whose money you are investing. They can commit to your next fund, or decline to.',
+      'Lps': 'Limited Partners: the pensions, endowments and family offices whose money you are investing. They can commit to your next fund, or decline to.',
       'Gp': 'General Partner. The investment team that runs the fund, picks deals, and manages the portfolio. In this game, you are the GP.',
-      'Carried interest': 'The share of profits the fund managers (GPs) keep — typically ~20%, usually only after investors earn back their money plus a minimum return.',
+      'Carried interest': 'The share of profits the fund managers (GPs) keep, typically ~20%, usually only after investors earn back their money plus a minimum return.',
       'Management fee': 'An annual fee (often ~2% of the fund) that pays the team\'s salaries and running costs, charged whether or not deals do well. It steps down once the investment period ends.',
       'Hurdle rate': 'The minimum return LPs must earn before GPs start collecting carried interest. Often around 8% per year.',
-      'Dpi': 'Distributions to Paid-In. The cash actually returned to investors versus what they put in — realized money, not paper gains. It is the number LPs care most about when deciding whether to back your next fund.',
+      'Dpi': 'Distributions to Paid-In. The cash actually returned to investors versus what they put in, realized money, not paper gains. It is the number LPs care most about when deciding whether to back your next fund.',
       'Tvpi': 'Total Value to Paid-In. Cash returned plus what the remaining portfolio is currently marked at, divided by capital paid in. Includes paper gains, so it flatters a young fund.',
       'Irr': 'Internal Rate of Return. The annualized percentage return, which accounts for how long money was invested. A fast 3x beats a slow 3x.',
       'Pre-money': 'A company\'s value before new investment goes in.',
       'Post-money': 'A company\'s value right after new investment: pre-money valuation plus the new money. Your ownership = investment ÷ post-money.',
-      'Ebitda': 'Earnings Before Interest, Taxes, Depreciation and Amortization — a rough measure of a company\'s operating profit. PE deals are often priced as a multiple of EBITDA.',
-      'Leverage': 'Using borrowed money to fund part of a deal. It amplifies returns when things go well — and losses when they don\'t. Common in PE buyouts (LBOs).',
-      'Covenant': 'A condition in a loan agreement — for example, that debt must stay below a set multiple of earnings. Breach it and the lender can take control of the process.',
+      'Ebitda': 'Earnings Before Interest, Taxes, Depreciation and Amortization, a rough measure of a company\'s operating profit. PE deals are often priced as a multiple of EBITDA.',
+      'Leverage': 'Using borrowed money to fund part of a deal. It amplifies returns when things go well, and losses when they don\'t. Common in PE buyouts (LBOs).',
+      'Covenant': 'A condition in a loan agreement; for example, that debt must stay below a set multiple of earnings. Breach it and the lender can take control of the process.',
       'Runway': 'How many months of cash a company has left before it runs out of money at its current burn rate.',
       'Burn rate': 'How fast a company spends cash each month beyond what it earns.',
       'Power law': 'The pattern where a few huge winners drive most of a venture fund\'s returns, while many investments return little or fail.',
@@ -831,7 +831,7 @@
       'Vintage': 'The year a fund started investing. It shapes returns because market conditions differ year to year.',
       'Follow-on': 'Investing more money into a company you already back, usually in a later round, often to protect your ownership via pro-rata rights.',
       'Investment committee': 'The partners who must approve a deal before capital is committed. The sponsoring partner writes a memo and defends it. It is the firm\'s check on any one person\'s enthusiasm.',
-      'Ic': 'Investment committee — the partners who approve a deal before money moves. They test the case the deal team has built.',
+      'Ic': 'Investment committee: the partners who approve a deal before money moves. They test the case the deal team has built.',
       'Quality of earnings': 'An accounting review that strips out one-off, non-recurring or misclassified items to find the profit a business really makes. Standard in any buyout.',
       'Moat': 'A structural reason a company can keep earning above-average returns without competitors copying it away.',
       'Take rate': 'The percentage a marketplace keeps from each transaction it facilitates.',
@@ -845,7 +845,7 @@
       'Recycling': 'Reinvesting early exit proceeds rather than distributing them, so more than 100% of the fund gets put to work.',
       'Investment period': 'The first years of a fund\'s life, when new investments can be made. After it ends, remaining capital is reserved for follow-ons and fees step down.',
       'Lockup': 'A period after an IPO during which existing investors cannot sell their shares.',
-      'Thesis': 'The stated strategy a fund raised on — which sectors, stages and geographies it will back. LPs bought that thesis and notice when a GP drifts from it.',
+      'Thesis': 'The stated strategy a fund raised on: which sectors, stages and geographies it will back. LPs bought that thesis and notice when a GP drifts from it.',
       'Style drift': 'Investing outside the strategy you raised on. Sometimes it works. LPs almost always dislike it.',
       'Key-person clause': 'An LP protection: if named partners leave, LPs can suspend the fund\'s ability to make new investments.',
       'Denominator effect': 'When public markets fall, private holdings become an oversized share of an LP\'s portfolio, so they stop committing to new funds.',
@@ -881,7 +881,7 @@
       'Growth': 'Mature company with predictable revenue. Lower risk, larger cheques. Focus on efficiency and market expansion.',
       'Late Growth': 'Pre-IPO stage company. Very large cheques, lowest risk. Preparing for public markets.',
       'Buyout': 'Acquiring a controlling stake in an established company, usually with debt. Returns come from operations, deleveraging and multiple expansion.',
-      'Carve-out': 'Buying a division out of a larger corporate. Cheap, because the parent wants rid of it — and complicated, because it has to be separated first.',
+      'Carve-out': 'Buying a division out of a larger corporate. Cheap, because the parent wants rid of it, and complicated, because it has to be separated first.',
     };
 
     // =========================================================================
@@ -890,55 +890,55 @@
 
     const ACADEMY = [
       { module: 'Private Markets 101', icon: '🌍', lessons: [
-        { title: 'Public vs private markets', body: 'Public markets are shares anyone can buy on a stock exchange. Private markets are investments in companies that are not listed — startups and privately-owned businesses. VC and PE funds are the main professional investors here.' },
-        { title: 'VC vs PE in one line', body: 'Venture Capital backs young, fast-growing startups, usually taking a minority stake and betting on huge growth. Private Equity buys mature, profitable companies — often a controlling stake — and improves them before reselling. VC is growth and risk; PE is control and operations.' },
+        { title: 'Public vs private markets', body: 'Public markets are shares anyone can buy on a stock exchange. Private markets are investments in companies that are not listed: startups and privately-owned businesses. VC and PE funds are the main professional investors here.' },
+        { title: 'VC vs PE in one line', body: 'Venture Capital backs young, fast-growing startups, usually taking a minority stake and betting on huge growth. Private Equity buys mature, profitable companies, often a controlling stake, and improves them before reselling. VC is growth and risk; PE is control and operations.' },
         { title: 'The power law', body: 'In VC, returns follow a power law: most startups return little or fail, while a tiny handful of breakout winners make the whole fund. That is why VCs spread their bets and chase outsized winners instead of safe singles.' },
         { title: 'Why this matters', body: 'Private markets fund the companies that become tomorrow\'s household names, and they are where a lot of long-term wealth is created. Understanding them helps you read business news and think like an investor.' },
       ] },
       { module: 'How a Fund Works', icon: '🏦', lessons: [
-        { title: 'LPs and GPs', body: 'A fund has two sides. Limited Partners — pensions, endowments, wealthy families — provide the money. General Partners, the investment team, make the decisions and run the fund. In this game, you are the GP.' },
+        { title: 'LPs and GPs', body: 'A fund has two sides. Limited Partners (pensions, endowments, wealthy families) provide the money. General Partners, the investment team, make the decisions and run the fund. In this game, you are the GP.' },
         { title: 'Committed capital, capital calls and dry powder', body: 'LPs commit money up front, but the GP calls it gradually as deals appear. Money committed but not yet invested is dry powder. Run out of it and you will miss great deals.' },
         { title: 'Two and twenty', body: 'GPs are paid two ways: a management fee, often around 2% a year to cover salaries and costs, and carried interest, often around 20% of the profits. Carry usually only starts after LPs earn back their money plus a hurdle.' },
         { title: 'Where your running costs come from', body: 'The management fee pays the team. Build a bigger firm than the fee supports and the difference comes out of capital that would otherwise be invested. That is exactly the trade-off in the Firm panel of this game.' },
-        { title: 'Fund life and the J-curve', body: 'A typical fund lasts about ten years: invest early, harvest later. Returns often dip before they rise — the J-curve — because fees and early failures hit before the winners pay off. Each fund here runs 40 quarters.' },
+        { title: 'Fund life and the J-curve', body: 'A typical fund lasts about ten years: invest early, harvest later. Returns often dip before they rise (the J-curve) because fees and early failures hit before the winners pay off. Each fund here runs 40 quarters.' },
       ] },
       { module: 'Measuring Returns', icon: '📐', lessons: [
         { title: 'MOIC and TVPI', body: 'Multiple on invested capital. Invest $10M, get back $30M, that is 3x. Simple and intuitive, but it ignores how long the money was tied up. Your headline score in this game is a MOIC.' },
         { title: 'DPI is the one that counts', body: 'Distributions to Paid-In measures cash actually returned to LPs. Surveys of LPs have shown DPI rising sharply in importance for re-up decisions: a manager with big paper marks and no realisations has to explain themselves.' },
-        { title: 'IRR', body: 'Internal Rate of Return — the annualised percentage return, which does account for time. A 3x in four years is far better than a 3x in twelve.' },
+        { title: 'IRR', body: 'Internal Rate of Return: the annualised percentage return, which does account for time. A 3x in four years is far better than a 3x in twelve.' },
         { title: 'Realised vs unrealised', body: 'Paper gains can vanish. A return only counts for certain once you have exited and the cash is in. An unexited portfolio is not money in the bank.' },
       ] },
       { module: 'Sourcing & Screening', icon: '🔎', lessons: [
         { title: 'The funnel', body: 'A fund might see several hundred companies to make a handful of investments. Sourcing is networking, conferences, referrals, cold outbound and systematic sector mapping. Screening is the fast filter that kills most of them.' },
-        { title: 'Proprietary deal flow', body: 'The cheapest deal is the one nobody else has seen. Funds invest heavily in origination — data tools, sector maps, relationships with operators — precisely to avoid bidding wars.' },
+        { title: 'Proprietary deal flow', body: 'The cheapest deal is the one nobody else has seen. Funds invest heavily in origination (data tools, sector maps, relationships with operators), precisely to avoid bidding wars.' },
         { title: 'Deal flow and reputation', body: 'You can only invest in deals you actually see. A strong network and reputation bring better companies to your door, and give you an edge when several funds chase the same one.' },
         { title: 'Pricing: pre-money and post-money', body: 'Pre-money is what a company is worth before new investment. Add the investment and you get post-money. Your ownership equals your investment divided by post-money valuation.' },
-        { title: 'Multiples', body: 'Startups are usually priced on a multiple of revenue, mature businesses on a multiple of EBITDA. Multiples expand in bull markets and shrink in bear markets — which is why the same company is worth very different amounts in different years.' },
+        { title: 'Multiples', body: 'Startups are usually priced on a multiple of revenue, mature businesses on a multiple of EBITDA. Multiples expand in bull markets and shrink in bear markets, which is why the same company is worth very different amounts in different years.' },
       ] },
       { module: 'Diligence & the IC', icon: '📋', lessons: [
-        { title: 'What diligence actually is', body: 'Commercial diligence tests whether customers really want it. Financial diligence — a quality of earnings review — tests whether the profits are real and repeatable. Technical and legal workstreams test whether what you are buying is what you think.' },
+        { title: 'What diligence actually is', body: 'Commercial diligence tests whether customers really want it. Financial diligence, a quality of earnings review, tests whether the profits are real and repeatable. Technical and legal workstreams test whether what you are buying is what you think.' },
         { title: 'Diligence narrows, it does not remove', body: 'Better diligence gives you tighter ranges, not certainty. That is why this game shows you ranges rather than numbers, and why the ranges shrink as your diligence capability improves.' },
         { title: 'Sector-specific diligence', body: 'Every vertical has its own questions. Software cares about net revenue retention; healthcare services cares about payer mix; biotech cares about trial endpoints; infrastructure cares about counterparty credit. Each deal card here lists what its sector actually gets tested on.' },
-        { title: 'The investment committee', body: 'After diligence, the deal team writes a memo and presents to the firm\'s partners. The IC is where the case gets stress-tested before capital is committed — on price, on diligence coverage, on portfolio concentration and on fit with the stated strategy.' },
+        { title: 'The investment committee', body: 'After diligence, the deal team writes a memo and presents to the firm\'s partners. The IC is where the case gets stress-tested before capital is committed: on price, on diligence coverage, on portfolio concentration and on fit with the stated strategy.' },
         { title: 'Why the IC says no', body: 'The most common rejections are not "bad company". They are "we have not done the work", "we are paying too much for what we know", and "this would make us far too concentrated". Watch which of those the committee raises with you.' },
       ] },
       { module: 'Terms & Negotiation', icon: '🤝', lessons: [
-        { title: 'The term sheet', body: 'A short summary of a deal\'s key terms before lawyers draft contracts. Price is only part of it — control and protection terms matter just as much.' },
+        { title: 'The term sheet', body: 'A short summary of a deal\'s key terms before lawyers draft contracts. Price is only part of it; control and protection terms matter just as much.' },
         { title: 'Board seat', body: 'A seat on the board lets you vote on big decisions: fundraising, M&A, hiring or firing the CEO. It is influence without owning the whole company.' },
         { title: 'Pro-rata rights', body: 'The right to invest again in later rounds to keep your ownership from shrinking. Crucial for doubling down on your winners.' },
         { title: 'Liquidation preference', body: 'Decides who gets paid first in an exit. A 1x preference means that investor gets their money back before others share the rest. Your Legal & Structuring capability is what turns a disaster into a partial recovery.' },
-        { title: 'Reading founders', body: 'Desperate founders accept low offers but their companies are often riskier. Arrogant founders rarely budge and walk fast. Push too hard and a founder can walk away permanently — and they remember a bad negotiation next time.' },
+        { title: 'Reading founders', body: 'Desperate founders accept low offers but their companies are often riskier. Arrogant founders rarely budge and walk fast. Push too hard and a founder can walk away permanently, and they remember a bad negotiation next time.' },
       ] },
       { module: 'Managing the Portfolio', icon: '💼', lessons: [
         { title: 'Diversification and concentration', body: 'Spreading bets across sectors and stages so one bad year does not sink the fund. The opposite pressure is conviction: too many small positions and nothing moves the needle. The IC watches both.' },
         { title: 'Reserves and follow-ons', body: 'Smart funds hold back dry powder to follow their winners into future rounds. Backing your best companies again is often more valuable than finding brand-new ones.' },
-        { title: 'Dilution and down rounds', body: 'Issuing new shares shrinks existing owners\' stake. A down round raises money at a lower price than before — painful, often with harsh terms. Pro-rata rights help you defend your position.' },
-        { title: 'Value creation', body: 'Top funds do not just write cheques. They help with hiring, customers, pricing and strategy. In PE especially, operational improvement — not financial engineering — is now the main engine of returns.' },
+        { title: 'Dilution and down rounds', body: 'Issuing new shares shrinks existing owners\' stake. A down round raises money at a lower price than before, painful, often with harsh terms. Pro-rata rights help you defend your position.' },
+        { title: 'Value creation', body: 'Top funds do not just write cheques. They help with hiring, customers, pricing and strategy. In PE especially, operational improvement, not financial engineering, is now the main engine of returns.' },
         { title: 'The hundred-day plan', body: 'Almost every PE firm writes one: the sequence of actions in the first hundred days after acquiring a company, while the organisation is still open to change. Baseline the business, install reporting, launch the first initiatives.' },
       ] },
       { module: 'Private Equity Mechanics', icon: '🏭', lessons: [
         { title: 'The three levers', body: 'PE creates value three ways: growing EBITDA, selling at a higher multiple than you bought at, and paying down acquisition debt with the company\'s own cash flow. Operational improvement is now the most used of the three.' },
-        { title: 'Leverage', body: 'Buyouts use borrowed money so less equity is needed. That amplifies returns — and losses. Take on debt in this game and your equity cheque shrinks while your exposure to a bad quarter grows.' },
+        { title: 'Leverage', body: 'Buyouts use borrowed money so less equity is needed. That amplifies returns, and losses. Take on debt in this game and your equity cheque shrinks while your exposure to a bad quarter grows.' },
         { title: 'Covenants', body: 'Lenders impose conditions, typically that debt stays below a set multiple of earnings. Breach one in a downturn and the lender, not you, controls what happens next.' },
         { title: 'Buy-and-build', body: 'Buy a platform, then bolt on smaller competitors. A large majority of buyout activity now involves add-on acquisitions, because you can buy small companies at low multiples and sell the combined group at a high one.' },
         { title: 'Operating partners', body: 'Ex-CEOs and functional experts who work inside portfolio companies: margin programmes, digital transformation, add-on integration and getting the asset ready to sell.' },
@@ -947,7 +947,7 @@
         { title: 'The four routes out', body: 'A strategic buyer in the sector, another sponsor, an IPO, or a secondary sale of your stake. Each has a different probability of closing and a different price. This game makes you pick.' },
         { title: 'Hold periods', body: 'Investments need years to mature. Selling too early leaves money on the table; the game enforces a minimum hold, longer for PE and for capital-intensive verticals.' },
         { title: 'Market cycles', body: 'Bull markets bring high valuations and easy exits; bear markets bring cheap deals but few buyers. Great investors buy carefully in booms and hunt bargains in busts.' },
-        { title: 'Secondaries', body: 'When exits are shut and LPs want cash, funds sell positions to secondaries buyers at a discount. It hurts the multiple and helps the DPI — an entirely real trade-off.' },
+        { title: 'Secondaries', body: 'When exits are shut and LPs want cash, funds sell positions to secondaries buyers at a discount. It hurts the multiple and helps the DPI, an entirely real trade-off.' },
       ] },
       { module: 'Building a Firm', icon: '🏛️', lessons: [
         { title: 'One fund is not a firm', body: 'A firm exists when it raises a second fund, and a third. Fund I proves you can invest; Fund II proves LPs will back you again. In endless mode this game runs that whole arc.' },
@@ -960,11 +960,11 @@
 
     const SPOTLIGHT_STEPS = [
       { id: 'header', title: 'Fund Overview', desc: 'Your fund, its vintage, market conditions, quarter progress, and current MOIC against target.' },
-      { id: 'metrics', title: 'Key Metrics', desc: 'Dry powder is uninvested cash. Deployed is capital at work. DPI is cash actually returned to LPs — the number they judge you on. LP confidence decides whether you get a next fund.' },
-      { id: 'dealflow', title: 'Deal Flow', desc: 'Companies seeking investment. Each carries its vertical\'s own economics and its own diligence questions. Competitive deals (🔥) have other funds bidding — decide fast.' },
+      { id: 'metrics', title: 'Key Metrics', desc: 'Dry powder is uninvested cash. Deployed is capital at work. DPI is cash actually returned to LPs, the number they judge you on. LP confidence decides whether you get a next fund.' },
+      { id: 'dealflow', title: 'Deal Flow', desc: 'Companies seeking investment. Each carries its vertical\'s own economics and its own diligence questions. Competitive deals (🔥) have other funds bidding; decide fast.' },
       { id: 'deal-metrics-example', title: 'Company Metrics', desc: 'Revenue, growth, margin and TAM are surface-level. The moat, business model and customer concentration tell you far more about durability.' },
       { id: 'dd-example', title: 'Due Diligence', desc: 'Diligence returns ranges, not answers. Better diligence narrows the range and finds red flags. Each vertical is tested on different things.' },
-      { id: 'firmpanel', title: 'The Firm', desc: 'Nine capability tracks. Every level costs capital up front and quarterly running costs forever. You cannot afford all of them — pick a shape.' },
+      { id: 'firmpanel', title: 'The Firm', desc: 'Nine capability tracks. Every level costs capital up front and quarterly running costs forever. You cannot afford all of them; pick a shape.' },
       { id: 'portfolio', title: 'Portfolio', desc: 'Your holdings. Value moves each quarter with performance, market and sector. After the minimum hold you choose an exit route.' },
       { id: 'nextquarter', title: 'Advance Time', desc: 'Move to the next quarter. Fees and running costs settle, portfolio values update, events fire and new deals may arrive.' },
       { id: 'activity', title: 'Activity Log', desc: 'Newest first, grouped by quarter. Green is good, red is bad, amber needs attention. Open the full log for the fund\'s whole history.' },
@@ -1479,7 +1479,7 @@
               <div style={{ fontSize: '17px', fontWeight: '600', marginBottom: '4px' }}>{S.icon} {sel}</div>
               {thesis && thesis.length > 0 && (
                 <div style={{ fontSize: '10px', color: thesis.includes(sel) ? '#15803d' : '#999', marginBottom: '10px' }}>
-                  {thesis.includes(sel) ? '● In your thesis — specialist edge applies' : '○ Outside your thesis — rarely appears'}
+                  {thesis.includes(sel) ? '● In your thesis: specialist edge applies' : '○ Outside your thesis: rarely appears'}
                 </div>
               )}
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '8px', margin: '12px 0' }}>
@@ -1927,7 +1927,7 @@
         const counterAmount = terms.amount + (deal.ask.amount - terms.amount) * strength * 0.6;
         const counterMult = terms.multiple + (deal.ask.multiple - terms.multiple) * strength * 0.5;
         const counterMsgs = {
-          Desperate: ['We need at least this to keep the lights on.', 'Please — can you get closer?', 'We are flexible, but not that flexible.'],
+          Desperate: ['We need at least this to keep the lights on.', 'Please, can you get closer?', 'We are flexible, but not that flexible.'],
           Reasonable: ['Let us meet nearer the middle.', 'We can work with something like this.', 'A little more and we have a deal.'],
           Confident: ['We know what this is worth.', 'Two other funds are in the process.', 'That is our floor.'],
           Arrogant: ['Take it or leave it.', 'We do not discount.', 'This is the last conversation.'],
@@ -2060,7 +2060,7 @@
         if (Math.random() < exitOdds(route, inv)) {
           bookExit(inv, Math.max(0, exitPrice(route, inv)), route.name);
         } else {
-          addLog(`${route.name} process for ${inv.name} failed to clear — no acceptable bid`, 'error');
+          addLog(`${route.name} process for ${inv.name} failed to clear: no acceptable bid`, 'error');
           setPortfolio(prev => prev.map(p => p.id === inv.id
             ? { ...p, assetValue: p.assetValue * 0.97, currentValue: Math.max(0, p.assetValue * 0.97 - p.debt) }
             : p));
@@ -2237,7 +2237,7 @@
         setGpEarnings(g => g + feeSurplus);
         // Only flag the fee/opex gap when it is actually eating into the fund.
         if (quarterlyOpex - feeIncome > fundSize * 0.0015) {
-          lg(`Running costs $${quarterlyOpex.toFixed(2)}M against $${feeIncome.toFixed(2)}M of fee income — the shortfall comes out of investable capital`, 'warning');
+          lg(`Running costs $${quarterlyOpex.toFixed(2)}M against $${feeIncome.toFixed(2)}M of fee income; the shortfall comes out of investable capital`, 'warning');
         }
 
         // ---- 2. market ---------------------------------------------------
@@ -2259,7 +2259,7 @@
           setSectorBoost(nextBoost);
           setSectorHit(nextHit);
           const touches = (ev.sectorBoost && thesisFit(ev.sectorBoost)) || (ev.sectorHit && thesisFit(ev.sectorHit));
-          lg(`${ev.icon} ${ev.text}${ev.sectorBoost ? ` — ${ev.sectorBoost} bid up` : ''}${ev.sectorHit ? ` — ${ev.sectorHit} hit` : ''}${touches ? ' (inside your thesis)' : ''}`,
+          lg(`${ev.icon} ${ev.text}${ev.sectorBoost ? `, ${ev.sectorBoost} bid up` : ''}${ev.sectorHit ? `, ${ev.sectorHit} hit` : ''}${touches ? ' (inside your thesis)' : ''}`,
             ev.effect === 'downturn' ? 'warning' : 'success');
         }
         setMarketCondition(newMarket);
@@ -2356,7 +2356,7 @@
                 recoveries += inv.investedAmount * legalRec * 0.5;
                 return;
               }
-              lg(`${inv.name} restructured — debt written down, your equity heavily diluted`, 'error');
+              lg(`${inv.name} restructured: debt written down, your equity heavily diluted`, 'error');
               newAsset *= 0.82;
               newDebt = newAsset * 0.72;
             }
@@ -2404,7 +2404,7 @@
         if (failures.length) {
           setFailedCompanies(prev => [...prev, ...failures]);
           setDeployed(d => d - failures.reduce((a, f) => a + f.investedAmount, 0));
-          failures.forEach(f => lg(`${f.name} written off — ${f.failReason.toLowerCase()}`, 'error'));
+          failures.forEach(f => lg(`${f.name} written off: ${f.failReason.toLowerCase()}`, 'error'));
           setReputation(r => Math.max(0, r - failures.length));
         }
         if (recoveries > 0.05) {
@@ -2449,10 +2449,10 @@
           if (met) {
             lpDelta += 9;
             setReputation(r => Math.min(100, r + 3));
-            lg(`LP objective met — ${type.label(mandate.target)}`, 'success');
+            lg(`LP objective met: ${type.label(mandate.target)}`, 'success');
           } else {
             lpDelta -= 11 * diff.lpDecay;
-            lg(`LP objective missed — ${type.label(mandate.target)}`, 'error');
+            lg(`LP objective missed: ${type.label(mandate.target)}`, 'error');
           }
           setMandate(nextQ < FUND_LIFE_Q - 3 ? makeMandate(nextQ, fundSize, updated.length) : null);
         }
@@ -2483,7 +2483,7 @@
         // Annual LP meeting every two years
         if (nextQ % 8 === 0 && nextQ < FUND_LIFE_Q) {
           newItems.push({ kind: 'lp', payload: {
-            title: `Annual General Meeting — Year ${nextQ / 4}`,
+            title: `Annual General Meeting, Year ${nextQ / 4}`,
             body: `Your LPs have the numbers in front of them: ${tvpi.toFixed(2)}x TVPI, ${dpi.toFixed(2)}x DPI, ${updated.length} active positions and $${Math.max(0, cash + cashDelta).toFixed(0)}M of dry powder left. They want to know what happens next.`,
             choices: [
               { text: 'Commit to returning capital sooner', lp: 8, rep: -1, outcome: 'You promised distributions. Now you have to find them.', mandateDPI: true },
@@ -2630,7 +2630,7 @@
               <div style={{ fontSize: '48px', marginBottom: '24px' }}>📊</div>
               <div style={{ fontSize: '11px', fontWeight: '600', letterSpacing: '0.15em', textTransform: 'uppercase', color: '#999', marginBottom: '16px' }}>Private Markets Simulator</div>
               <h1 style={s.introTitle}>Fund Strategy</h1>
-              <p style={s.introSub}>Run a venture or private equity fund. Source deals across {SECTOR_KEYS.length} verticals, survive the investment committee, build the firm around you, keep your LPs — and do it again with the next fund.</p>
+              <p style={s.introSub}>Run a venture or private equity fund. Source deals across {SECTOR_KEYS.length} verticals, survive the investment committee, build the firm around you, keep your LPs, and do it again with the next fund.</p>
               <div style={{ display: 'flex', gap: '12px', alignItems: 'center', flexWrap: 'wrap', justifyContent: 'center' }}>
                 <button style={{ ...s.btn, padding: '14px 32px', fontSize: '14px' }} onClick={() => { setSetupStep('type'); setGameState('setup'); }}>New Fund</button>
                 {saved && <button style={{ ...s.btnSec, padding: '14px 32px', fontSize: '14px' }} onClick={loadGame}>Continue ↗</button>}
@@ -2733,7 +2733,7 @@
         if (setupStep === 'mode') {
           const modes = [
             { key: 'single', icon: '📘', name: 'Single Fund', desc: `One fund, ${FUND_LIFE_Q} quarters, generalist mandate. Invest across every vertical and see where you land against target.` },
-            { key: 'thesis', icon: '🎯', name: 'Thesis Fund', desc: 'Pick three verticals and raise on that strategy. Only those companies reach you, and you get a specialist edge in them — plus all the concentration risk.' },
+            { key: 'thesis', icon: '🎯', name: 'Thesis Fund', desc: 'Pick three verticals and raise on that strategy. Only those companies reach you, and you get a specialist edge in them, plus all the concentration risk.' },
             { key: 'firm', icon: '🏛️', name: 'Build a Firm', desc: 'Endless. When a fund reaches the end of its life you raise a successor from the same LPs, sized by your track record. Capabilities and reputation carry over.' },
           ];
           return (
@@ -2769,7 +2769,7 @@
               <div style={{ ...s.setup, justifyContent: 'flex-start', paddingTop: '48px' }}>
                 <h1 style={{ fontSize: 'clamp(22px, 6vw, 32px)', fontWeight: '600', marginBottom: '8px' }}>Define Your Thesis</h1>
                 <p style={{ fontSize: '13px', color: '#666', marginBottom: '18px', maxWidth: '520px' }}>
-                  Pick three verticals. Only those companies will come across your desk. Diligence is sharper in your sectors, founders take your call, and competitive processes go your way more often — but a shock to one of them hits the whole book.
+                  Pick three verticals. Only those companies will come across your desk. Diligence is sharper in your sectors, founders take your call, and competitive processes go your way more often, but a shock to one of them hits the whole book.
                 </p>
                 <div className="vertical-grid" style={{ ...s.verticalGrid, maxWidth: '760px', marginBottom: '18px' }}>
                   {SECTOR_KEYS.map(k => {
@@ -2866,8 +2866,8 @@
                 <div style={{ fontSize: '13px', fontWeight: '600', marginBottom: '6px' }}>{appetiteLabel}</div>
                 <div style={{ fontSize: '12px', color: '#666', lineHeight: 1.55, marginBottom: '14px' }}>
                   {sizeMult === 0
-                    ? 'Your LPs have declined to re-up. Without realisations and a credible story, there is no successor fund — which is how most emerging managers actually end.'
-                    : <>LP appetite is driven mostly by <Jargon term="Dpi">DPI</Jargon> — cash actually returned — then by marks, LP confidence and your reputation. They will commit <strong>${nextSize}M</strong> to the next vehicle.</>}
+                    ? 'Your LPs have declined to re-up. Without realisations and a credible story, there is no successor fund, which is how most emerging managers actually end.'
+                    : <>LP appetite is driven mostly by <Jargon term="Dpi">DPI</Jargon> (cash actually returned), then by marks, LP confidence and your reputation. They will commit <strong>${nextSize}M</strong> to the next vehicle.</>}
                 </div>
                 {sizeMult > 0 && portfolio.length > 0 && (
                   <div style={{ padding: '10px 12px', background: '#f8f8f6', borderRadius: '10px', marginBottom: '12px', fontSize: '11px', color: '#666', lineHeight: 1.5 }}>
@@ -3020,7 +3020,7 @@
                     <div style={{ padding: '10px', background: '#f8f8f6', borderRadius: '8px', marginBottom: '14px', fontSize: '11px', color: '#666' }}>
                       <Jargon term="Pro-rata">Pro-rata</Jargon>: <strong>${current.payload.proRataAmount.toFixed(1)}M</strong> · <Jargon term="Dry powder">Dry powder</Jargon>: <strong>${dryPowder.toFixed(1)}M</strong>
                     </div>
-                    {current.payload.scenario.isDown && <div style={{ padding: '8px 10px', background: '#fef2f2', borderRadius: '8px', color: '#b91c1c', fontSize: '11px', lineHeight: 1.4 }}>⚠️ A <Jargon term="Down round">down round</Jargon>. Passing means heavy <Jargon term="Dilution">dilution</Jargon> — this is exactly what <Jargon term="Pro-rata">pro-rata rights</Jargon> exist to defend against.</div>}
+                    {current.payload.scenario.isDown && <div style={{ padding: '8px 10px', background: '#fef2f2', borderRadius: '8px', color: '#b91c1c', fontSize: '11px', lineHeight: 1.4 }}>⚠️ A <Jargon term="Down round">down round</Jargon>. Passing means heavy <Jargon term="Dilution">dilution</Jargon>; this is exactly what <Jargon term="Pro-rata">pro-rata rights</Jargon> exist to defend against.</div>}
                   </div>
                   <div style={s.modalFooter}>
                     <Btn variant="secondary" onClick={() => handleFollowOn(false)}>{current.payload.scenario.isDown ? 'Accept dilution' : 'Pass'}</Btn>
@@ -3037,10 +3037,10 @@
                   <div style={s.modalHeader}><span style={{ fontSize: '15px', fontWeight: '600' }}>Add-On Acquisition</span></div>
                   <div style={s.modalBody}>
                     <p style={{ fontSize: '13px', color: '#444', marginBottom: '14px', lineHeight: 1.5 }}>
-                      A smaller competitor has come up for sale that would fold neatly into <strong>{current.payload.company.name}</strong>. Bolting it on costs <strong>${current.payload.cost.toFixed(1)}M</strong> and should lift value by roughly {Math.round(current.payload.uplift * 100)}% — if the integration goes well.
+                      A smaller competitor has come up for sale that would fold neatly into <strong>{current.payload.company.name}</strong>. Bolting it on costs <strong>${current.payload.cost.toFixed(1)}M</strong> and should lift value by roughly {Math.round(current.payload.uplift * 100)}%, if the integration goes well.
                     </p>
                     <div style={{ padding: '10px', background: '#f8f8f6', borderRadius: '8px', fontSize: '11px', color: '#666', lineHeight: 1.5 }}>
-                      <Jargon term="Buy-and-build">Buy-and-build</Jargon> is now behind most buyout activity: small companies trade at lower multiples than the enlarged group does when you sell it. Integration risk here is {Math.round(current.payload.integrationRisk * 100)}% — stronger operating partners bring that down.
+                      <Jargon term="Buy-and-build">Buy-and-build</Jargon> is now behind most buyout activity: small companies trade at lower multiples than the enlarged group does when you sell it. Integration risk here is {Math.round(current.payload.integrationRisk * 100)}%; stronger operating partners bring that down.
                     </div>
                   </div>
                   <div style={s.modalFooter}>
@@ -3107,7 +3107,7 @@
                   </div>
                   <div style={s.modalBody}>
                     <div style={{ fontSize: '12px', color: '#666', marginBottom: '14px', lineHeight: 1.5 }}>
-                      ${icReview.terms.amount.toFixed(1)}M at {icReview.terms.multiple.toFixed(1)}x — {(icReview.terms.amount / fundSize * 100).toFixed(0)}% of the fund. A cheque this size needs <Jargon term="Investment committee">IC</Jargon> approval: two of three partners must vote yes.
+                      ${icReview.terms.amount.toFixed(1)}M at {icReview.terms.multiple.toFixed(1)}x, {(icReview.terms.amount / fundSize * 100).toFixed(0)}% of the fund. A cheque this size needs <Jargon term="Investment committee">IC</Jargon> approval: two of three partners must vote yes.
                     </div>
                     {icReview.result.votes.map((v, i) => (
                       <div key={i} style={{ padding: '10px 12px', borderRadius: '10px', marginBottom: '8px', background: v.vote ? '#f0fdf4' : '#fef2f2', border: `1px solid ${v.vote ? '#bbf7d0' : '#fecaca'}` }}>
@@ -3218,7 +3218,7 @@
                           onChange={e => setNegotiation(p => ({ ...p, terms: { ...p.terms, leverage: parseInt(e.target.value, 10) / 100 } }))}
                           style={{ width: '100%' }} />
                         <div style={{ fontSize: '10px', color: '#999', lineHeight: 1.45, marginTop: '4px' }}>
-                          Debt shrinks the equity you commit and magnifies the return on it — and the loss if trading disappoints. Breach a <Jargon term="Covenant">covenant</Jargon> and the lender takes control.
+                          Debt shrinks the equity you commit and magnifies the return on it, and the loss if trading disappoints. Breach a <Jargon term="Covenant">covenant</Jargon> and the lender takes control.
                         </div>
                       </div>
                     )}
@@ -3267,7 +3267,7 @@
                   </div>
                   <div style={{ ...s.modalBody, overflowY: 'auto' }}>
                     <div style={{ fontSize: '11px', color: '#666', lineHeight: 1.5, marginBottom: '12px', padding: '10px', background: '#f8f8f6', borderRadius: '10px' }}>
-                      The <Jargon term="Management fee">management fee</Jargon> is charged to the fund every quarter whether you need it or not, and it is what pays for the firm. Build beyond what the fee supports and the shortfall is drawn from the fund as well — capital that will never be invested. Nobody can afford all nine tracks, so choose the shape of firm you want to be. Fee left over after costs is yours to keep{gpEarnings > 0 ? `, and you have banked $${gpEarnings.toFixed(1)}M of it so far` : ''}.
+                      The <Jargon term="Management fee">management fee</Jargon> is charged to the fund every quarter whether you need it or not, and it is what pays for the firm. Build beyond what the fee supports and the shortfall is drawn from the fund as well, capital that will never be invested. Nobody can afford all nine tracks, so choose the shape of firm you want to be. Fee left over after costs is yours to keep{gpEarnings > 0 ? `, and you have banked $${gpEarnings.toFixed(1)}M of it so far` : ''}.
                     </div>
                     {UPGRADE_KEYS.map(k => {
                       const u = UPGRADES[k];
@@ -3317,7 +3317,7 @@
               <div style={s.modal} onClick={() => setShowFullLog(false)}>
                 <div style={{ ...s.modalContent, maxWidth: '520px', maxHeight: '84vh', display: 'flex', flexDirection: 'column' }} onClick={e => e.stopPropagation()}>
                   <div style={s.modalHeader}>
-                    <span style={{ fontSize: '15px', fontWeight: '600' }}>Fund activity — {fundName}</span>
+                    <span style={{ fontSize: '15px', fontWeight: '600' }}>Fund activity: {fundName}</span>
                     <button onClick={() => setShowFullLog(false)} style={{ background: 'none', border: 'none', fontSize: '20px', color: '#999', cursor: 'pointer' }}>×</button>
                   </div>
                   <div style={{ ...s.modalBody, overflowY: 'auto' }}>
@@ -3439,7 +3439,7 @@
                 <div id="dealflow" style={s.sectionTitle}>Deal Flow ({dealFlow.length})</div>
                 {dealFlow.length === 0 ? (
                   <div style={{ ...s.empty, padding: '24px', background: '#fff', borderRadius: '12px', border: '1px solid #e5e5e5' }}>
-                    Nothing on the desk. Advance the quarter — better sourcing and a stronger brand bring more in.
+                    Nothing on the desk. Advance the quarter; better sourcing and a stronger brand bring more in.
                   </div>
                 ) : dealFlow.map((d, idx) => {
                   const S = SECTORS[d.sector];
@@ -3452,8 +3452,8 @@
                       {!d.isHot && !d.hasWalked && d.quarterAppeared && (quarter - d.quarterAppeared) >= 2 && (
                         <div style={{ display: 'inline-flex', gap: '4px', fontSize: '10px', padding: '4px 8px', background: '#f5f5f3', color: '#999', borderRadius: '100px', fontWeight: '500', marginBottom: '8px' }}>⏳ Going cold · {3 - (quarter - d.quarterAppeared)}Q left</div>
                       )}
-                      {d.offThesis && <div style={{ fontSize: '10px', color: '#92400e', marginBottom: '6px' }}>⚠️ Outside your stated thesis — the IC will ask why, and so will your LPs</div>}
-                      {d.negotiationHistory.length > 0 && !d.hasWalked && <div style={{ fontSize: '10px', color: '#92400e', marginBottom: '6px' }}>⚠️ Already negotiated once — patience is shorter now</div>}
+                      {d.offThesis && <div style={{ fontSize: '10px', color: '#92400e', marginBottom: '6px' }}>⚠️ Outside your stated thesis; the IC will ask why, and so will your LPs</div>}
+                      {d.negotiationHistory.length > 0 && !d.hasWalked && <div style={{ fontSize: '10px', color: '#92400e', marginBottom: '6px' }}>⚠️ Already negotiated once; patience is shorter now</div>}
 
                       <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '10px', gap: '10px' }}>
                         <div>
@@ -3646,7 +3646,7 @@
                 <div style={s.sideCard}>
                   <div style={s.sectionTitle}><Jargon term="Exits">Exits</Jargon> ({exits.length})</div>
                   <div style={{ fontSize: '10px', color: '#999', marginBottom: '6px', lineHeight: 1.4 }}>
-                    <Jargon term="Recycling">Recycling</Jargon> headroom ${recycleRoom.toFixed(0)}M of ${recycleCapacity.toFixed(0)}M — proceeds beyond it go straight to LPs
+                    <Jargon term="Recycling">Recycling</Jargon> headroom ${recycleRoom.toFixed(0)}M of ${recycleCapacity.toFixed(0)}M; proceeds beyond it go straight to LPs
                   </div>
                   {exits.length === 0 ? <div style={{ ...s.empty, padding: '6px 0' }}>None yet</div> : (
                     <div style={{ maxHeight: '90px', overflowY: 'auto' }}>

@@ -132,7 +132,8 @@
     }
 
     /* ── Colour schemes ──────────────────────────────────────────────────
-       Picked from the top bar: lucas' own colours (og), Vercel and LSE.
+       Picked from the top bar: lucas' own colours (og), Berzosa and LSE.
+       (Berzosa is still stored as 'vercel', so saved choices keep working.)
        Each comes in light and dark; the Light/Dark switch picks which.
        og is the stylesheet itself, so it paints nothing. */
     var SCHEMES = {
@@ -248,7 +249,7 @@
     if (get('theme') === 'custom' || scheme() !== 'og') render();
 
     /* The theme toggles on the other pages: under a custom palette they drop it
-       and go back to lucas' colours; under Vercel or LSE they flip that scheme
+       and go back to lucas' colours; under Berzosa or LSE they flip that scheme
        between light and dark. Capture the click before the page's own handler. */
     document.addEventListener('click', function (e) {
         if (!on || !e.target || !e.target.closest) return;
