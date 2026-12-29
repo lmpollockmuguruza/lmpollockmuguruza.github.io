@@ -7,9 +7,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300;1,9..40,400&display=swap" rel="stylesheet">
+<script src="../palette.js" data-profile="solid"></script>
+<script src="../theme-ctl.js"></script>
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 :root{
+    --burgundy:var(--blue);
     --bg:#f5f1eb;--bg-card:#ece8e0;--bg-deep:#e3ded5;
     --ink:#1a1714;--ink-s:#3d3830;--ink-m:#7a7368;--ink-f:#a09890;--ink-g:#c8c2b8;
     --blue:#3d6a9f;--blue-h:#2d5580;--blue-p:#a8c8e8;--blue-w:rgba(61,106,159,.07);--blue-gl:rgba(61,106,159,.14);
@@ -29,6 +32,12 @@
     --brd:rgba(232,228,221,.06);
     --glass-bg:rgba(30,28,26,.5);--glass-brd:rgba(255,255,255,.08);--glass-sh:0 8px 32px rgba(0,0,0,.2);
 }
+/* another scheme or the reader's own palette (palette.js): this page's names follow it */
+html.painted{
+    --ink-s:var(--ink-soft);--ink-m:var(--ink-muted);--ink-f:var(--ink-faint);--ink-g:var(--ink-ghost);
+    --blue:var(--burgundy);--blue-h:var(--burgundy-dark);--blue-p:color-mix(in srgb,var(--burgundy) 45%,var(--bg));--blue-w:var(--burgundy-wash);--blue-gl:var(--burgundy-glow);
+    --bg-deep:var(--bg-warm);--brd:var(--border);--glass-bg:color-mix(in srgb,var(--bg-card) 60%,transparent);--glass-brd:var(--border);
+}
 html{font-size:16px;-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
 body{font-family:'DM Sans',-apple-system,sans-serif;background:var(--bg);color:var(--ink-s);min-height:100vh;line-height:1.6;transition:background .5s var(--e),color .5s var(--e);overflow-x:hidden}
 ::selection{background:var(--blue);color:var(--bg)}
@@ -42,12 +51,6 @@ body{font-family:'DM Sans',-apple-system,sans-serif;background:var(--bg);color:v
 .back-link svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.5;transition:transform .3s var(--e)}
 .back-link:hover svg{transform:translateX(-3px)}
 .topbar-right{display:flex;align-items:center;gap:.6rem}
-.icon-btn{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border:1px solid var(--brd);border-radius:50%;background:transparent;cursor:pointer;transition:all .3s var(--e);color:var(--ink-f)}
-.icon-btn:hover{border-color:var(--blue-gl);color:var(--blue);background:var(--blue-w)}
-.icon-btn svg{width:14px;height:14px;fill:currentColor;transition:transform .4s var(--es)}
-.icon-btn:hover svg{transform:rotate(20deg)}
-.icon-btn .icon-sun{display:none}.icon-btn .icon-moon{display:block}
-[data-theme="dark"] .icon-btn .icon-sun{display:block}[data-theme="dark"] .icon-btn .icon-moon{display:none}
 
 /* SCROLL HERO */
 .scroll-hero{position:relative;height:155vh;overflow:hidden}
@@ -265,8 +268,6 @@ body{font-family:'DM Sans',-apple-system,sans-serif;background:var(--bg);color:v
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 ::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--ink-g);border-radius:3px}
-.theme-toggle-end{display:none;justify-content:center}
-@media(max-width:768px){#themeToggle{display:none}.theme-toggle-end{display:flex}}
 </style>
     <script src="../cursor-trace.js" defer></script>
     <script src="../re-ink.js" defer></script>
@@ -276,7 +277,7 @@ body{font-family:'DM Sans',-apple-system,sans-serif;background:var(--bg);color:v
 <nav class="topbar" id="topbar">
     <a href="../" class="back-link"><svg viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg><span class="reink">lucas</span></a>
     <div class="topbar-right">
-        <button class="icon-btn" id="themeToggle" aria-label="Toggle theme"><svg class="icon-moon" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/></svg><svg class="icon-sun" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"/></svg></button>
+        <theme-ctl og-light="#3d6a9f" og-dark="#7baaf0"></theme-ctl>
     </div>
 </nav>
 
@@ -322,7 +323,6 @@ body{font-family:'DM Sans',-apple-system,sans-serif;background:var(--bg);color:v
         </div>
     </div>
 
-    <div class="theme-toggle-end"><button class="icon-btn" id="themeToggleEnd" aria-label="Toggle theme"><svg class="icon-moon" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/></svg><svg class="icon-sun" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"/></svg></button></div>
     <footer class="pf">
         <div class="pfl"><a href="../">&larr; lucas</a> &middot; data via <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a></div>
         <div class="pfr" id="footerQuote"></div>
@@ -851,17 +851,10 @@ function updateMeta(raining){
 }
 function init(){var today=new Date(),past=new Date(today);past.setDate(past.getDate()-LK);var s=fmt(past),e=fmt(today);
     Promise.all([api('london',s,e),api('manchester',s,e)]).then(function(r){wc.london={dates:r[0].time,precip:r[0].precipitation_sum};wc.manchester={dates:r[1].time,precip:r[1].precipitation_sum};render()}).catch(function(err){console.warn('API unavailable, using demo data:',err.message);isDemo=true;wc.london=mkDemo(LK,.45);wc.manchester=mkDemo(LK,.52);render()})}
-var htmlEl=document.documentElement;
-function gT(){var s=localStorage.getItem('rain-theme');if(s==='dark')return'dark';if(s==='light')return'light';return matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'}
-function sT(t){t==='dark'?htmlEl.setAttribute('data-theme','dark'):htmlEl.removeAttribute('data-theme')}
-sT(gT());
-document.getElementById('themeToggle').addEventListener('click',function(){var d=htmlEl.getAttribute('data-theme')==='dark';var n=d?'light':'dark';sT(n);localStorage.setItem('rain-theme',n)});
-matchMedia('(prefers-color-scheme:dark)').addEventListener('change',function(e){if(!localStorage.getItem('rain-theme'))sT(e.matches?'dark':'light')});
 var tick=false;addEventListener('scroll',function(){if(!tick){requestAnimationFrame(function(){document.getElementById('topbar').classList.toggle('scrolled',scrollY>40);tick=false});tick=true}});
 init();
 })();
 </script>
-<script>document.getElementById("themeToggleEnd").addEventListener("click",function(){document.getElementById("themeToggle").click()});</script>
 <script>(function(){if(!('highlights' in CSS)||typeof Highlight!=='function')return;var iOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);if(!iOS)return;document.addEventListener('selectionchange',function(){var s=document.getSelection();if(!s||s.isCollapsed||!s.rangeCount){CSS.highlights.delete('selmirror');return}var h=new Highlight();for(var i=0;i<s.rangeCount;i++)h.add(s.getRangeAt(i));CSS.highlights.set('selmirror',h)})})();</script>
 </body>
 </html>

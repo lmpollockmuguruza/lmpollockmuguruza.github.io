@@ -12,7 +12,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
-    <script src="palette.js?v=2"></script>
+    <script src="palette.js?v=3"></script>
+    <script src="theme-ctl.js"></script>
     <script src="lpm-mark.js" defer></script>
     <script src="cursor-trace.js" defer></script>
     <script src="re-ink.js" defer></script>
@@ -98,32 +99,8 @@
         .topbar-nav a.active{color:var(--burgundy)}
         .topbar-nav a.active::after{transform:scaleX(1)}
         .topbar-right{display:flex;align-items:center;justify-content:flex-end;gap:.5rem}
-        /* THEME — one circle opens the Light/Dark switch and the colour schemes (OG, Berzosa, LSE) */
-        .theme-ctl{display:flex;align-items:center;gap:.5rem}
-        .mode-switch{display:inline-flex;padding:3px;border:var(--glass-border);border-radius:999px;background:var(--bg-glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-        .mode-switch button{min-height:28px;padding:0 .8rem;border:0;border-radius:999px;background:none;font-family:'DM Sans',sans-serif;font-size:.72rem;letter-spacing:.02em;color:var(--ink-2);cursor:pointer;transition:color var(--transition),background var(--transition)}
-        .mode-switch button:hover{color:var(--burgundy)}
-        .mode-switch button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-        .scheme{position:relative;display:flex}
-        .scheme i,.scheme-btn i{display:block;flex:none;width:16px;height:16px;border-radius:50%;background:var(--sa,var(--burgundy))}
-        .scheme-btn{display:grid;place-items:center;width:36px;height:36px;padding:0;border:var(--glass-border);border-radius:50%;background:var(--bg-glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);cursor:pointer;transition:border-color var(--transition),box-shadow var(--transition)}
-        .scheme-btn:hover,.scheme.open .scheme-btn{border-color:var(--border-hover);box-shadow:0 2px 12px var(--burgundy-glow)}
-        .scheme-btn i{width:18px;height:18px}
-        .scheme-pop{position:absolute;right:0;top:calc(100% + 10px);z-index:5;min-width:190px;padding:6px;display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--border-subtle);border-radius:6px;box-shadow:0 18px 40px -16px rgba(0,0,0,.35);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s var(--ease),transform .3s var(--ease-spring),visibility 0s .3s}
-        .scheme.open .scheme-pop{opacity:1;visibility:visible;transform:none;transition:opacity .2s var(--ease),transform .3s var(--ease-spring)}
-        .scheme-pop>button{display:flex;align-items:center;gap:.7rem;min-height:40px;padding:0 .75rem;border:0;border-radius:4px;background:none;font-family:'DM Sans',sans-serif;font-size:.8rem;color:var(--ink);text-align:left;white-space:nowrap;cursor:pointer;transition:background var(--transition),color var(--transition)}
-        .scheme-pop>button:hover{background:var(--burgundy-wash);color:var(--ink)}
-        .scheme-pop>button[aria-pressed=true]{color:var(--burgundy);font-weight:500}
-        .scheme-pop>button[aria-pressed=true] i{box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--burgundy)}
-        .scheme-pop .mode-switch{display:flex;margin-bottom:6px;background:none;border:1px solid var(--border-subtle);backdrop-filter:none;-webkit-backdrop-filter:none}
-        .scheme-pop .mode-switch button{flex:1;min-height:32px}
-        .scheme-pop small{margin-left:auto;padding-left:.8rem;font-size:.66rem;color:var(--ink-2)}
-        /* inside the floating menu: the picker lies flat as a row of chips */
-        .theme-ctl.flat{flex-direction:column;align-items:flex-start;gap:.75rem;margin-top:14px}
-        .theme-ctl.flat .scheme-btn{display:none}
-        .theme-ctl.flat .scheme-pop{position:static;flex-direction:row;flex-wrap:wrap;gap:6px;min-width:0;padding:0;background:none;border:0;box-shadow:none;opacity:1;visibility:visible;transform:none}
-        .theme-ctl.flat .scheme-pop>button{min-height:34px;padding:0 .8rem 0 .5rem;border:1px solid var(--fnav-rule,var(--border-subtle));border-radius:999px;font-size:.74rem;gap:.5rem}
-        .theme-ctl.flat .scheme-pop small{display:none}
+        /* the colour circle itself is theme-ctl.js; laid flat it closes the floating menu */
+        .fnav-panel theme-ctl{margin-top:12px;padding-top:18px;border-top:1px solid var(--fnav-rule)}
         .topbar.away{transform:translateY(-100%);opacity:0;pointer-events:none}
 
         /* FLOATING NAV — once you scroll down, the top bar slides away and a small
@@ -369,17 +346,7 @@
             <li><a href="#ofinterest" class="nav-link">Of Interest</a></li>
         </ul>
         <div class="topbar-right">
-            <div class="theme-ctl">
-                <div class="scheme" id="schemeTop">
-                    <button type="button" class="scheme-btn" id="schemeBtn" aria-expanded="false" aria-controls="schemePop" aria-label="Appearance"><i></i></button>
-                    <div class="scheme-pop" id="schemePop" role="group" aria-label="Appearance">
-                    <div class="mode-switch" role="group" aria-label="Light or dark"><button type="button" data-mode="light" aria-pressed="false">Light</button><button type="button" data-mode="dark" aria-pressed="false">Dark</button></div>
-                    <button type="button" data-scheme="og" aria-pressed="false"><i></i><span>OG</span><small>lucas' colours</small></button>
-                    <button type="button" data-scheme="vercel" aria-pressed="false"><i></i><span>Berzosa</span></button>
-                    <button type="button" data-scheme="lse" aria-pressed="false"><i></i><span>LSE</span></button>
-                </div>
-                </div>
-            </div>
+            <theme-ctl></theme-ctl>
         </div>
     </nav>
 
@@ -401,14 +368,7 @@
                     <div class="fnav-sub" id="fnavSub"><div class="fnav-sub-in"><div class="fnav-sub-list" id="fnavSubList"></div></div></div>
                 </div>
             </nav>
-            <div class="theme-ctl flat">
-                <div class="mode-switch" role="group" aria-label="Light or dark"><button type="button" data-mode="light" aria-pressed="false">Light</button><button type="button" data-mode="dark" aria-pressed="false">Dark</button></div>
-                <div class="scheme"><div class="scheme-pop" role="group" aria-label="Colour scheme">
-                    <button type="button" data-scheme="og" aria-pressed="false"><i></i><span>OG</span><small>lucas' colours</small></button>
-                    <button type="button" data-scheme="vercel" aria-pressed="false"><i></i><span>Berzosa</span></button>
-                    <button type="button" data-scheme="lse" aria-pressed="false"><i></i><span>LSE</span></button>
-                </div></div>
-            </div>
+            <theme-ctl flat></theme-ctl>
         </div>
     </div>
 
@@ -610,25 +570,6 @@
             await flyToHeader();
         }).catch(()=>{}).finally(()=>endIntro());
 
-        /* THEME — Light/Dark and the scheme (OG, Berzosa, LSE) live in palette.js,
-           so the choice follows the reader to every other page. */
-        const html=document.documentElement;
-        const OG={light:{paper:'#f2efe9',accent:'#6b2737'},dark:{paper:'#111110',accent:'#c4707f'}};
-        function syncThemeUI(){
-            const custom=SitePalette.custom(),m=SitePalette.mode(),sc=custom?null:SitePalette.scheme();
-            document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',!custom&&b.dataset.mode===m));
-            document.querySelectorAll('[data-scheme]').forEach(b=>{const k=b.dataset.scheme,p=(SitePalette.SCHEMES[k]||OG)[m];b.setAttribute('aria-pressed',k===sc);b.style.setProperty('--sa',p.accent)});
-        }
-        const schemeTop=document.getElementById('schemeTop'),schemeBtn=document.getElementById('schemeBtn');
-        const setSchemePop=on=>{schemeTop.classList.toggle('open',on);schemeBtn.setAttribute('aria-expanded',on)};
-        schemeBtn.addEventListener('click',e=>{e.stopPropagation();setSchemePop(!schemeTop.classList.contains('open'))});
-        document.addEventListener('click',e=>{if(!schemeTop.contains(e.target))setSchemePop(false)});
-        document.addEventListener('keydown',e=>{if(e.key==='Escape'&&schemeTop.classList.contains('open')){setSchemePop(false);schemeBtn.focus()}});
-        document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{SitePalette.setMode(b.dataset.mode);syncThemeUI()}));
-        document.querySelectorAll('[data-scheme]').forEach(b=>b.addEventListener('click',()=>{SitePalette.setScheme(b.dataset.scheme);setSchemePop(false);syncThemeUI()}));
-        document.addEventListener('palettechange',syncThemeUI);
-        SitePalette.render();syncThemeUI();
-
         /* YOUR MODE — custom palette. The colours themselves live in palette.js,
            which every page sharing this scheme loads, so a choice made here
            follows the reader into the gallery, the papers, and the rest.
@@ -680,14 +621,13 @@
         const presetWrap=document.getElementById('palettePresets');
         PALETTE_PRESETS.forEach(p=>{const b=document.createElement('button');b.className='palette-preset';b.innerHTML=`<span class="palette-preset-dots"><i style="background:${p.paper}"></i><i style="background:${p.accent}"></i><i style="background:${p.ink}"></i></span>${p.name}`;b.addEventListener('click',()=>{colourDirty=true;writeInputs(p);applyPalette(p)});presetWrap.appendChild(b)});
         function openPalette(){colourDirty=false;syncTrace();writeInputs(savedPalette()||PALETTE_DEFAULT);pOverlay.classList.add('open');pOverlay.setAttribute('aria-hidden','false')}
-        function closePalette(){pOverlay.classList.remove('open');pOverlay.setAttribute('aria-hidden','true');if(window.CursorTrace)CursorTrace.load();setWriting(SitePalette.genzSaved());const saved=savedPalette();if(saved&&localStorage.getItem('theme')==='custom')applyPalette(saved);else SitePalette.render();syncThemeUI()}
+        function closePalette(){pOverlay.classList.remove('open');pOverlay.setAttribute('aria-hidden','true');if(window.CursorTrace)CursorTrace.load();setWriting(SitePalette.genzSaved());const saved=savedPalette();if(saved&&localStorage.getItem('theme')==='custom')applyPalette(saved);else SitePalette.render()}
         document.getElementById('paletteOpen').addEventListener('click',e=>{e.preventDefault();openPalette()});
         document.getElementById('paletteClose').addEventListener('click',closePalette);
         pOverlay.addEventListener('click',e=>{if(e.target===pOverlay)closePalette()});
         document.addEventListener('keydown',e=>{if(e.key==='Escape'&&pOverlay.classList.contains('open'))closePalette()});
-        document.getElementById('paletteSave').addEventListener('click',()=>{if(window.CursorTrace)CursorTrace.save();SitePalette.saveGenz(writingOn);if(colourDirty){const p=readInputs();applyPalette(p);localStorage.setItem('customPalette',JSON.stringify(p));localStorage.setItem('theme','custom')}pOverlay.classList.remove('open');pOverlay.setAttribute('aria-hidden','true');syncThemeUI()});
-        document.getElementById('paletteReset').addEventListener('click',()=>{clearPalette();if(localStorage.getItem('theme')==='custom')localStorage.setItem('theme','light');SitePalette.setScheme('og');writeInputs(PALETTE_DEFAULT);colourDirty=false;if(window.CursorTrace){CursorTrace.reset();syncTrace()}setWriting(false);SitePalette.saveGenz(false);syncThemeUI()});
-        window.matchMedia('(prefers-color-scheme:light)').addEventListener('change',()=>{const t=localStorage.getItem('theme');if(!t||t==='auto'){SitePalette.render();syncThemeUI()}});
+        document.getElementById('paletteSave').addEventListener('click',()=>{if(window.CursorTrace)CursorTrace.save();SitePalette.saveGenz(writingOn);if(colourDirty){const p=readInputs();localStorage.setItem('customPalette',JSON.stringify(p));localStorage.setItem('theme','custom');applyPalette(p)}pOverlay.classList.remove('open');pOverlay.setAttribute('aria-hidden','true')});
+        document.getElementById('paletteReset').addEventListener('click',()=>{clearPalette();if(localStorage.getItem('theme')==='custom')localStorage.setItem('theme','light');SitePalette.setScheme('og');writeInputs(PALETTE_DEFAULT);colourDirty=false;if(window.CursorTrace){CursorTrace.reset();syncTrace()}setWriting(false);SitePalette.saveGenz(false)});
 
         const topbar=document.getElementById('topbar');let ticking=false;
         window.addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(()=>{topbar.classList.toggle('scrolled',window.scrollY>40);navScroll();ticking=false});ticking=true}},{passive:true});

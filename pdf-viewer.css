@@ -79,13 +79,6 @@ a{color:var(--burgundy)}
 .back-link:hover svg{transform:translateX(-3px)}
 .brandmark{--lpm-size:26px;--lpm-ink:var(--ink);--lpm-dot:var(--burgundy);display:inline-block;flex:none;width:var(--lpm-size);height:var(--lpm-size)}
 .topbar-right{display:flex;align-items:center;gap:.5rem}
-.theme-toggle{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border:var(--glass-border);border-radius:50%;background:var(--bg-glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);cursor:pointer;transition:all var(--transition);color:var(--ink-muted)}
-.theme-toggle:hover{border-color:var(--border-hover);color:var(--burgundy);background:var(--bg-glass-strong);box-shadow:0 2px 12px var(--burgundy-glow)}
-.theme-toggle svg{width:14px;height:14px;fill:currentColor;transition:transform .5s var(--ease-spring)}
-.theme-toggle:hover svg{transform:rotate(30deg)}
-.theme-toggle .icon-sun{display:none}.theme-toggle .icon-moon{display:block}
-[data-theme="dark"] .theme-toggle .icon-sun{display:block}
-[data-theme="dark"] .theme-toggle .icon-moon{display:none}
 
 /* PAGE — the document is the page, so it gets the room */
 .page{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:5.6rem 2rem 3rem}
@@ -126,10 +119,6 @@ a{color:var(--burgundy)}
 .spinner{width:22px;height:22px;border:2px solid var(--ink-ghost);border-top-color:var(--burgundy);border-radius:50%;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 
-/* The theme toggle moves below the document on phones, where the topbar
-   has no room for it. */
-.theme-toggle-end{display:none;justify-content:center;padding-top:1.6rem}
-
 /* ENTRANCE */
 [data-anim]{opacity:0;transform:translateY(14px);transition:opacity .7s var(--ease-spring),transform .7s var(--ease-spring)}
 [data-anim].visible{opacity:1;transform:none}
@@ -138,8 +127,6 @@ a{color:var(--burgundy)}
     .topbar{padding:.75rem 1.25rem}
     .page{padding:4.8rem 1.25rem 2.5rem}
     .pdf-frame{height:min(72vh,860px)}
-    #themeToggle{display:none}
-    .theme-toggle-end{display:flex}
     .doc-actions .btn{flex:1 1 auto;justify-content:center}
 }
 
