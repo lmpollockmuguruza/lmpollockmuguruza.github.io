@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>snippet tool — lucas pollock muguruza</title>
+    <title>snippet tool | lucas pollock muguruza</title>
     <link rel="icon" href="../favicon.ico" sizes="32x32">
     <link rel="icon" href="../lpm-favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -255,8 +255,8 @@
                         <div class="field"><label for="as-country">Country</label><input type="text" id="as-country" placeholder="Japan" autocomplete="off"></div>
                         <div class="field"><label for="as-region">Region</label><select id="as-region"><option value="">Select…</option><option value="Latin America">Latin America</option><option value="Europe">Europe</option><option value="Asia">Asia</option><option value="North America">North America</option><option value="Middle East">Middle East</option><option value="Oceania">Oceania</option><option value="Africa">Africa</option></select></div>
                     </div>
-                    <div class="field"><label for="as-url">Link <span style="font-weight:300;text-transform:none;letter-spacing:0;font-size:.65rem;color:var(--ink-faint)">— leave empty for Google Images</span></label><input type="url" id="as-url" placeholder="https://studio-website.com" autocomplete="off"></div>
-                    <div class="field"><label>Tags <span style="font-weight:300;text-transform:none;letter-spacing:0;font-size:.65rem;color:var(--ink-faint)">— click to select multiple</span></label><div class="tag-options" id="asTagOptions"></div></div>
+                    <div class="field"><label for="as-url">Link <span style="font-weight:300;text-transform:none;letter-spacing:0;font-size:.65rem;color:var(--ink-faint)">leave empty for Google Images</span></label><input type="url" id="as-url" placeholder="https://studio-website.com" autocomplete="off"></div>
+                    <div class="field"><label>Tags <span style="font-weight:300;text-transform:none;letter-spacing:0;font-size:.65rem;color:var(--ink-faint)">click to select multiple</span></label><div class="tag-options" id="asTagOptions"></div></div>
                     <div style="margin-bottom:1.25rem"></div>
                     <button class="generate-btn" onclick="generateStudio()">Generate studio entry</button>
                 </div>
@@ -273,14 +273,14 @@
                         <div class="field"><label for="aw-year">Year</label><input type="text" id="aw-year" placeholder="2012" autocomplete="off"></div>
                     </div>
                     <div class="field"><label for="aw-architect">Architect</label><input type="text" id="aw-architect" placeholder="Hiroshi Nakamura & NAP" autocomplete="off"></div>
-                    <div class="field"><label for="aw-url">Link <span style="font-weight:300;text-transform:none;letter-spacing:0;font-size:.65rem;color:var(--ink-faint)">— leave empty for Google Images</span></label><input type="url" id="aw-url" placeholder="https://specific-work-page.com" autocomplete="off"></div>
+                    <div class="field"><label for="aw-url">Link <span style="font-weight:300;text-transform:none;letter-spacing:0;font-size:.65rem;color:var(--ink-faint)">leave empty for Google Images</span></label><input type="url" id="aw-url" placeholder="https://specific-work-page.com" autocomplete="off"></div>
                     <div class="field-row">
                         <div class="field"><label for="aw-lat">Latitude</label><input type="text" id="aw-lat" placeholder="34.395" autocomplete="off"></div>
                         <div class="field"><label for="aw-lng">Longitude</label><input type="text" id="aw-lng" placeholder="132.462" autocomplete="off"></div>
                     </div>
                     <p class="field-help">Tip: search the place on Google Maps, right-click the pin → copy coordinates.</p>
                     <div style="margin-bottom:1rem"></div>
-                    <div class="field"><label>Tags <span style="font-weight:300;text-transform:none;letter-spacing:0;font-size:.65rem;color:var(--ink-faint)">— click to select multiple</span></label><div class="tag-options" id="awTagOptions"></div></div>
+                    <div class="field"><label>Tags <span style="font-weight:300;text-transform:none;letter-spacing:0;font-size:.65rem;color:var(--ink-faint)">click to select multiple</span></label><div class="tag-options" id="awTagOptions"></div></div>
                     <div style="margin-bottom:1.25rem"></div>
                     <button class="generate-btn" onclick="generateWork()">Generate work entry</button>
                 </div>
@@ -322,7 +322,7 @@
             </div>
         </div>
 
-        <footer class="footer"><p id="footerText">paste into <a href="https://github.com/lmpollockmuguruza/lmpollockmuguruza.github.io" target="_blank">index.html</a> — inside the <code>.built-grid</code> div of the Of Interest section</p></footer>
+        <footer class="footer"><p id="footerText">paste into <a href="https://github.com/lmpollockmuguruza/lmpollockmuguruza.github.io" target="_blank">index.html</a>, inside the <code>.built-grid</code> div of the Of Interest section</p></footer>
     </div>
 
     <div class="toast" id="toast">Copied to clipboard</div>
@@ -383,11 +383,11 @@ function switchArchSub(sub){
 function updateFooter(){
     const ft=document.getElementById('footerText');
     if(currentMode==='arch'){
-        ft.innerHTML='paste into <a href="https://github.com/lmpollockmuguruza/lmpollockmuguruza.github.io" target="_blank">architecture/index.html</a> — above the <code>ADD NEW</code> comment';
+        ft.innerHTML='paste into <a href="https://github.com/lmpollockmuguruza/lmpollockmuguruza.github.io" target="_blank">architecture/index.html</a>, above the <code>ADD NEW</code> comment';
     } else if(oiSub==='built'){
-        ft.innerHTML='paste into <a href="https://github.com/lmpollockmuguruza/lmpollockmuguruza.github.io" target="_blank">index.html</a> — inside the <code>.built-grid</code> div of the Of Interest section';
+        ft.innerHTML='paste into <a href="https://github.com/lmpollockmuguruza/lmpollockmuguruza.github.io" target="_blank">index.html</a>, inside the <code>.built-grid</code> div of the Of Interest section';
     } else {
-        ft.innerHTML='paste into <a href="https://github.com/lmpollockmuguruza/lmpollockmuguruza.github.io" target="_blank">index.html</a> — inside the <code>Things I found</code> list (the <code>.substack-list</code> under it) · update the section count';
+        ft.innerHTML='paste into <a href="https://github.com/lmpollockmuguruza/lmpollockmuguruza.github.io" target="_blank">index.html</a>, inside the <code>Things I found</code> list (the <code>.substack-list</code> under it) · update the section count';
     }
 }
 
@@ -463,7 +463,7 @@ function generateBuilt(){
     document.getElementById('pbTitle').textContent=title;
     document.getElementById('pbNote').textContent=note||'';
     document.getElementById('pbMeta').textContent=metaStr;
-    showOutput(raw,hl,'HTML snippet — paste inside .built-grid','built');
+    showOutput(raw,hl,'HTML snippet: paste inside .built-grid','built');
     btnFeedback(document.querySelector('#oi-built .generate-btn'));
 }
 
@@ -498,7 +498,7 @@ function generateFound(){
     document.getElementById('pfNum').textContent=num;
     const pt=document.getElementById('pfTag');
     if(tag){pt.textContent=tag;pt.style.display='inline-block'}else{pt.style.display='none'}
-    showOutput(raw,hl,'HTML snippet — paste inside the Things I found list','found');
+    showOutput(raw,hl,'HTML snippet: paste inside the Things I found list','found');
     btnFeedback(document.querySelector('#oi-found .generate-btn'));
 }
 
@@ -523,7 +523,7 @@ function generateStudio(){
     document.getElementById('apName').textContent=name;
     document.getElementById('apMeta').textContent=country;
     document.getElementById('apTags').innerHTML=tags.map(t=>`<span class="ap-tag">${t}</span>`).join('');
-    showOutput(raw,hl,'JS entry \u2014 paste above ADD NEW STUDIOS','arch');
+    showOutput(raw,hl,'JS entry: paste above ADD NEW STUDIOS','arch');
     btnFeedback(document.querySelector('#arch-studio .generate-btn'));
 }
 
@@ -562,7 +562,7 @@ function generateWork(){
     const mp=[];if(architect)mp.push(architect);if(year)mp.push(year);mp.push(`${city}, ${country}`);
     document.getElementById('apMeta').textContent=mp.join(' \u00b7 ');
     document.getElementById('apTags').innerHTML=tags.map(t=>`<span class="ap-tag">${t}</span>`).join('');
-    showOutput(raw,hl,'JS entry \u2014 paste above ADD NEW WORKS','arch');
+    showOutput(raw,hl,'JS entry: paste above ADD NEW WORKS','arch');
     btnFeedback(document.querySelector('#arch-work .generate-btn'));
 }
 

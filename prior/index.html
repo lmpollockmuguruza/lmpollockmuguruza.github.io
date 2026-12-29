@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Prior — a workbench for research ideas</title>
-<meta name="description" content="Prior — a workbench for research ideas. A local-first instrument for carrying an idea from the moment it occurs to you until it earns a real literature review, a real data request, or a real model. It keeps what you believed before you read anything.">
+<title>Prior: a workbench for research ideas</title>
+<meta name="description" content="Prior: a workbench for research ideas. A local-first instrument for carrying an idea from the moment it occurs to you until it earns a real literature review, a real data request, or a real model. It keeps what you believed before you read anything.">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="../favicon.ico" sizes="32x32">
 <link rel="icon" href="../lpm-favicon.svg" type="image/svg+xml">
@@ -288,7 +288,7 @@ select.f-in{appearance:none;cursor:pointer;background-image:url("data:image/svg+
 .stub-note ul{margin:.7rem 0 0;padding-left:1rem;list-style:none}
 .stub-note li{position:relative;padding-left:.85rem;margin-bottom:.6rem;font-size:.78rem;line-height:1.68}
 .stub-note li:last-child{margin-bottom:0}
-.stub-note li::before{content:'—';position:absolute;left:0;color:var(--burgundy);opacity:.6}
+.stub-note li::before{content:'•';position:absolute;left:0;color:var(--burgundy);opacity:.6}
 .stub-src{display:block;margin-top:.75rem;padding-top:.55rem;border-top:1px solid var(--border-subtle);font-family:var(--mono);font-size:.6rem;color:var(--ink-ghost);letter-spacing:.03em}
 .stub-src a{color:var(--ink-faint);text-decoration:none;border-bottom:1px solid var(--border-subtle)}
 .stub-src a:hover{color:var(--burgundy)}
@@ -443,7 +443,7 @@ table.mx .empty-cell{color:var(--ink-ghost)}
 .about-p a:hover{border-bottom-color:currentColor}
 .varian{list-style:none;margin:.2rem 0 .3rem;padding:0}
 .varian li{position:relative;padding-left:1.5rem;margin-bottom:.85rem;max-width:35.5rem}
-.varian li::before{content:'—';position:absolute;left:0;top:0;color:var(--burgundy);opacity:.55}
+.varian li::before{content:'•';position:absolute;left:0;top:0;color:var(--burgundy);opacity:.55}
 .varian q{display:block;font-family:var(--serif);font-size:1.04rem;font-style:italic;line-height:1.5;color:var(--ink-soft);quotes:none}
 .varian span{display:block;font-size:.79rem;line-height:1.65;color:var(--ink-faint);margin-top:.2rem}
 .v1-badge{display:inline-flex;align-items:center;gap:.4rem;padding:.22rem .6rem;font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--burgundy);background:var(--burgundy-wash);border:1px solid var(--burgundy-glow);border-radius:100px;margin-bottom:.7rem}
@@ -788,7 +788,7 @@ var Store = (function(){
       if (el) el.textContent = 'saved ' + fmtTime(nowISO());
     }).catch(function(err){
       lastError = err; fileHandle = null; mode = 'local';
-      toast('Lost the connection to the file — still saving in this browser.');
+      toast('Lost the connection to the file; still saving in this browser.');
     });
   }, 700);
 
@@ -1033,7 +1033,7 @@ var PROVENANCE = [
   ['paper','A paper'], ['annoyance','An annoyance'], ['teaching','Teaching'], ['other','Somewhere else']
 ];
 var DESIGNS = [
-  ['','—'],
+  ['','Not set'],
   ['did','Difference-in-differences'],
   ['staggered','Staggered / multi-period DiD'],
   ['event','Event study'],
@@ -1058,16 +1058,16 @@ var CLOSE_CAUSES = [
   ['lost interest','Lost interest']
 ];
 var CAUSE_DIAGNOSIS = {
-  'not interesting on reflection': 'A corpus dominated by this means the work is at tier 1 — articulation. The ideas are being captured before they are questions.',
+  'not interesting on reflection': 'A corpus dominated by this means the work is at tier 1: articulation. The ideas are being captured before they are questions.',
   'no variation': 'A corpus dominated by this means you are starting from questions rather than from designs. Try reading institutions first and asking what they happen to randomise.',
   'no data and none coming': 'A corpus dominated by this means your questions outrun the measurement infrastructure. Worth asking earlier who holds the data.',
-  'scooped': 'A corpus dominated by this means you are working in crowded seams — and that your instincts about what is worth doing are shared. Sweep earlier.',
+  'scooped': 'A corpus dominated by this means you are working in crowded seams, and that your instincts about what is worth doing are shared. Sweep earlier.',
   'question was confused': 'A corpus dominated by this is the healthiest failure mode there is. The tool caught it before the data did.',
   'superseded by another idea': 'A corpus dominated by this is a sign of consolidation, not loss. Those ideas did not die; they merged.',
   'lost interest': 'A corpus dominated by this is worth sitting with. Either the ideas are not really yours, or the gap between capture and work is too long.'
 };
 var HANDOFFS = [
-  ['literature','Literature review','A real, comprehensive one — not a sweep.'],
+  ['literature','Literature review','A real, comprehensive one, not a sweep.'],
   ['data','Data scoping','Sources, schemas, coverage, access.'],
   ['model','Model build','Formal or structural work.'],
   ['institutional','Institutional enquiry','A conversation, an FOI, an access request.'],
@@ -1090,7 +1090,7 @@ var T1 = [
   {k:'whoCares', label:'Who cares?', ctl:'radio',
    opts:[['subfield','A subfield'],['policy','A named policy actor'],['me','Neither, but I do']],
    help:'"Neither, but I do" is a legitimate answer and is never counted against an idea here.'},
-  {k:'whoCaresNote', label:'', ctl:'text', ph:'Optional — name them.'},
+  {k:'whoCaresNote', label:'', ctl:'text', ph:'Optional: name them.'},
   {k:'difference', label:'If this worked, what changes?', ctl:'textarea',
    help:'A decision someone makes differently, or a belief someone holds differently.'}
 ];
@@ -1100,9 +1100,9 @@ var T2_PRIOR = [
   {k:'priorNearest', label:'The nearest paper I half-remember', ctl:'textarea',
    ph:"Author, rough year, roughly what it found. Don't look it up."},
   {k:'priorWhyGap', label:"Why I think this hasn't been done", ctl:'select',
-   opts:[['','—'],['no data','No data'],['no variation','No variation'],['nobody cares','Nobody cares'],
+   opts:[['','Not set'],['no data','No data'],['no variation','No variation'],['nobody cares','Nobody cares'],
          ['already done','Already done and I don’t know it'],['other','Other']]},
-  {k:'priorWhyGapNote', label:'', ctl:'text', ph:'Optional — one line.'}
+  {k:'priorWhyGapNote', label:'', ctl:'text', ph:'Optional: one line.'}
 ];
 var T2_SWEEP = [
   {k:'sweepResult', label:'What the first sweep turned up', ctl:'textarea',
@@ -1116,16 +1116,16 @@ var T3_CHAIN = [
    help:'Plain words. "The effect of X on Y for the sort of unit that Z."',
    ph:'The effect of … on … for … , compared to …'},
   {k:'idealExperiment', label:'The experiment you would run with unlimited money and no ethics board', ctl:'textarea',
-   help:'Who is randomised to what, at what level, measured how, over what horizon. If you cannot describe it, the problem is the question, not the data — Angrist and Pischke call that a FUQ, a fundamentally unidentified question; MY457 puts it as Holland does, no causation without manipulation.'},
+   help:'Who is randomised to what, at what level, measured how, over what horizon. If you cannot describe it, the problem is the question, not the data; Angrist and Pischke call that a FUQ, a fundamentally unidentified question; MY457 puts it as Holland does, no causation without manipulation.'},
   {k:'whyInfeasible', label:"Why can't that be run?", ctl:'select',
-   opts:[['','—'],['ethics','Ethics'],['cost','Cost'],['no authority','No authority to do it'],
+   opts:[['','Not set'],['ethics','Ethics'],['cost','Cost'],['no authority','No authority to do it'],
          ['history','The history already happened'],['other','Other']]},
   {k:'assignmentMechanism', label:'What actually assigns treatment in the real world?', ctl:'textarea', crux:true,
    help:'The crux. Institutions, eligibility rules, budget cycles, self-selection, geography, the timing of legislation. You know all of this without touching any data.',
    ph:'Who gets it, who does not, and what decides that.'},
   {k:'design', label:'Which feature of that mechanism mimics the ideal experiment?', ctl:'select', opts:DESIGNS},
   {k:'assumptionSentence', label:'The identifying assumption, as a sentence a sceptic would recognise', ctl:'textarea', big:true, stub:true,
-   help:'Pick a design above and a stub appears. Replace every bracket with your own institutions, units, and outcome — the assumption is a claim about the world, not a property of a file.'},
+   help:'Pick a design above and a stub appears. Replace every bracket with your own institutions, units, and outcome; the assumption is a claim about the world, not a property of a file.'},
   {k:'scepticObjection', label:'The best objection a referee makes', ctl:'textarea',
    help:'Usually: what else changes at that threshold, or at that moment.'},
   {k:'falsifier', label:'What would show the assumption false', ctl:'textarea',
@@ -1134,7 +1134,7 @@ var T3_CHAIN = [
 var T3_ALT = {
   replication: [
     {k:'repSame', label:'What I would do identically', ctl:'textarea',
-     help:'Same data, same code, same specification — say which of the three you mean.'},
+     help:'Same data, same code, same specification; say which of the three you mean.'},
     {k:'repDiffers', label:'What differs', ctl:'textarea',
      help:'New data, new period, new population, or a corrected specification. Be exact: this is the whole contribution.'}
   ],
@@ -1156,7 +1156,7 @@ var T3_ALT = {
 };
 var T3_PRE = {
   reappraisal: [
-    {k:'reapFix', label:'Does my design fix the weak joint — and what does that cost?', ctl:'textarea', crux:true,
+    {k:'reapFix', label:'Does my design fix the weak joint, and what does that cost?', ctl:'textarea', crux:true,
      help:'Every repair buys identification with something: external validity, sample, precision, or a different assumption. Name the price.'}
   ]
 };
@@ -1199,11 +1199,11 @@ regValues(T1); regValues(T2_PRIOR); regValues(T2_SWEEP); regValues(T3_CHAIN); re
 VALUE_LABEL['provenance.source'] = {}; PROVENANCE.forEach(function(p){ VALUE_LABEL['provenance.source'][p[0]] = p[1]; });
 Object.keys(T3_ALT).forEach(function(k){ regLabels(T3_ALT[k]); });
 Object.keys(T3_PRE).forEach(function(k){ regLabels(T3_PRE[k]); });
-ANCHOR_FIELDS.forEach(function(f){ FIELD_LABEL['anchor.'+f.k] = 'Anchor — ' + f.label; });
-FIELD_LABEL['whoCaresNote'] = 'Who cares — who exactly';
-FIELD_LABEL['priorWhyGapNote'] = "Why this hasn't been done — note";
+ANCHOR_FIELDS.forEach(function(f){ FIELD_LABEL['anchor.'+f.k] = 'Anchor: ' + f.label; });
+FIELD_LABEL['whoCaresNote'] = 'Who cares: who exactly';
+FIELD_LABEL['priorWhyGapNote'] = "Why this hasn't been done: note";
 FIELD_LABEL['provenance.source'] = 'Where this came from';
-FIELD_LABEL['provenance.note'] = 'Where this came from — note';
+FIELD_LABEL['provenance.note'] = 'Where this came from: note';
 
 /* ─── assumption stubs ───────────────────────────────────────────────
    Written against the MY457/MY557 lecture slides (Causal Inference for
@@ -1215,11 +1215,11 @@ var STUBS = {
   did: {
     stub: 'Absent [treatment], the average [outcome] among [treated units] would have moved between [pre-period] and [post-period] by exactly the same amount as it did among [comparison units]. [Treated units] did not change their behaviour in advance of [treatment]. And nothing else specific to [treated units] happened at [time].',
     notes: [
-      'Parallel trends is a claim about counterfactual potential outcomes, so it cannot be tested. Pre-trends are indirect evidence at best: those tests are typically less well powered than the test of the effect itself, so you will often "pass" one you should have failed — and conditioning your analysis on having passed it biases what you then report (Roth 2020).',
+      'Parallel trends is a claim about counterfactual potential outcomes, so it cannot be tested. Pre-trends are indirect evidence at best: those tests are typically less well powered than the test of the effect itself, so you will often "pass" one you should have failed, and conditioning your analysis on having passed it biases what you then report (Roth 2020).',
       'It is not invariant to scale. Parallel trends in the level of [outcome] implies non-parallel trends in its log, and vice versa. Say which scale you are claiming it on, and why that is the scale the behaviour lives on.',
       'No anticipation is a separate assumption, not a corollary. If treated units respond before [treatment] arrives, the pre-period mean is no longer the untreated potential outcome and the estimate is biased even where trends are genuinely parallel.',
       'The usual ways parallel trends breaks: a time-varying confounder, a bundled or compound treatment arriving at the same moment, and spillovers that move the comparison group.',
-      'If it is only plausible within strata — within regions, within sectors, within firm sizes — then say so. Conditional parallel trends is a weaker and often more defensible claim, and it changes the estimator.'
+      'If it is only plausible within strata (within regions, within sectors, within firm sizes), then say so. Conditional parallel trends is a weaker and often more defensible claim, and it changes the estimator.'
     ]
   },
   staggered: {
@@ -1227,17 +1227,17 @@ var STUBS = {
     notes: [
       'With staggered timing, two-way fixed effects returns a weighted average of every available 2×2 comparison, and those weights can be negative. Some of the comparisons are forbidden: they use already-treated units as controls, so you subtract off other units’ treatment effects. The result can mislead up to a sign flip (Goodman-Bacon 2021).',
       'TWFE has a causal difference-in-differences interpretation only under parallel trends and no anticipation plus either homogeneous effects across units, or uniform timing with constant effects over time. If you are not willing to assert one of those, name a different estimand instead.',
-      'The defensible route is the group-time ATT — the effect for the cohort first treated at g, in period t — aggregated in a way you can defend (Callaway and Sant’Anna 2021); or a counterfactual estimator that models only Y(0) from pre-treatment data and so never makes a forbidden comparison (Liu, Wang and Xu 2022).',
+      'The defensible route is the group-time ATT, the effect for the cohort first treated at g, in period t, aggregated in a way you can defend (Callaway and Sant’Anna 2021); or a counterfactual estimator that models only Y(0) from pre-treatment data and so never makes a forbidden comparison (Liu, Wang and Xu 2022).',
       'Say which comparison group you mean: never-treated or not-yet-treated. They are different assumptions and they fail for different reasons.',
       'Also say whether treatment is absorbing. If units can switch back off, most of the standard results no longer apply as stated.',
       'Modern estimators are lower-powered than TWFE, so point estimates move around. That is a reason to get the design and the falsification right first, not a reason to go back to TWFE.'
     ]
   },
   event: {
-    stub: 'Absent [treatment], the average [outcome] among [treated units] would have continued on the same path relative to [comparison units] in every period around [event] — before it as well as after. Any pre-event difference is a trend violation, not an effect.',
+    stub: 'Absent [treatment], the average [outcome] among [treated units] would have continued on the same path relative to [comparison units] in every period around [event], before it as well as after. Any pre-event difference is a trend violation, not an effect.',
     notes: [
-      'An event study is a difference-in-differences with treatment fully interacted with relative time. It inherits parallel trends and no anticipation, and adds a picture of them — it does not weaken them.',
-      'Flat pre-period coefficients are weak evidence. Report the minimum detectable effect of the pre-test, or uniform confidence bands, or a sensitivity analysis over how large a linear trend violation your result survives (Rambachan and Roth 2022) — not just a set of insignificant leads.',
+      'An event study is a difference-in-differences with treatment fully interacted with relative time. It inherits parallel trends and no anticipation, and adds a picture of them; it does not weaken them.',
+      'Flat pre-period coefficients are weak evidence. Report the minimum detectable effect of the pre-test, or uniform confidence bands, or a sensitivity analysis over how large a linear trend violation your result survives (Rambachan and Roth 2022), not just a set of insignificant leads.',
       'Pay attention to substantive size, not only to significance. A pre-trend that is small relative to your effect but precisely estimated is a different problem from one that is large and noisy.',
       'With staggered adoption, relative-period coefficients are only interpretable if effects are constant across cohorts. Otherwise use a cohort-aware estimator and say so here.'
     ]
@@ -1245,18 +1245,18 @@ var STUBS = {
   rd: {
     stub: 'In the absence of [treatment], the average [outcome] would have varied smoothly through [cut-off], so units just below it are a credible stand-in for what units just above would have looked like untreated. Nothing else changes discontinuously at [cut-off], and units cannot precisely control which side of it they land on.',
     notes: [
-      'Continuity is an assumption about potential outcomes at the threshold — that E[Y(0)|X=x] and E[Y(1)|X=x] are continuous at [cut-off]. What it identifies is local: the effect at the cut-off, for units at the cut-off, and nowhere else. Say plainly whether that is the estimand you wanted.',
-      'The local randomisation framing — as-if random assignment within a window around the cut-off — is a strictly stronger claim than continuity. If you mean to use it, name the window and say why treatment is as good as randomly assigned inside it.',
+      'Continuity is an assumption about potential outcomes at the threshold: that E[Y(0)|X=x] and E[Y(1)|X=x] are continuous at [cut-off]. What it identifies is local: the effect at the cut-off, for units at the cut-off, and nowhere else. Say plainly whether that is the estimand you wanted.',
+      'The local randomisation framing (as-if random assignment within a window around the cut-off) is a strictly stronger claim than continuity. If you mean to use it, name the window and say why treatment is as good as randomly assigned inside it.',
       'The three things that actually break it: something else changes at the same cut-off (a bundled eligibility rule), units sort across it, and data jumpy enough to manufacture a discontinuity anywhere.',
       'Falsification is unusually cheap here and you should name which you will run: a density test for sorting, continuity tests on covariates using the same specification, placebo cut-offs, a donut estimate, and sensitivity across bandwidth and polynomial choices.',
-      'If assignment at [cut-off] is only probabilistic, this is a fuzzy design: you need the IV assumptions — monotonicity, exclusion, relevance — on top of continuity, and what you identify is the effect for compliers at the threshold.'
+      'If assignment at [cut-off] is only probabilistic, this is a fuzzy design: you need the IV assumptions (monotonicity, exclusion, relevance) on top of continuity, and what you identify is the effect for compliers at the threshold.'
     ]
   },
   iv: {
-    stub: '[Instrument] moves [treatment] for a non-trivial group of units (relevance). Who gets [instrument] is as good as random, at least conditional on [covariates] (ignorability). [Instrument] can affect [outcome] only through [treatment], and through no other channel (exclusion). And nobody is pushed the opposite way by it (monotonicity — no defiers). What that identifies is the effect for compliers, not for everyone.',
+    stub: '[Instrument] moves [treatment] for a non-trivial group of units (relevance). Who gets [instrument] is as good as random, at least conditional on [covariates] (ignorability). [Instrument] can affect [outcome] only through [treatment], and through no other channel (exclusion). And nobody is pushed the opposite way by it (monotonicity: no defiers). What that identifies is the effect for compliers, not for everyone.',
     notes: [
       'The exclusion restriction is not testable and is usually where the argument dies. It claims every other path from [instrument] to [outcome] is closed. Write out the two or three most plausible other channels and say, one by one, why each is shut.',
-      'Ignorability of the instrument has to be more plausible than ignorability of [treatment] itself, otherwise the instrument has bought you nothing — you have only moved the assumption somewhere less visible.',
+      'Ignorability of the instrument has to be more plausible than ignorability of [treatment] itself, otherwise the instrument has bought you nothing: you have only moved the assumption somewhere less visible.',
       'Monotonicity is substantive, not technical: it says [instrument] pushes everyone in the same direction, or leaves them alone. Name the group you think might be pushed the other way, and say why they do not exist or do not matter.',
       'A weak first stage makes both bias and inference worse. Say in words roughly how much of [treatment] you expect [instrument] to move, and for whom.',
       'The compliers are defined by the instrument. Describe them: if they are a strange corner of the population, the LATE is a strange number even when every assumption holds.'
@@ -1267,7 +1267,7 @@ var STUBS = {
     notes: [
       'Synthetic control is the answer when parallel trends is implausible because confounders vary over both units and time. Rather than assume a common trend, it builds a comparison unit that tracks the treated unit in levels and in trend before treatment (Abadie 2020).',
       'Pre-period fit is necessary, not sufficient. A long pre-period with a good fit is evidence; a short one is curve fitting. Say how many pre-periods you would need before you would believe it.',
-      'The donor pool is an assumption. Every unit in it must be plausibly unaffected by [treatment] — no spillovers, no anticipation, no shared shock at [time].',
+      'The donor pool is an assumption. Every unit in it must be plausibly unaffected by [treatment]: no spillovers, no anticipation, no shared shock at [time].',
       'Inference is by placebo: the estimated effect has to be large relative to the same exercise run on units that were never treated. Say now what would count as large.'
     ]
   },
@@ -1283,7 +1283,7 @@ var STUBS = {
   structural: {
     stub: 'Behavioural primitives assumed: [preferences, technology, information, timing]. What pins down each parameter: [which variation or moment in the data identifies which parameter]. What the model cannot speak to: [the questions this structure rules out by construction].',
     notes: [
-      'A structural model buys extrapolation and counterfactuals in exchange for assumptions you have to write down. The honest version names, parameter by parameter, the specific variation that identifies it — not "the model is estimated by GMM".',
+      'A structural model buys extrapolation and counterfactuals in exchange for assumptions you have to write down. The honest version names, parameter by parameter, the specific variation that identifies it, not "the model is estimated by GMM".',
       'Say which primitives are doing the work and which are convenience. If a functional form is carrying a result, that is a finding about the model, not about the world.',
       'Name the questions the model is silent on. A model that appears to answer everything is answering by assumption.',
       'If there is a reduced-form moment the model should match and does not, say now what you would do about it.'
@@ -1293,7 +1293,7 @@ var STUBS = {
     stub: '[Units] are randomised to [arms] at the level of [unit of randomisation], so assignment is independent of potential outcomes by construction. One unit’s assignment does not change another unit’s [outcome] (no interference), and [treatment] means the same thing everywhere it is delivered (no hidden versions). Whoever ends up missing from [outcome] measurement is missing for reasons unrelated to their assignment.',
     notes: [
       'Randomisation buys you independence, not SUTVA. No interference and no different versions of treatment are separate assumptions, and in field settings they are usually the ones that bite: spillovers, contagion, dilution, and implementation that drifts across sites.',
-      'Randomise and analyse at the same level. If assignment is clustered — schools, villages, wards — the inference has to be clustered too, and with fewer than about thirty clusters the standard asymptotics are not to be trusted.',
+      'Randomise and analyse at the same level. If assignment is clustered (schools, villages, wards), the inference has to be clustered too, and with fewer than about thirty clusters the standard asymptotics are not to be trusted.',
       'If compliance is imperfect, randomisation identifies the intention-to-treat effect. Getting from there to the effect of treatment needs the IV assumptions, and delivers the effect for compliers only.',
       'Differential attrition dismantles the design after the fact. Say now how you would detect it and what you would report if you found it.'
     ]
@@ -1303,24 +1303,24 @@ var STUBS = {
     notes: [
       'Descriptive by design is a legitimate choice, not a failure to find an instrument. But it has to be a choice: say what the description buys, and say plainly that the causal question stays open.',
       'The failure mode is causal language smuggled in through verbs. Write the claim without "effect", "impact", "drives", or "leads to", and see whether it still says what you meant.',
-      'Say what would make the pattern uninteresting — a composition change, a measurement artefact, a mechanical accounting identity — and how you would rule each out.'
+      'Say what would make the pattern uninteresting (a composition change, a measurement artefact, a mechanical accounting identity) and how you would rule each out.'
     ]
   },
   unknown: {
     stub: '',
     notes: [
-      'This is a perfectly good place to sit. What actually assigns treatment — step 4 — is worth writing long before you know the design, and more often than not the design falls out of it.',
+      'This is a perfectly good place to sit. What actually assigns treatment (step 4) is worth writing long before you know the design, and more often than not the design falls out of it.',
       'If you have written the assignment mechanism and still cannot name a design, the useful next question is usually not "which method?" but "which part of this mechanism produces variation that someone did not choose?"'
     ]
   }
 };
-var STUB_SOURCE = 'Grounded in the MY457/MY557 lecture slides — Causal Inference for Observational and Experimental Studies, Department of Methodology, LSE.';
+var STUB_SOURCE = 'Grounded in the MY457/MY557 lecture slides: Causal Inference for Observational and Experimental Studies, Department of Methodology, LSE.';
 
 /* ─── the first-sweep prompt ────────────────────────────── */
 function sweepPrompt(idea){
   var L = [];
   L.push("I'm at the earliest stage of developing a research idea. I want to know what");
-  L.push('already exists — not advice on how to proceed, and not encouragement.');
+  L.push('already exists, not advice on how to proceed, and not encouragement.');
   L.push('');
   if (ANCHORED[idea.type] && (has(idea.anchor.citation) || has(idea.anchor.theirClaim))){
     L.push('THE ANCHOR PAPER');
@@ -1431,7 +1431,7 @@ function ideaMarkdown(idea){
     L.push('## People'); L.push('');
     idea.people.forEach(function(p){
       if (!has(p.name)) return;
-      L.push('- ' + (p.contacted ? '[x] ' : '[ ] ') + trim(p.name) + (has(p.why) ? ' — ' + p.why : ''));
+      L.push('- ' + (p.contacted ? '[x] ' : '[ ] ') + trim(p.name) + (has(p.why) ? ': ' + p.why : ''));
     });
     L.push('');
   }
@@ -1444,7 +1444,7 @@ function ideaMarkdown(idea){
     L.push('## How this changed'); L.push('');
     idea.history.slice().reverse().forEach(function(h){
       var lbl = FIELD_LABEL[h.field] || h.field;
-      L.push('### ' + lbl + ' — ' + fmtDate(h.at));
+      L.push('### ' + lbl + ', ' + fmtDate(h.at));
       L.push('');
       if (has(h.from)) { L.push('~~' + trim(showValue(h.field, h.from)).replace(/\n+/g,' ') + '~~'); L.push(''); }
       L.push(has(h.to) ? trim(showValue(h.field, h.to)) : '_(emptied)_');
@@ -1455,7 +1455,7 @@ function ideaMarkdown(idea){
 }
 function handoffMarkdown(idea, kind){
   var L = [];
-  L.push('# ' + HANDOFF_LABEL[kind] + ' — ' + titleOf(idea));
+  L.push('# ' + HANDOFF_LABEL[kind] + ': ' + titleOf(idea));
   L.push('');
   L.push('_Handed off from Prior on ' + fmtDate(nowISO()) + '. Everything below was written before any of this work was done._');
   L.push('');
@@ -1502,7 +1502,7 @@ function handoffMarkdown(idea, kind){
     put('If this worked, what changes', fv(idea,'difference'));
     if (idea.people.length){
       L.push('**People to speak to**'); L.push('');
-      idea.people.forEach(function(p){ if (has(p.name)) L.push('- ' + (p.contacted?'[x] ':'[ ] ') + trim(p.name) + (has(p.why)?' — '+p.why:'')); });
+      idea.people.forEach(function(p){ if (has(p.name)) L.push('- ' + (p.contacted?'[x] ':'[ ] ') + trim(p.name) + (has(p.why)?': '+p.why:'')); });
       L.push('');
     }
   }
@@ -1618,7 +1618,7 @@ function ring(filled, total, size){
 }
 function ringsFor(idea){
   return tierSpec(idea).map(function(t){
-    return '<span title="Tier '+t.n+' — '+esc(t.name)+': '+tierFilled(idea,t)+' of '+tierTotal(idea,t)+'">'
+    return '<span title="Tier '+t.n+', '+esc(t.name)+': '+tierFilled(idea,t)+' of '+tierTotal(idea,t)+'">'
          + ring(tierFilled(idea,t), tierTotal(idea,t), 17) + '</span>';
   }).join('');
 }
@@ -1702,10 +1702,10 @@ function priorLockedHTML(idea){
 function tier2HTML(idea){
   var locked = has(fv(idea,'priorKnown')) && !S.unlocked['priorKnown'];
   var intro = idea.type === 'extension'
-    ? 'What has changed since the anchor paper, and what is now available that was not? Written before reading — the point is to catch yourself.'
+    ? 'What has changed since the anchor paper, and what is now available that was not? Written before reading; the point is to catch yourself.'
     : 'Write this before you look anything up. The value of this tier is entirely in the fact that it is unverified: once you have swept the literature you will not be able to reconstruct what you actually believed beforehand.';
   var out = '<p class="tier-intro">'+esc(intro)+'</p>';
-  out += '<div class="prior"><span class="prior-stamp">Unverified — written before reading</span>';
+  out += '<div class="prior"><span class="prior-stamp">Unverified, written before reading</span>';
   if (locked){
     out += priorLockedHTML(idea);
   } else {
@@ -1714,7 +1714,7 @@ function tier2HTML(idea){
   }
   out += T2_PRIOR.slice(1).map(function(f){ return fieldHTML(idea, f); }).join('');
   out += '</div>';
-  out += '<div class="sweepbox"><span class="sweep-stamp">Below the lock line — what you learned afterwards</span>';
+  out += '<div class="sweepbox"><span class="sweep-stamp">Below the lock line: what you learned afterwards</span>';
   out += '<div class="btn-row" style="margin-bottom:1rem"><button class="btn btn-sm btn-accent" data-sweepprompt="1">'
       +  '<svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/></svg>Copy a first-sweep prompt</button>'
       +  '<span class="faint" style="font-size:.68rem">Assembled from this idea. Nothing is sent anywhere.</span></div>';
@@ -1727,7 +1727,7 @@ function tier2HTML(idea){
 function tier3HTML(idea){
   var fields = tier3Fields(idea), out = '';
   if (!T3_ALT[idea.type]){
-    out += '<p class="tier-intro">Identifying assumptions are <em>substantive claims about behaviour and institutions</em>, not statistical properties of a file. Writing them before you have data is not a compromise — it is better, because once you have the data you will rationalise toward whatever the data permits.</p>';
+    out += '<p class="tier-intro">Identifying assumptions are <em>substantive claims about behaviour and institutions</em>, not statistical properties of a file. Writing them before you have data is not a compromise; it is better, because once you have the data you will rationalise toward whatever the data permits.</p>';
   }
   out += '<div class="chain">';
   var firstEmpty = -1;
@@ -1822,12 +1822,12 @@ function renderDetail(){
 
   if (idea.state === 'shelved' && idea.shelf){
     h += '<div class="notice"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="1"/><rect x="3" y="14" width="18" height="6" rx="1"/></svg>'
-       + '<span>On the shelf since '+esc(fmtDate(idea.shelf.shelvedAt))+' — <b>'+esc(idea.shelf.unlockCondition||'no condition recorded')+'</b>. '
+       + '<span>On the shelf since '+esc(fmtDate(idea.shelf.shelvedAt))+': <b>'+esc(idea.shelf.unlockCondition||'no condition recorded')+'</b>. '
        + 'Everything below is preserved exactly as it was.</span></div>';
   }
   if (idea.state === 'closed' && idea.closure){
     h += '<div class="notice"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg>'
-       + '<span>Closed '+esc(fmtDate(idea.closure.closedAt))+' — <b>'+esc(idea.closure.cause)+'</b>'
+       + '<span>Closed '+esc(fmtDate(idea.closure.closedAt))+': <b>'+esc(idea.closure.cause)+'</b>'
        + (has(idea.closure.note)?'. '+esc(idea.closure.note):'') + '. The field history is kept.</span></div>';
   }
 
@@ -1845,7 +1845,7 @@ function renderDetail(){
          return '<button class="chip'+(idea.provenance.source===p[0]?' on':'')+'" data-prov="'+p[0]+'">'+esc(p[1])+'</button>';
        }).join('')
      + '</div>'
-     + '<input type="text" class="f-in" data-provnote="1" style="margin-top:.55rem" value="'+esc(idea.provenance.note)+'" placeholder="One line — impossible to reconstruct later.">'
+     + '<input type="text" class="f-in" data-provnote="1" style="margin-top:.55rem" value="'+esc(idea.provenance.note)+'" placeholder="One line; impossible to reconstruct later.">'
      + '<div class="tagline">'
      + idea.tags.map(function(t,i){ return '<span class="chip chip-static">'+esc(t)+' <button class="xbtn" data-tagx="'+i+'" style="width:14px;height:14px" aria-label="Remove tag"><svg viewBox="0 0 24 24"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg></button></span>'; }).join('')
      + '<input type="text" class="tag-in" data-tagadd="1" placeholder="+ tag">'
@@ -1878,7 +1878,7 @@ function stratHTML(idea){
 
   if (!idea.history.length){
     return '<div class="card strat-empty"><p>Nothing has changed yet.</p>'
-      + '<small>The first time you revise any field, the old wording and the new one appear here side by side. That record — how the thinking moved — is the reason this tool exists.</small></div>';
+      + '<small>The first time you revise any field, the old wording and the new one appear here side by side. That record, how the thinking moved, is the reason this tool exists.</small></div>';
   }
 
   var fieldsSeen = [];
@@ -1960,12 +1960,12 @@ function renderDash(){
 
   if (!d.meta.settings.seenIntro){
     h += '<div class="notice" data-intro="1"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01"/><path d="M11 12h1v4h1"/></svg>'
-       + '<span>Everything you write here stays in this browser — or in the file you choose — and nowhere else. There is no account, no server, and no network request. Clearing this site\'s data deletes it, so export the JSON now and then.</span>'
+       + '<span>Everything you write here stays in this browser, or in the file you choose, and nowhere else. There is no account, no server, and no network request. Clearing this site\'s data deletes it, so export the JSON now and then.</span>'
        + '<button class="xbtn notice-x" data-introx="1" aria-label="Dismiss"><svg viewBox="0 0 24 24"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg></button></div>';
   }
   if (S.pendingHandle){
     h += '<div class="notice"><svg viewBox="0 0 24 24"><path d="M13 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M13 2v7h7"/></svg>'
-       + '<span>Your workbench file <b>'+esc(S.pendingHandle.name)+'</b> is waiting — the browser needs one click to let this page write to it again. '
+       + '<span>Your workbench file <b>'+esc(S.pendingHandle.name)+'</b> is waiting; the browser needs one click to let this page write to it again. '
        + '<button class="linkbtn" data-regrant="1">Reconnect the file</button></span></div>';
   }
   var stale = d.meta.lastExported ? days(d.meta.lastExported) : (ideas.length ? days(d.meta.created) : 0);
@@ -1977,7 +1977,7 @@ function renderDash(){
   if (needsReview()){
     h += '<div class="notice"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="1"/><rect x="3" y="14" width="18" height="6" rx="1"/></svg>'
        + '<span>It has been a while since you walked the shelf. '+byState('shelved').length+' idea'+(nShelf===1?'':'s')+' waiting on the world. '
-       + '<button class="linkbtn" data-go="review">Review unlock conditions</button> — about two minutes.</span>'
+       + '<button class="linkbtn" data-go="review">Review unlock conditions</button>, about two minutes.</span>'
        + '<button class="xbtn notice-x" data-dismissreview="1" aria-label="Not now"><svg viewBox="0 0 24 24"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg></button></div>';
   }
 
@@ -2005,7 +2005,7 @@ function renderDash(){
        + '<button class="btn btn-primary" data-go="sharpen"><svg viewBox="0 0 24 24"><path d="M12 3v3"/><path d="M12 18v3"/><path d="M5 12H2"/><path d="M22 12h-3"/><circle cx="12" cy="12" r="4"/></svg>Sharpen one thing</button></div>';
   } else {
     h += '<div class="card" style="padding:1.15rem 1.25rem"><div class="sec-h" style="margin-bottom:.4rem"><h3>Nothing to sharpen</h3></div>'
-       + '<p class="muted" style="font-size:.82rem">Every field on every live idea has something in it. That is a fine place to be — the next move is outside this tool.</p></div>';
+       + '<p class="muted" style="font-size:.82rem">Every field on every live idea has something in it. That is a fine place to be; the next move is outside this tool.</p></div>';
   }
   h += '</div>';
 
@@ -2129,7 +2129,7 @@ function renderIdeas(){
 function listHTML(list){
   if (!list.length){
     return '<div id="listWrap"><div class="empty card"><h3>Nothing matches</h3><p>'
-      + (S.doc.ideas.length ? 'Loosen a filter, or capture something new.' : 'Capture the first one — it takes one action and no fields.')
+      + (S.doc.ideas.length ? 'Loosen a filter, or capture something new.' : 'Capture the first one; it takes one action and no fields.')
       + '</p><button class="btn btn-primary" data-cap="1">Capture an idea</button></div></div>';
   }
   return '<div id="listWrap"><div class="list" id="ideaList">' + list.map(cardHTML).join('') + '</div>'
@@ -2153,10 +2153,10 @@ function renderShelf(){
     return new Date(a.shelf ? a.shelf.shelvedAt : a.updated) - new Date(b.shelf ? b.shelf.shelvedAt : b.updated);
   });
   var h = '<div class="wrap"><div class="view-head"><h2>The shelf</h2>'
-    + '<p>Not a graveyard. Each of these is fine; the world is not ready. What is listed first is the condition that would bring it back — a standing order against the future — and they are sorted by how long they have been waiting.</p></div>';
+    + '<p>Not a graveyard. Each of these is fine; the world is not ready. What is listed first is the condition that would bring it back, a standing order against the future, and they are sorted by how long they have been waiting.</p></div>';
   if (!list.length){
     h += '<div class="empty card"><h3>The shelf is empty</h3>'
-       + '<p>When an idea is blocked on something outside you — a release, a second cohort, a crosswalk someone else has to build — shelve it and name the unlock condition. Everything you had worked out is kept.</p>'
+       + '<p>When an idea is blocked on something outside you (a release, a second cohort, a crosswalk someone else has to build), shelve it and name the unlock condition. Everything you had worked out is kept.</p>'
        + '<button class="btn" data-go="ideas">Go to the ideas</button></div>';
   } else {
     h += '<div class="btn-row" style="margin-bottom:1rem"><button class="btn btn-sm" data-go="review">Walk the shelf</button>'
@@ -2251,7 +2251,7 @@ function renderMatrix(){
   if (clusters){
     h += '<span class="eyebrow">Where things repeat</span><div class="cluster-grid">'+clusters+'</div>';
   } else {
-    h += '<div class="notice"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01"/><path d="M11 12h1v4h1"/></svg><span>Nothing repeats yet — no design, holder, or tag is shared by two ideas. That is what this view is for, so it will fill in as you go.</span></div>';
+    h += '<div class="notice"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01"/><path d="M11 12h1v4h1"/></svg><span>Nothing repeats yet: no design, holder, or tag is shared by two ideas. That is what this view is for, so it will fill in as you go.</span></div>';
   }
 
   var cols = [
@@ -2288,7 +2288,7 @@ function renderMatrix(){
       var isRep = rep[c[0]] && has(v) && (c[0]==='tags'
         ? v.split(' ').some(function(p){ return rep.tags[p] > 1; })
         : rep[c[0]][v] > 1);
-      return '<td class="'+(c[0]==='title'?'t ':'')+(isRep?'rep':'')+'">'+(has(v)?esc(v):'<span class="empty-cell">—</span>')+'</td>';
+      return '<td class="'+(c[0]==='title'?'t ':'')+(isRep?'rep':'')+'">'+(has(v)?esc(v):'<span class="empty-cell">·</span>')+'</td>';
     }).join('') + '</tr>';
   });
   h += '</tbody></table></div>';
@@ -2299,7 +2299,7 @@ function renderMatrix(){
 /* ─── about ─────────────────────────────────────────────── */
 function renderAbout(){
   var h = '<div class="wrap"><div class="view-head"><h2>What this is, and what it deliberately is not</h2>'
-    + '<p><b>Prior</b> is a workbench for research ideas. The instrument is the public artefact here, not the ideas inside it — this page is the argument it makes.</p></div>';
+    + '<p><b>Prior</b> is a workbench for research ideas. The instrument is the public artefact here, not the ideas inside it; this page is the argument it makes.</p></div>';
   function sec(title, paras){
     return '<div class="sec"><div class="sec-h"><h3>'+esc(title)+'</h3></div>'
       + paras.map(function(p){ return '<p class="about-p">'+p+'</p>'; }).join('')
@@ -2311,11 +2311,11 @@ function renderAbout(){
     'The governing rule for every feature: <b>if answering a field requires you to read a paper or open a dataset, that field does not belong here.</b> The job is to take an idea as far as the armchair allows, and then hand it off cleanly.'
   ]);
   h += sec('Why now', [
-    "Here is the thing that turned this from a thought into a build. If AI genuinely does let us do more research in less time, the count of ideas goes up before anything else does — and the bottleneck moves. It stops being <i>can I actually run this?</i> and becomes <i>which of these thirty things is worth a month of my life, and what had I already worked out about the other twenty-nine?</i>",
-    "That bottleneck is personal. It sits upstream of every tool a department gives you, it is invisible to everyone but you, and as far as I can tell nobody is building for it. That is the case for me, at any rate — and this is what I built for it."
+    "Here is the thing that turned this from a thought into a build. If AI genuinely does let us do more research in less time, the count of ideas goes up before anything else does, and the bottleneck moves. It stops being <i>can I actually run this?</i> and becomes <i>which of these thirty things is worth a month of my life, and what had I already worked out about the other twenty-nine?</i>",
+    "That bottleneck is personal. It sits upstream of every tool a department gives you, it is invisible to everyone but you, and as far as I can tell nobody is building for it. That is the case for me, at any rate, and this is what I built for it."
   ]);
   h += sec('Why build it rather than adopt something', [
-    'Three things already exist separately and nothing joins them. Structured question sets — the Heilmeier Catechism, research canvases, preregistration templates — hold the right questions, but they are one-shot, funder-facing artefacts, filled in once and abandoned. Pipeline trackers hold <i>stage</i> but not content. Note vaults hold content but impose no structure and no maturity gradient.',
+    'Three things already exist separately and nothing joins them. Structured question sets (the Heilmeier Catechism, research canvases, preregistration templates) hold the right questions, but they are one-shot, funder-facing artefacts, filled in once and abandoned. Pipeline trackers hold <i>stage</i> but not content. Note vaults hold content but impose no structure and no maturity gradient.',
     'What does not exist is a tool that carries the same questions with an idea <i>across</i> stages, versions the answers, and shows how the thinking changed. <b>The version diff is the reason this got built.</b> Everything else here is negotiable.'
   ]);
   h += sec('Capture is free', [
@@ -2328,16 +2328,16 @@ function renderAbout(){
   ]);
   h += sec('Identifying assumptions are writable before data', [
     'The identification tier is built as an ordered chain, and the crux of it is the fourth link: <i>what actually assigns treatment in the real world?</i> Institutions, eligibility rules, budget cycles, self-selection, geography, the timing of legislation. You know all of that without touching a file.',
-    'Which is the methodological argument this tool is making: <b>identifying assumptions are substantive claims about behaviour and institutions, not statistical properties of a dataset.</b> Writing them before you have data is not a compromise — it is better, because once you have the data you will rationalise toward whatever the data permits.',
+    'Which is the methodological argument this tool is making: <b>identifying assumptions are substantive claims about behaviour and institutions, not statistical properties of a dataset.</b> Writing them before you have data is not a compromise; it is better, because once you have the data you will rationalise toward whatever the data permits.',
     'Pick a design and the tool inserts a stub worded as a claim about the world, with a note on what that assumption actually requires. Those stubs and notes are written against the <a href="https://github.com/LSE-MY457/course_materials" target="_blank" rel="noopener">MY457/MY557 lecture slides</a> (Causal Inference for Observational and Experimental Studies, Department of Methodology, LSE), which is the standard I hold them to.'
   ]);
   h += sec('Shelving and closing are different things', [
-    'Conflating them is what makes idea graveyards useless. <b>Shelved</b> means the idea is fine and the world is not ready, so entering the shelf requires naming the unlock condition — the specific thing that would bring it back. <i>If HMRC releases the business register at LSOA level. If the scheme is rolled out to a second cohort, giving staggered timing. If someone builds the crosswalk.</i> That is a standing order against the future, and the shelf is sorted by how long each has been waiting.',
-    '<b>Closed</b> means dead, and requires a cause from a fixed list. Throwing ideas away is the work, not a failure of it — this is <a href="https://people.ischool.berkeley.edu/~hal/Papers/how.pdf" target="_blank" rel="noopener">Varian\'s</a> filter, and the tool should make it feel good. The payoff is the distribution: a corpus dominated by <i>not interesting on reflection</i> means the problem is at articulation; one dominated by <i>no variation</i> means you should be starting from designs rather than questions.',
+    'Conflating them is what makes idea graveyards useless. <b>Shelved</b> means the idea is fine and the world is not ready, so entering the shelf requires naming the unlock condition: the specific thing that would bring it back. <i>If HMRC releases the business register at LSOA level. If the scheme is rolled out to a second cohort, giving staggered timing. If someone builds the crosswalk.</i> That is a standing order against the future, and the shelf is sorted by how long each has been waiting.',
+    '<b>Closed</b> means dead, and requires a cause from a fixed list. Throwing ideas away is the work, not a failure of it; this is <a href="https://people.ischool.berkeley.edu/~hal/Papers/how.pdf" target="_blank" rel="noopener">Varian\'s</a> filter, and the tool should make it feel good. The payoff is the distribution: a corpus dominated by <i>not interesting on reflection</i> means the problem is at articulation; one dominated by <i>no variation</i> means you should be starting from designs rather than questions.',
     'Both keep the full field history. That is what makes recovery meaningful: you get back not just the idea but what you had already worked out about it.'
   ]);
   h += sec('Local, portable, and offline by construction', [
-    'Data never leaves your machine unless you export a file. There is no account, no sync, no server, and the app makes no network requests at all — including to language models. It generates <i>prompts</i> for you to copy, and is honest about the fact that the thinking is happening somewhere else.',
+    'Data never leaves your machine unless you export a file. There is no account, no sync, no server, and the app makes no network requests at all, including to language models. It generates <i>prompts</i> for you to copy, and is honest about the fact that the thinking is happening somewhere else.',
     'The JSON export is the real substrate; browser storage is a cache over it. On Chromium you can point the app at a file on disk and it writes through on every change, which is the honest answer to "browser storage gets cleared".',
     'Sharing is file exchange and nothing more. Export an idea as Markdown with YAML frontmatter; another user imports the same file. Two researchers can pass an idea back and forth without either of them touching a server.'
   ]);
@@ -2346,28 +2346,28 @@ function renderAbout(){
     + '<ul class="varian">'
     + '<li><q>Look for ideas in the world, not in the journals.</q><span>Tier 0 asks where an idea came from in seven chips and two seconds. Aggregated over a couple of years, that field answers the question he is really posing: are your ideas coming from the world, or from other people&rsquo;s papers?</span></li>'
     + '<li><q>First make your model as simple as possible, then generalize it.</q><span>Tier 1 wants one sentence with no jargon before anything else is asked of you. Tier 3 wants the experiment you would run with unlimited money before it will discuss an estimator.</span></li>'
-    + '<li><q>Look at the literature later, not sooner.</q><span>The whole of the prior tier. You write what you think is known, it locks, and the sweep goes in a separate box below the line — so that reading later cannot quietly overwrite what you believed first.</span></li>'
+    + '<li><q>Look at the literature later, not sooner.</q><span>The whole of the prior tier. You write what you think is known, it locks, and the sweep goes in a separate box below the line, so that reading later cannot quietly overwrite what you believed first.</span></li>'
     + '<li><q>Model your paper after your seminar.</q><span>Tier 1 asks who cares and what changes if it works. Tier 3 asks for the best objection a referee makes. Those are seminar questions, written down months before the seminar.</span></li>'
     + '<li><q>Stop when you&rsquo;ve made your point.</q><span>Closing an idea is one dropdown and three seconds, and the distribution of causes is the thing worth reading afterwards.</span></li>'
     + '</ul>'
-    + '<p class="about-p">The back half — the identification tier — is held to the <a href="https://github.com/LSE-MY457/course_materials" target="_blank" rel="noopener">MY457/MY557 slides</a> instead, because assumptions are where handwaving is most expensive.</p>'
-    + '<p class="about-p">What I have <i>not</i> read enough of is meta-research and the economics of science. The list of reasons an idea can die in here is ours: invented, not grounded in anything. I would rather it were grounded — if there is a real taxonomy of why research ideas fail, this list should come from it, and the same goes for what actually unblocks a shelved one. That is the next reading, and it will change the tool.</p>'
+    + '<p class="about-p">The back half, the identification tier, is held to the <a href="https://github.com/LSE-MY457/course_materials" target="_blank" rel="noopener">MY457/MY557 slides</a> instead, because assumptions are where handwaving is most expensive.</p>'
+    + '<p class="about-p">What I have <i>not</i> read enough of is meta-research and the economics of science. The list of reasons an idea can die in here is ours: invented, not grounded in anything. I would rather it were grounded; if there is a real taxonomy of why research ideas fail, this list should come from it, and the same goes for what actually unblocks a shelved one. That is the next reading, and it will change the tool.</p>'
     + '</div>';
 
   h += '<div class="sec"><div class="sec-h"><h3>Where this is</h3></div>'
     + '<span class="v1-badge">v1 &middot; in testing</span>'
-    + '<p class="about-p">This is a first version. I am testing it with former classmates and with current PhD students, but nothing about it is closed — please use it, put real ideas into it, and tell me where it gets in your way. I would much rather hear that a field is useless than not hear it.</p>'
+    + '<p class="about-p">This is a first version. I am testing it with former classmates and with current PhD students, but nothing about it is closed; please use it, put real ideas into it, and tell me where it gets in your way. I would much rather hear that a field is useless than not hear it.</p>'
     + '<p class="about-p">What to change, what to add, and above all what to remove: <a href="https://www.linkedin.com/in/lucaspollockmuguruza/" target="_blank" rel="noopener">LinkedIn</a> or <a href="#" data-email="1">email</a>, whichever is easier. Honest is more useful than kind.</p>'
     + '</div>';
 
   h += '<div class="sec"><div class="sec-h"><h3>What is coming, and what is not</h3></div>'
-    + '<p class="about-p">More prompts. The first-sweep prompt is the only one so far, and the same trick works elsewhere: sharpening an identifying assumption into something a sceptic would recognise, stress-testing it, scoping who plausibly holds the data. All of them assembled locally from what you have already written, and all of them copied out by you — the app will go on making no network requests of its own.</p>'
+    + '<p class="about-p">More prompts. The first-sweep prompt is the only one so far, and the same trick works elsewhere: sharpening an identifying assumption into something a sceptic would recognise, stress-testing it, scoping who plausibly holds the data. All of them assembled locally from what you have already written, and all of them copied out by you; the app will go on making no network requests of its own.</p>'
     + '<p class="about-p">Then some way of handing an idea to Claude Code and the other coding agents, so that a chat can begin already knowing the estimand, the mechanism, the assumption and the falsifier, instead of being told all four again from scratch.</p>'
-    + '<p class="about-p">I am wary of both, and the wariness is the point. The state I want is one where a researcher completes this themselves and uses a model as a thinking partner — not the reverse, where the tool fills itself in and the researcher approves the result. <b>A prior that a model wrote is not a prior.</b> Every integration has to survive that test or it does not go in.</p>'
+    + '<p class="about-p">I am wary of both, and the wariness is the point. The state I want is one where a researcher completes this themselves and uses a model as a thinking partner, not the reverse, where the tool fills itself in and the researcher approves the result. <b>A prior that a model wrote is not a prior.</b> Every integration has to survive that test or it does not go in.</p>'
     + '</div>';
 
   h += '<div class="rule"></div>';
-  h += '<p class="faint" style="font-size:.78rem;line-height:1.7;max-width:34rem">Built by <a href="../" style="color:var(--burgundy);text-decoration:none">Lucas Pollock Muguruza</a>, for himself first and for other empirical social scientists second. No warranty, no accounts, and no promises about the section above — if it is useful to you, export the file and keep it somewhere you trust.</p>';
+  h += '<p class="faint" style="font-size:.78rem;line-height:1.7;max-width:34rem">Built by <a href="../" style="color:var(--burgundy);text-decoration:none">Lucas Pollock Muguruza</a>, for himself first and for other empirical social scientists second. No warranty, no accounts, and no promises about the section above; if it is useful to you, export the file and keep it somewhere you trust.</p>';
   h += '<div class="btn-row" style="margin-top:1.2rem"><button class="btn btn-primary" data-cap="1">Capture an idea</button>'
      + '<button class="btn" data-shortcuts="1">Keyboard shortcuts</button></div>';
   $('#v-about').innerHTML = h + '</div>';
@@ -2434,7 +2434,7 @@ function renderSharpen(){
     var di = ideaById(S.sharpenDone.ideaId);
     h += '<div class="done-mark card"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>'
       +  '<h3>Done</h3><p><b>'+esc(S.sharpenDone.label)+'</b> is answered on <i>'+esc(di ? titleOf(di) : 'that idea')+'</i>. '
-      +  'That is the whole ritual — nothing else is asked of you today.</p>'
+      +  'That is the whole ritual; nothing else is asked of you today.</p>'
       +  '<div class="btn-row" style="justify-content:center">'
       +  '<button class="btn" data-sharpanother="1">Sharpen another</button>'
       +  (di ? '<button class="btn btn-ghost" data-open="'+di.id+'">Open that idea</button>' : '')
@@ -2444,7 +2444,7 @@ function renderSharpen(){
   var t = pickSharpen();
   if (!t){
     h += '<div class="done-mark card"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>'
-      +  '<h3>Nothing left to sharpen</h3><p>Every field on every live idea has something in it. That is a legitimate place to stop — the next move is a literature review, a data request, or a conversation, and none of those happen in here.</p>'
+      +  '<h3>Nothing left to sharpen</h3><p>Every field on every live idea has something in it. That is a legitimate place to stop; the next move is a literature review, a data request, or a conversation, and none of those happen in here.</p>'
       +  '<button class="btn" data-go="dash">Back to the dashboard</button></div></div>';
     return void ($('#v-sharpen').innerHTML = h);
   }
@@ -2511,7 +2511,7 @@ function renderReview(){
     + '<span class="eyebrow">Unlock condition</span>'
     + '<p class="serif" style="font-size:1.3rem;line-height:1.45;color:var(--ink);margin-bottom:.9rem">'+esc((idea.shelf && idea.shelf.unlockCondition) || 'No condition was recorded.')+'</p>'
     + '<div class="shelf-meta" style="margin-bottom:1.1rem"><span class="shelf-wait">waiting '+esc(waited(at))+'</span><span class="dot"></span><button class="shelf-idea" data-open="'+idea.id+'">'+esc(titleOf(idea))+' →</button></div>'
-    + '<div class="btn-row"><button class="btn btn-primary" data-review="yes">Yes — bring it back</button>'
+    + '<div class="btn-row"><button class="btn btn-primary" data-review="yes">Yes, bring it back</button>'
     + '<button class="btn" data-review="no">Not yet</button>'
     + '<button class="btn btn-ghost" data-review="never">Never going to · close it</button></div></div>';
   h += '<p class="faint mono" style="font-size:.65rem;margin-top:1rem">'+(S.review.i+1)+' of '+S.review.queue.length+'</p>';
@@ -2539,7 +2539,7 @@ function renderTriage(){
   var act = byState('active');
   var h = '<div class="wrap">';
   if (act.length < 12){
-    h += '<div class="empty card"><h3>Not yet</h3><p>Forced triage is gated at twelve active ideas. Below that it is theatre — you already know which one you would rather work on. You have '+act.length+'.</p>'
+    h += '<div class="empty card"><h3>Not yet</h3><p>Forced triage is gated at twelve active ideas. Below that it is theatre; you already know which one you would rather work on. You have '+act.length+'.</p>'
       + '<button class="btn" data-go="ideas">Back to the ideas</button></div></div>';
     return void ($('#v-triage').innerHTML = h);
   }
@@ -2614,7 +2614,7 @@ function sweepSheet(idea){
   var text = sweepPrompt(idea);
   openSheet(sheetHead('First-sweep prompt',
       'Assembled from this idea. Edit it here if you like, then copy it into whichever model you use. '
-    + 'Nothing is sent from this page — it makes no network requests at all.')
+    + 'Nothing is sent from this page; it makes no network requests at all.')
     + '<div class="promptbox"><textarea id="promptText" spellcheck="false">'+esc(text)+'</textarea></div>'
     + '<div class="sheet-foot"><span class="faint" style="font-size:.7rem">It asks what exists, forbids methodological advice, and demands disconfirmation of your prior.</span>'
     + '<div class="btn-row"><button class="btn btn-sm btn-primary" data-copyprompt="1">'
@@ -2639,7 +2639,7 @@ function closeSheet2(idea){
     + CLOSE_CAUSES.map(function(c){ return '<button class="chip" data-cause="'+esc(c[0])+'">'+esc(c[1])+'</button>'; }).join('')
     + '</div></div>'
     + '<div class="field"><label class="f-label">Anything worth remembering?</label>'
-    + '<input type="text" class="f-in" id="closeNote" placeholder="Optional — one line."></div>'
+    + '<input type="text" class="f-in" id="closeNote" placeholder="Optional: one line."></div>'
     + '<div class="sheet-foot"><span class="faint" style="font-size:.72rem">The field history is kept. Closed is recoverable; it just is not the point.</span>'
     + '<div class="btn-row"><button class="btn btn-sm" data-sheetx="1">Cancel</button>'
     + '<button class="btn btn-sm btn-primary" data-closeok="'+idea.id+'" disabled>Close it</button></div></div>');
@@ -2656,14 +2656,14 @@ function exportIdeaSheet(idea){
   var hs = HANDOFFS.filter(function(h){ return idea.handoffs[h[0]]; });
   var inner = sheetHead('Export this idea', 'Markdown with YAML frontmatter graduates straight into a git repo, a paper draft, or another copy of this tool.')
     + '<div class="btn-row" style="flex-direction:column;align-items:stretch;gap:.45rem">'
-    + '<button class="btn" data-exportmd="'+idea.id+'">Markdown + frontmatter — the whole idea</button>'
+    + '<button class="btn" data-exportmd="'+idea.id+'">Markdown + frontmatter: the whole idea</button>'
     + '<button class="btn" data-copymd="'+idea.id+'">Copy that Markdown to the clipboard</button>'
     + '<button class="btn" data-sharelink="'+idea.id+'">Copy a link that carries this idea</button>'
     + '</div>';
   if (hs.length){
     inner += '<div class="rule" style="margin:1.2rem 0 .9rem"></div><span class="eyebrow">Tailored handoffs</span>'
       + '<div class="btn-row" style="flex-direction:column;align-items:stretch;gap:.45rem">'
-      + hs.map(function(h){ return '<button class="btn" data-hexport="'+h[0]+'">'+esc(h[1])+' — only what that step needs</button>'; }).join('')
+      + hs.map(function(h){ return '<button class="btn" data-hexport="'+h[0]+'">'+esc(h[1])+': only what that step needs</button>'; }).join('')
       + '</div>';
   }
   openSheet(inner + '<div class="sheet-foot"><span class="faint" style="font-size:.72rem">Files only. No links to anywhere, no upload.</span></div>');
@@ -2671,10 +2671,10 @@ function exportIdeaSheet(idea){
 function dataSheet(){
   var d = S.doc, n = d.ideas.length;
   var mode = Store.mode, fname = Store.fileName;
-  var where = mode === 'file' ? 'a file on your disk — <b>'+esc(fname)+'</b>'
+  var where = mode === 'file' ? 'a file on your disk: <b>'+esc(fname)+'</b>'
             : (mode === 'ext' ? 'this page\'s own storage' : 'this browser\'s local storage');
   var inner = sheetHead('Data and storage',
-      'Everything lives in ' + where + ', and nowhere else. No account, no server, no network requests — clearing this site\'s data deletes it.');
+      'Everything lives in ' + where + ', and nowhere else. No account, no server, no network requests; clearing this site\'s data deletes it.');
   inner += '<div class="kb-grid" style="grid-template-columns:1fr;margin-bottom:1rem">'
     + '<div class="kb-row"><span>Ideas</span><span class="mono">'+n+'</span></div>'
     + '<div class="kb-row"><span>Revisions recorded</span><span class="mono">'+d.ideas.reduce(function(a,i){ return a+i.history.length; },0)+'</span></div>'
@@ -2692,10 +2692,10 @@ function dataSheet(){
       + '</div>';
   } else {
     inner += '<div class="notice" style="margin-bottom:1.2rem"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01"/><path d="M11 12h1v4h1"/></svg>'
-      + '<span>This browser cannot write straight to a file on disk (that is a Chromium feature). Export the JSON regularly instead — it is the real substrate.</span></div>';
+      + '<span>This browser cannot write straight to a file on disk (that is a Chromium feature). Export the JSON regularly instead; it is the real substrate.</span></div>';
   }
   inner += '<span class="eyebrow">Export</span><div class="btn-row" style="margin-bottom:1.2rem">'
-    + '<button class="btn btn-sm btn-primary" data-exportjson="1">Full JSON — the backup</button>'
+    + '<button class="btn btn-sm btn-primary" data-exportjson="1">Full JSON: the backup</button>'
     + '<button class="btn btn-sm" data-exportallmd="1">All ideas · one Markdown file</button>'
     + '<button class="btn btn-sm" data-exportzip="1">All ideas · zip of Markdown</button></div>';
   inner += '<span class="eyebrow">Import</span>'
@@ -2712,8 +2712,8 @@ function importSheet(doc, name){
   openSheet(sheetHead('Import ' + esc(name),
       'You have <b>'+mine+'</b> idea'+(mine===1?'':'s')+' here. That file has <b>'+theirs+'</b>, of which <b>'+fresh+'</b> '+(fresh===1?'is':'are')+' new to this copy.')
     + '<div class="btn-row" style="flex-direction:column;align-items:stretch;gap:.45rem">'
-    + '<button class="btn" data-importmerge="1">Merge — keep mine, add the '+fresh+' new one'+(fresh===1?'':'s')+'</button>'
-    + '<button class="btn" data-importreplace="1">Replace — throw away my '+mine+' and use theirs</button>'
+    + '<button class="btn" data-importmerge="1">Merge: keep mine, add the '+fresh+' new one'+(fresh===1?'':'s')+'</button>'
+    + '<button class="btn" data-importreplace="1">Replace: throw away my '+mine+' and use theirs</button>'
     + '</div>'
     + '<div class="sheet-foot"><span class="faint" style="font-size:.72rem">Merging never overwrites an idea you already have.</span>'
     + '<button class="btn btn-sm" data-sheetx="1">Cancel</button></div>', {narrow:false});
@@ -3006,7 +3006,7 @@ document.addEventListener('click', function(e){
   if (el('[data-email]')){
     e.preventDefault();
     var mu = 'lucas-pollock', md = ['outlook','com'].join('.');
-    var msub = 'Prior — feedback';
+    var msub = 'Prior: feedback';
     var mbod = 'Hey Lucas! I have been using Prior. Here is what I would change, add, or remove:\n\n';
     window.location.href = 'mailto:' + mu + '@' + md
       + '?subject=' + encodeURIComponent(msub) + '&body=' + encodeURIComponent(mbod);
@@ -3094,7 +3094,7 @@ document.addEventListener('click', function(e){
   if ((b = el('[data-shelveok]'))){
     var i2 = ideaById(b.getAttribute('data-shelveok'));
     var cond = $('#unlockIn') ? $('#unlockIn').value : '';
-    if (!trim(cond)){ $('#unlockIn').focus(); return toast('Name the condition — that is what makes the shelf useful.'); }
+    if (!trim(cond)){ $('#unlockIn').focus(); return toast('Name the condition; that is what makes the shelf useful.'); }
     doShelve(i2, cond); closeSheet(); toast('Shelved. It will come back when the world does.'); return go('shelf');
   }
   if (el('[data-close]') && idea) return closeSheet2(idea);
@@ -3105,7 +3105,7 @@ document.addEventListener('click', function(e){
   }
   if ((b = el('[data-closeok]'))){
     var chosen = $('#causeChips .chip.on');
-    if (!chosen) return toast('Pick a cause — the distribution is the payload.');
+    if (!chosen) return toast('Pick a cause; the distribution is the payload.');
     var i3 = ideaById(b.getAttribute('data-closeok'));
     doClose(i3, chosen.getAttribute('data-cause'), $('#closeNote') ? $('#closeNote').value : '');
     closeSheet(); toast('Closed. Throwing it away was the work.'); return go('closed');
@@ -3125,7 +3125,7 @@ document.addEventListener('click', function(e){
   if (el('[data-copyprompt]')){
     var pt = $('#promptText');
     return copy(pt.value).then(function(){ toast('Copied. Paste it into whichever model you use.'); closeSheet(); })
-                         .catch(function(){ toast('Could not copy — select it and copy by hand.'); });
+                         .catch(function(){ toast('Could not copy; select it and copy by hand.'); });
   }
   if (el('[data-exportidea]') && idea) return exportIdeaSheet(idea);
   if ((b = el('[data-exportmd]'))){
@@ -3140,7 +3140,7 @@ document.addEventListener('click', function(e){
   if ((b = el('[data-sharelink]'))){
     var i8 = ideaById(b.getAttribute('data-sharelink'));
     var link = shareLink(i8);
-    if (link.length > 30000) { closeSheet(); return toast('Too long for a link — export the Markdown instead.'); }
+    if (link.length > 30000) { closeSheet(); return toast('Too long for a link; export the Markdown instead.'); }
     return copy(link).then(function(){ closeSheet(); toast('Link copied. It carries the idea itself, and reaches no server.'); });
   }
   if ((b = el('[data-hexport]')) && idea){
@@ -3208,7 +3208,7 @@ document.addEventListener('click', function(e){
     var pick = pickSharpen(); if (!pick) return;
     var inp = $('#sharpenIn');
     var val3 = inp ? inp.value : '';
-    if (!trim(val3)) { if (inp) inp.focus(); return toast('Nothing to save — that is allowed. Skip it instead.'); }
+    if (!trim(val3)) { if (inp) inp.focus(); return toast('Nothing to save; that is allowed. Skip it instead.'); }
     setField(pick.idea, pick.f.k, val3);
     S.sharpenDone = {label: pick.f.label, ideaId: pick.idea.id};
     S.sharpen = null;

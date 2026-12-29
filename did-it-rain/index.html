@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>did it rain? — london · manchester</title>
+<title>did it rain? | london · manchester</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300;1,9..40,400&display=swap" rel="stylesheet">
@@ -419,7 +419,7 @@ function render(){
     var bars='';
     l30.forEach(function(p,i){var r=p!=null&&p>TH,h=r?Math.max(12,(p/mx)*100):5,it=l30d[i]===ts;var d=new Date(l30d[i]),lb=d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});var del=(i*0.02).toFixed(2);bars+='<div class="bw'+(it?' tb':'')+'"><div class="tip">'+lb+' \u00b7 '+(r?'\u{1F327}\uFE0F '+p.toFixed(1)+'mm':'\u2600\uFE0F dry')+'</div><div class="bf '+(r?'rb':'db')+(r&&p>4?' hv':'')+'" style="height:'+h+'%;animation-delay:'+del+'s"></div></div>'});
 
-    var html=(isDemo?'<div class="demo-b">\u26A0\uFE0F Preview mode \u2014 simulated data. Live data loads on GitHub Pages.</div>':'')+
+    var html=(isDemo?'<div class="demo-b">\u26A0\uFE0F Preview mode: simulated data. Live data loads on GitHub Pages.</div>':'')+
     '<div class="section-panel mc '+(s.raining?'raining':'dry')+'" id="mainCard"><div class="mc-mood"></div>'+(s.raining?'<div class="card-rain" id="cardRain"></div>':'')+
     '<div class="live-dot" id="liveDot">live</div><div class="city-label">'+C[city].name+'</div>'+
     '<div style="text-align:center;position:relative;z-index:1"><div class="pill '+(tr?'rp':'dp')+'"><span class="pdot"></span>'+(tr?'Raining \u00b7 '+tp.toFixed(1)+'mm':'Dry right now')+'</div></div>'+
@@ -842,7 +842,7 @@ document.querySelectorAll('.city-btn').forEach(function(b){b.addEventListener('c
 
 function updateMeta(raining){
     var emoji=raining?'\u{1F327}\uFE0F':'\u2600\uFE0F';
-    document.title=emoji+' did it rain? \u2014 '+city;
+    document.title=emoji+' did it rain? | '+city;
     var c=document.createElement('canvas');c.width=64;c.height=64;
     var ctx=c.getContext('2d');ctx.font='56px serif';ctx.textAlign='center';ctx.textBaseline='middle';
     ctx.fillText(raining?'\u{1F327}\uFE0F':'\u2600\uFE0F',32,36);

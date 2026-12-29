@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>gallery — lucas pollock muguruza</title>
+    <title>gallery | lucas pollock muguruza</title>
 
     <link rel="icon" href="../favicon.ico" sizes="32x32">
     <link rel="icon" href="../lpm-favicon.svg" type="image/svg+xml">
@@ -961,14 +961,14 @@
                 galleryData = await resp.json();
             } catch {
                 // Embedded fallback will be handled below
-                console.warn('gallery.json not found — using embedded demo data');
+                console.warn('gallery.json not found, using embedded demo data');
                 galleryData = getDemoData();
             }
 
             if (galleryData.settings) {
                 document.getElementById('galleryTitle').textContent = galleryData.settings.title || 'gallery';
                 document.getElementById('gallerySubtitle').textContent = galleryData.settings.subtitle || '';
-                document.title = `${galleryData.settings.title} — lucas pollock muguruza`;
+                document.title = `${galleryData.settings.title} | lucas pollock muguruza`;
             }
 
             buildCanvas();
@@ -1049,7 +1049,7 @@
                     const img = document.createElement('img');
                     img.loading = 'lazy';
                     img.src = photo.thumb || photo.src;
-                    img.alt = photo.note || `${trip.name} — photo ${pi + 1}`;
+                    img.alt = photo.note || `${trip.name}, photo ${pi + 1}`;
                     if (isPortrait) img.classList.add('portrait');
                     frame.appendChild(img);
 
