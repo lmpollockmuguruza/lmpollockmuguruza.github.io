@@ -435,7 +435,7 @@
                 <p class="scroll-animate">From September to December 2025 I worked as a Public Finance and Policy Evaluation Intern at <a href="https://www.afi.es/" target="_blank">Afi</a>, a leading economic consulting firm in Spain. Previously, I worked as a Policy Analyst at <a href="https://broadpeak.ch/blog/" target="_blank">Broadpeak</a>, a Swiss-based international advisory firm specialised in impact finance. I also hold a <a href="https://www.manchester.ac.uk/study/undergraduate/courses/2025/00675/bsocsc-politics-and-international-relations/course-details/" target="_blank">BSocSc (Hons) in Politics and International Relations</a> from the University of Manchester.</p>
                 <p class="scroll-animate">Here you'll find examples of my projects and other things I find interesting. You can also check my latest CV, updated July 2026, <a href="cv/">here</a>.</p>
                 <p class="scroll-animate">Outside PUBLIC, I love talking about causal inference, corruption, and inequality. Super fun, I know. If you want to have a coffee chat, reach out over <a href="#" id="emailLink">email</a> or <a href="https://www.linkedin.com/in/lucaspollockmuguruza/" target="_blank" rel="noopener">LinkedIn</a>. If we're both in Madrid, my go-to is <a href="https://maps.app.goo.gl/cWE8EDyQ6fisvV6b8" target="_blank" rel="noopener">Santa Kafeina</a>, and my other favourite spots, mostly there and in London, are <a href="https://maps.app.goo.gl/kQD3MBSTw4hMeN2aA" target="_blank" rel="noopener">here</a>.</p>
-                <p class="scroll-animate">I'm also an avid film watcher and am currently writing a short film called Distractions. Check out my <a href="https://letterboxd.com/LucasPollock/" target="_blank">Letterboxd</a> for my film diary, or <a href="https://open.spotify.com/playlist/6bJhVqSw0TZwtVDpK2ADuU" target="_blank" rel="noopener">this playlist</a> for what I listen to. And if you'd rather go in blind, <a href="https://open.spotify.com/album/7bvmGyFDwpHNRRRZJ0AHvn" target="_blank" rel="noopener" id="blindPick">press play on this</a>.</p>
+                <p class="scroll-animate">I'm also an avid film watcher and am currently writing a short film called Distractions. Check out my <a href="https://letterboxd.com/LucasPollock/" target="_blank">Letterboxd</a> for my film diary, or my playlist, <a href="https://open.spotify.com/playlist/6bJhVqSw0TZwtVDpK2ADuU" target="_blank" rel="noopener">music that will make you look cool if they ask you on the street "what are you listening to?"</a> And if you'd rather go in blind, <a href="https://open.spotify.com/album/7bvmGyFDwpHNRRRZJ0AHvn" target="_blank" rel="noopener" id="blindPick">press play on this</a>.</p>
                 <p class="scroll-animate">Oh, and if you want to try something I find cool, and maybe you do as well, <a href="#" id="paletteOpen">click here</a>.</p>
             </div>
         </section>
@@ -794,11 +794,31 @@
         window.addEventListener('hashchange',()=>{if(SECTION_IDS.includes(hashSection()))switchSection(hashSection())});
         navScroll();
 
-        /* GO IN BLIND: Spotify albums or songs, one per line. Each click opens one at random. */
+        /* GO IN BLIND: Spotify albums or songs, one per line. Each click opens one at random, never the same one twice in a row. */
         const BLIND=[
-            'https://open.spotify.com/album/7bvmGyFDwpHNRRRZJ0AHvn',
+            'https://open.spotify.com/album/7bvmGyFDwpHNRRRZJ0AHvn', // Negro Swan
+            'https://open.spotify.com/album/7mGsUwMuhsKiOKx9X9k7tj', // Los Ángeles
+            'https://open.spotify.com/album/3mH6qwIy9crq0I9YQbOuDf', // Blonde
+            'https://open.spotify.com/album/0l8zYqoUeBYg47Gmevq9HZ', // The Art of Loving
+            'https://open.spotify.com/album/2POOBpENGAB9LDhnT3OSJ6', // Reinsertado
+            'https://open.spotify.com/album/1p12OAWwudgMqfMzjMvl2a', // The Low End Theory
+            'https://open.spotify.com/track/7pJYaiuMMGAwhj54H0M295', // Silver Lines
+            'https://open.spotify.com/track/6KqM3xmPIDonsTjCSGrrr5', // TOO COOL TO BE CARELESS
+            'https://open.spotify.com/album/5LMfBxAyFy41CavxGAykHR', // Coastal Grooves
+            'https://open.spotify.com/album/4HcPzKyKVtcZCwJgesoZWn', // Nada Como um Dia Após o Outro Dia, Vol. 1 & 2
+            'https://open.spotify.com/album/2lbCB2zwGvqqn7IkRQGaEo', // FREE SPIRITS
+            'https://open.spotify.com/album/5hcKSTqKOLuzJgYIQileAe', // Donde Estan Los Ladrones
+            'https://open.spotify.com/album/1OvmilWKtrabJGEpPRlgK5', // Duke Ellington & John Coltrane
+            'https://open.spotify.com/album/0UMMIkurRUmkruZ3KGBLtG', // 2014 Forest Hills Drive
+            'https://open.spotify.com/album/58AGusAIacT4NalwnkzAUT', // Buena Vista Social Club (25th Anniversary Edition)
+            'https://open.spotify.com/album/4JCybsNZUXWrK2Jpyn12Ni', // "Awaken, My Love!"
+            'https://open.spotify.com/album/2noRn2Aes5aoNVsU6iWThc', // Discovery
+            'https://open.spotify.com/album/4m2880jivSbbyEGAKfITCa', // Random Access Memories
+            'https://open.spotify.com/album/52QyC9nSbgtHFXyQRHsXJ9', // El Madrileño
+            'https://open.spotify.com/album/3yRZueMQ0MJCdUhr1NphiM', // NoLand
+            'https://open.spotify.com/album/6UZpK4jB5MYVYJpwwi2mbP', // Me Chama De Gato Que Eu Sou Sua
         ];
-        {const link=document.getElementById('blindPick'),pick=()=>{link.href=BLIND[Math.floor(Math.random()*BLIND.length)]};
+        {const link=document.getElementById('blindPick'),pick=()=>{const rest=BLIND.filter(u=>u!==link.href);link.href=(rest.length?rest:BLIND)[Math.floor(Math.random()*(rest.length||BLIND.length))]};
         pick();link.addEventListener('click',()=>setTimeout(pick))}
 
         /* the address is put together on click, so it isn't sitting in the page for scrapers */
