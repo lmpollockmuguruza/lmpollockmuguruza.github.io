@@ -105,10 +105,10 @@
         .mode-switch button:hover{color:var(--burgundy)}
         .mode-switch button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
         .scheme{position:relative;display:flex}
-        .scheme i,.scheme-btn i{display:block;flex:none;width:16px;height:16px;border-radius:50%;border:1px solid var(--border-subtle);background:linear-gradient(135deg,var(--sp,var(--bg)) 50%,var(--sa,var(--burgundy)) 50%)}
+        .scheme i,.scheme-btn i{display:block;flex:none;width:16px;height:16px;border-radius:50%;background:var(--sa,var(--burgundy))}
         .scheme-btn{display:grid;place-items:center;width:36px;height:36px;padding:0;border:var(--glass-border);border-radius:50%;background:var(--bg-glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);cursor:pointer;transition:border-color var(--transition),box-shadow var(--transition)}
         .scheme-btn:hover,.scheme.open .scheme-btn{border-color:var(--border-hover);box-shadow:0 2px 12px var(--burgundy-glow)}
-        .scheme-btn i{width:18px;height:18px;background:linear-gradient(135deg,var(--bg) 50%,var(--burgundy) 50%);border-color:var(--ink-2)}
+        .scheme-btn i{width:18px;height:18px}
         .scheme-pop{position:absolute;right:0;top:calc(100% + 10px);z-index:5;min-width:190px;padding:6px;display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--border-subtle);border-radius:6px;box-shadow:0 18px 40px -16px rgba(0,0,0,.35);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s var(--ease),transform .3s var(--ease-spring),visibility 0s .3s}
         .scheme.open .scheme-pop{opacity:1;visibility:visible;transform:none;transition:opacity .2s var(--ease),transform .3s var(--ease-spring)}
         .scheme-pop button{display:flex;align-items:center;gap:.7rem;min-height:40px;padding:0 .75rem;border:0;border-radius:4px;background:none;font-family:'DM Sans',sans-serif;font-size:.8rem;color:var(--ink);text-align:left;white-space:nowrap;cursor:pointer;transition:background var(--transition),color var(--transition)}
@@ -150,21 +150,21 @@
         /* Of Interest opens a compact list of the things I built — on hover, or with the chevron on touch */
         .fnav-row{display:flex;align-items:center}
         .fnav-row a[data-section]{flex:1}
-        .fnav-sub-btn{display:grid;place-items:center;flex:none;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:none;color:var(--ink-2);cursor:pointer;transition:color var(--transition),background var(--transition)}
+        .fnav-sub-btn{display:grid;place-items:center;flex:none;width:36px;height:36px;padding:0;margin-right:-12px;border:0;border-radius:50%;background:none;color:var(--ink-2);cursor:pointer;transition:color var(--transition),background var(--transition)}
         .fnav-sub-btn:hover{color:var(--burgundy);background:var(--burgundy-wash)}
         .fnav-sub-btn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s var(--ease-spring)}
         .fnav-group.open .fnav-sub-btn svg{transform:rotate(180deg)}
         .fnav-sub{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s var(--ease-spring)}
         .fnav-group.open .fnav-sub{grid-template-rows:1fr}
-        .fnav-sub-in{min-height:0;overflow:hidden;visibility:hidden;transition:visibility 0s .3s}
+        .fnav-sub-in{min-height:0;margin:0 -.7rem;overflow:hidden;visibility:hidden;transition:visibility 0s .3s}
         .fnav-group.open .fnav-sub-in{visibility:visible;transition:none}
         .fnav-sub-list{display:flex;flex-direction:column;padding:0 0 8px}
-        .fnav-sub-list a{display:flex;align-items:center;gap:.6rem;min-height:30px;padding:0 .5rem 0 0;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:.8rem;color:var(--ink-2);text-decoration:none;transition:color var(--transition),background var(--transition)}
+        .fnav-sub-list a{display:flex;align-items:center;gap:.6rem;min-height:30px;padding:0 .7rem;border-radius:4px;font-family:'DM Sans',sans-serif;font-size:.8rem;color:var(--ink-2);text-decoration:none;transition:color var(--transition),background var(--transition)}
         .fnav-sub-list a span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
         .fnav-sub-list a svg{flex:none;width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;opacity:.45;transition:opacity var(--transition),transform .3s var(--ease-spring)}
         .fnav-sub-list a:hover,.fnav-sub-list a:focus-visible{color:var(--burgundy);background:var(--burgundy-wash)}
         .fnav-sub-list a:hover svg{opacity:1;transform:translate(1px,-1px)}
-        @media (pointer:coarse){.fnav-sub-list a{min-height:38px}.fnav-sub-btn{width:44px;height:44px}}
+        @media (pointer:coarse){.fnav-sub-list a{min-height:38px}.fnav-sub-btn{width:44px;height:44px;margin-right:-16px}}
         .fnav-scrim{position:fixed;inset:0;z-index:110;background:rgba(26,24,22,.22);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .25s var(--ease)}
         body.fnav-menu .fnav-scrim{opacity:1;pointer-events:auto}
 
@@ -605,7 +605,7 @@
         function syncThemeUI(){
             const custom=SitePalette.custom(),m=SitePalette.mode(),sc=custom?null:SitePalette.scheme();
             document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',!custom&&b.dataset.mode===m));
-            document.querySelectorAll('[data-scheme]').forEach(b=>{const k=b.dataset.scheme,p=(SitePalette.SCHEMES[k]||OG)[m];b.setAttribute('aria-pressed',k===sc);b.style.setProperty('--sp',p.paper);b.style.setProperty('--sa',p.accent)});
+            document.querySelectorAll('[data-scheme]').forEach(b=>{const k=b.dataset.scheme,p=(SitePalette.SCHEMES[k]||OG)[m];b.setAttribute('aria-pressed',k===sc);b.style.setProperty('--sa',p.accent)});
         }
         const schemeTop=document.getElementById('schemeTop'),schemeBtn=document.getElementById('schemeBtn');
         const setSchemePop=on=>{schemeTop.classList.toggle('open',on);schemeBtn.setAttribute('aria-expanded',on)};
