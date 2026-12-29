@@ -171,17 +171,25 @@
         /* PAGE */
         .page{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:0 2rem}
 
-        /* PROFILE HERO */
-        .profile-hero{padding-top:6.5rem;padding-bottom:1rem;display:flex;align-items:flex-start;gap:2rem;opacity:0;animation:fadeUp .8s var(--ease-spring) .1s forwards}
-        .profile-img{width:110px;height:110px;border-radius:var(--radius-sm);object-fit:cover;border:1px solid var(--border-subtle);flex-shrink:0;transition:transform .5s var(--ease-spring),box-shadow .5s var(--ease)}
-        .profile-img:hover{transform:scale(1.04);box-shadow:0 8px 32px rgba(107,39,55,.1)}
-        .profile-text{flex:1;padding-top:.2rem}
+        /* PROFILE — small beside the name on Research and Of Interest. On About it opens
+           the page: the photo takes two thirds of the text's width and the first line of
+           the text shows at the foot of the screen. Hovering (or tapping) the photo swaps
+           in alt-logo.png, if that file is there. */
+        .profile-hero{padding:6.5rem 0 1.6rem;border-bottom:1px solid var(--border-subtle);display:flex;align-items:flex-end;gap:2rem;opacity:0;animation:fadeUp .8s var(--ease-spring) .1s forwards}
+        .profile-photo{position:relative;flex:none;width:110px;aspect-ratio:1}
+        .profile-photo img{position:absolute;inset:0;width:100%;height:100%;transition:opacity .3s var(--ease)}
+        .profile-img{object-fit:cover;object-position:50% 45%}
+        .profile-alt{object-fit:contain;opacity:0}
+        .profile-photo.has-alt.swap .profile-img{opacity:0}
+        .profile-photo.has-alt.swap .profile-alt{opacity:1}
+        @media(hover:hover){.profile-photo.has-alt:hover .profile-img{opacity:0}.profile-photo.has-alt:hover .profile-alt{opacity:1}}
         .profile-text h1{font-family:'EB Garamond',Georgia,serif;font-size:2rem;font-weight:400;line-height:1.15;color:var(--ink);margin-bottom:.6rem}
-        .profile-role{font-size:.85rem;color:var(--ink-2);line-height:1.55;margin-bottom:.3rem}
-        .profile-role a{color:var(--burgundy);text-decoration:none;transition:color var(--transition)}
-        .profile-role a:hover{color:var(--burgundy-soft)}
-        .profile-edu{font-size:.8rem;color:var(--ink-2);line-height:1.5}
-        .social-row{display:flex;align-items:center;gap:1rem;margin-top:.8rem;padding-bottom:1.6rem;border-bottom:1px solid var(--border-subtle);opacity:0;animation:fadeUp .6s var(--ease-spring) .25s forwards}
+        .social-row{display:flex;align-items:center;gap:1rem;margin-left:-5px}
+        .on-about .profile-hero{min-height:calc(100svh - 6.3rem);padding:5rem 0 1.5rem;border-bottom:0;flex-wrap:wrap;align-content:center;gap:0}
+        .on-about .profile-photo{width:66.667%;max-height:calc(100svh - 15rem);min-height:220px}
+        .on-about .profile-text{flex:1 1 0;min-width:0;margin-bottom:-5px;padding-left:1.75rem}
+        .on-about #about{padding-top:0}
+        .on-about #about>h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
         .social-link{display:flex;align-items:center;justify-content:center;width:28px;height:28px;transition:all var(--transition)}
         .social-link svg{width:18px;height:18px;fill:var(--ink-2);transition:all var(--transition)}
         .social-link:hover svg{fill:var(--burgundy);transform:translateY(-2px)}
@@ -316,17 +324,20 @@
             .topbar{display:none}
             .fnav{top:10px}
             .page{padding:0 1.5rem}
-            .profile-hero{flex-direction:column;gap:1.25rem;padding-top:5rem}
-            .profile-img{width:90px;height:90px}
+            .profile-hero{padding-top:5.5rem;gap:1.25rem}
+            .profile-photo{width:90px}
             .profile-text h1{font-size:1.6rem}
+            .on-about .profile-hero{flex-flow:column nowrap;align-items:flex-start;justify-content:center;gap:1.25rem;min-height:calc(100svh - 7.25rem)}
+            .on-about .profile-photo{max-height:calc(100svh - 21rem)}
+            .on-about .profile-text{flex:none;padding-left:0}
             .content-section{padding-bottom:calc(7rem + env(safe-area-inset-bottom))}
             .footer{padding:.8rem 1.5rem calc(.8rem + env(safe-area-inset-bottom));flex-direction:column;gap:.3rem;text-align:center}
         }
-        @media(max-width:480px){.greeting{font-size:2.2rem}.intro-mark{--lpm-size:100px}.profile-text h1{font-size:1.4rem}}
+        @media(max-width:480px){.greeting{font-size:2.2rem}.intro-mark{--lpm-size:100px}}
         @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}.ambient-orb{animation:none!important}}
     </style>
 </head>
-<body>
+<body class="on-about">
     <div class="loading-screen" id="loadingScreen">
         <div class="loading-content">
             <lpm-mark class="intro-mark" id="introMark" trigger="none" weight="5" aria-hidden="true"></lpm-mark>
@@ -393,24 +404,24 @@
 
     <div class="page">
         <div class="profile-hero">
-            <img src="profile.JPG" alt="Lucas Pollock Muguruza" class="profile-img" onerror="this.style.display='none'">
+            <div class="profile-photo" id="profilePhoto">
+                <img src="profile.JPG" alt="Lucas Pollock Muguruza" class="profile-img">
+                <img src="alt-logo.png" alt="" class="profile-alt" onload="this.parentNode.classList.add('has-alt')" onerror="this.remove()">
+            </div>
             <div class="profile-text">
                 <h1><span class="reink">Lucas Pollock Muguruza</span></h1>
-                <p class="profile-role">Associate (Commercial, Spend, and Impact) · <a href="https://www.public.io/" target="_blank">PUBLIC</a></p>
-                <p class="profile-edu">MSc Political Science and Political Economy · London School of Economics</p>
+                <div class="social-row">
+                    <a href="https://www.linkedin.com/in/lucaspollockmuguruza/" target="_blank" class="social-link" title="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+                    <a href="https://github.com/lmpollockmuguruza" target="_blank" class="social-link" title="GitHub"><svg viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg></a>
+                    <a href="https://lucaspollockmuguruza.substack.com/?utm_campaign=profile_chips" target="_blank" class="social-link" title="Substack"><svg viewBox="0 0 24 24"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg></a>
+                </div>
             </div>
-        </div>
-        <div class="social-row">
-            <a href="https://www.linkedin.com/in/lucaspollockmuguruza/" target="_blank" class="social-link" title="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
-            <a href="https://github.com/lmpollockmuguruza" target="_blank" class="social-link" title="GitHub"><svg viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg></a>
-            <a href="https://lucaspollockmuguruza.substack.com/?utm_campaign=profile_chips" target="_blank" class="social-link" title="Substack"><svg viewBox="0 0 24 24"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg></a>
         </div>
 
         <section id="about" class="content-section active">
             <h2><span class="reink">About</span></h2>
             <div class="about-content">
-                <p class="scroll-animate">Hey!</p>
-                <p class="scroll-animate">I'm Lucas.</p>
+                <p class="scroll-animate">Hey! I'm Lucas.</p>
                 <p class="scroll-animate">Since January 2026, I am an Associate within the Commercial, Spend, and Impact team at <a href="https://www.public.io/" target="_blank">PUBLIC, a Solita company</a>.</p>
                 <p class="scroll-animate">I am also an <a href="https://www.lse.ac.uk/study-at-lse/graduate/msc-political-science-political-science-and-political-economy" target="_blank">MSc in Political Science and Political Economy</a> graduate from the London School of Economics, where I received a Distinction and finished with the second best overall and dissertation. Feel free to give my dissertation a look <a href="papers/msc-dissertation/">here</a> :)</p>
                 <p class="scroll-animate">From September to December 2025 I worked as a Public Finance and Policy Evaluation Intern at <a href="https://www.afi.es/" target="_blank">Afi</a>, a leading economic consulting firm in Spain. Previously, I worked as a Policy Analyst at <a href="https://broadpeak.ch/blog/" target="_blank">Broadpeak</a>, a Swiss-based international advisory firm specialised in impact finance. I also hold a <a href="https://www.manchester.ac.uk/study/undergraduate/courses/2025/00675/bsocsc-politics-and-international-relations/course-details/" target="_blank">BSocSc (Hons) in Politics and International Relations</a> from the University of Manchester.</p>
@@ -685,9 +696,10 @@
         function setFnavSub(on){fnavOI.classList.toggle('open',on);fnavSubBtn.setAttribute('aria-expanded',on);fnavSubBtn.setAttribute('aria-label',on?'Hide things I built':'Show things I built')}
         fnavSubBtn.addEventListener('click',()=>setFnavSub(!fnavOI.classList.contains('open')));
         if(window.matchMedia('(hover:hover)').matches){let subT;fnavOI.addEventListener('mouseenter',()=>{subT=setTimeout(()=>setFnavSub(true),140)});fnavOI.addEventListener('mouseleave',()=>clearTimeout(subT))}
+        const heroName=document.querySelector('.profile-text h1');
         function navScroll(){
             const on=!wideNav.matches||window.scrollY>FNAV_AT,b=document.body;
-            b.classList.toggle('name-away',window.scrollY>FNAV_AT);
+            b.classList.toggle('name-away',heroName.getBoundingClientRect().bottom<70);
             if(on===b.classList.contains('fnav-on'))return;
             if(!on)setFnavMenu(false);
             b.classList.toggle('fnav-on',on);topbar.classList.toggle('away',on&&wideNav.matches);
@@ -702,8 +714,12 @@
 
         const topbarLinks=document.querySelectorAll('.topbar-nav .nav-link'),sections=document.querySelectorAll('.content-section');
         const SECTION_IDS=[...sections].map(s=>s.id);
-        function switchSection(id){if(!SECTION_IDS.includes(id))return;const current=document.querySelector('.content-section.active');if(current&&current.id!==id&&headerMark.pulse)headerMark.pulse();topbarLinks.forEach(l=>{const h=l.getAttribute('href');if(h&&h.startsWith('#'))l.classList.toggle('active',h.substring(1)===id)});fnavLinks.forEach(l=>l.classList.toggle('active',l.dataset.section===id));sections.forEach(s=>s.classList.toggle('active',s.id===id));history.replaceState(null,'',id==='about'?location.pathname+location.search:'#'+id);window.scrollTo({top:0,behavior:'smooth'});setTimeout(observeElements,100);const tcSec=document.getElementById(id).querySelector('.tc');if(tcSec)tcDefault(tcSec)}
+        function switchSection(id){if(!SECTION_IDS.includes(id))return;const current=document.querySelector('.content-section.active');if(current&&current.id!==id&&headerMark.pulse)headerMark.pulse();topbarLinks.forEach(l=>{const h=l.getAttribute('href');if(h&&h.startsWith('#'))l.classList.toggle('active',h.substring(1)===id)});fnavLinks.forEach(l=>l.classList.toggle('active',l.dataset.section===id));sections.forEach(s=>s.classList.toggle('active',s.id===id));document.body.classList.toggle('on-about',id==='about');navScroll();history.replaceState(null,'',id==='about'?location.pathname+location.search:'#'+id);window.scrollTo({top:0,behavior:'smooth'});setTimeout(observeElements,100);const tcSec=document.getElementById(id).querySelector('.tc');if(tcSec)tcDefault(tcSec)}
         topbarLinks.forEach(l=>l.addEventListener('click',e=>{e.preventDefault();switchSection(l.getAttribute('href').substring(1))}));
+
+        /* touch has no hover, so a tap swaps the photo */
+        const profilePhoto=document.getElementById('profilePhoto');
+        profilePhoto.addEventListener('click',()=>{if(!window.matchMedia('(hover:hover)').matches)profilePhoto.classList.toggle('swap')});
 
         const scrollIndicator=document.getElementById('scrollIndicator');
         function updateScrollIndicator(){const h=document.documentElement.scrollHeight-window.innerHeight,s=window.pageYOffset,p=h>0?Math.min(s/h,1):0;scrollIndicator.style.transform=`scaleX(${p})`}

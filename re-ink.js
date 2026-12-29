@@ -52,7 +52,7 @@
         span.appendChild(t);
 
         var id = 'ri' + (uid++);
-        var svg = el('svg', { 'class': 'reink-svg', 'aria-hidden': 'true', focusable: 'false' });
+        var svg = el('svg', { 'class': 'reink-svg', width: '0', height: '0', 'aria-hidden': 'true', focusable: 'false' });
         var defs = el('defs', {}), groups = [], disp = [], turb = [];
         OFF.forEach(function (_, i) {
             var f = el('filter', { id: id + 'f' + i, x: '-20%', y: '-60%', width: '140%', height: '220%' });
