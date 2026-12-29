@@ -12,7 +12,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
-    <script src="palette.js"></script>
+    <script src="palette.js?v=2"></script>
     <script src="lpm-mark.js" defer></script>
     <script src="cursor-trace.js" defer></script>
     <script src="re-ink.js" defer></script>
@@ -315,7 +315,7 @@
         .trace-grid input[type=range]{width:100%;accent-color:var(--burgundy);margin:0}
         .trace-grid select{font:inherit;font-size:.72rem;color:var(--ink);background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:6px;padding:.25rem .4rem}
         @media(max-width:520px){.trace-grid{grid-template-columns:1fr}}
-        @media(pointer:coarse),(prefers-reduced-motion:reduce){.trace-ctl{display:none}}
+        @media(pointer:coarse),(prefers-reduced-motion:reduce){#traceCtl{display:none}}
         .palette-actions{display:flex;gap:.7rem;flex-wrap:wrap}
         .palette-btn{padding:.6rem 1.2rem;font-family:inherit;font-size:.78rem;letter-spacing:.03em;color:var(--ink-2);background:none;border:1px solid var(--border-subtle);border-radius:var(--radius-xs);cursor:pointer;transition:all var(--transition)}
         .palette-btn:hover{border-color:var(--border-hover);color:var(--burgundy)}
@@ -334,8 +334,8 @@
             /* small beside the name, the portrait is cropped in to the face */
             body:not(.on-about) .profile-img{transform:scale(2.1);transform-origin:46% 47%}
             .profile-text h1{font-size:1.6rem}
-            .on-about .profile-hero{padding:5rem 0 1.5rem;border-bottom:0;flex-flow:column nowrap;align-items:flex-start;justify-content:center;gap:1.25rem;min-height:calc(100svh - 6.7rem)}
-            .on-about .profile-photo{width:66.667%;aspect-ratio:4/5;min-height:220px;max-height:calc(100svh - 21rem)}
+            .on-about .profile-hero{padding:5rem 0 1.5rem;border-bottom:0;flex-flow:column nowrap;align-items:flex-start;justify-content:center;gap:1.25rem;min-height:calc(100svh - 8.5rem)}
+            .on-about .profile-photo{width:66.667%;aspect-ratio:4/5;min-height:220px;max-height:calc(100svh - 22.8rem)}
             .on-about .profile-text{flex:none}
             .on-about #about{padding-top:0}
             .content-section{padding-bottom:calc(7rem + env(safe-area-inset-bottom))}
@@ -429,13 +429,14 @@
         <section id="about" class="content-section active">
             <h2><span class="reink">About</span></h2>
             <div class="about-content">
-                <p class="scroll-animate">Hey! I'm Lucas.</p>
+                <p class="scroll-animate">Hey!<br>I'm Lucas.</p>
                 <p class="scroll-animate">Since January 2026, I am an Associate within the Commercial, Spend, and Impact team at <a href="https://www.public.io/" target="_blank">PUBLIC, a Solita company</a>. For a short write-up of my first year, read <a href="one-year-at-public/">here</a>.</p>
                 <p class="scroll-animate">I am also an <a href="https://www.lse.ac.uk/study-at-lse/graduate/msc-political-science-political-science-and-political-economy" target="_blank">MSc in Political Science and Political Economy</a> graduate from the London School of Economics, where I finished with the second best overall and dissertation. Feel free to give my dissertation a look <a href="papers/msc-dissertation/">here</a> :)</p>
                 <p class="scroll-animate">From September to December 2025 I worked as a Public Finance and Policy Evaluation Intern at <a href="https://www.afi.es/" target="_blank">Afi</a>, a leading economic consulting firm in Spain. Previously, I worked as a Policy Analyst at <a href="https://broadpeak.ch/blog/" target="_blank">Broadpeak</a>, a Swiss-based international advisory firm specialised in impact finance. I also hold a <a href="https://www.manchester.ac.uk/study/undergraduate/courses/2025/00675/bsocsc-politics-and-international-relations/course-details/" target="_blank">BSocSc (Hons) in Politics and International Relations</a> from the University of Manchester.</p>
                 <p class="scroll-animate">Here you'll find examples of my projects and other things I find interesting. You can also check my latest CV, updated July 2026, <a href="cv/">here</a>.</p>
-                <p class="scroll-animate">Outside PUBLIC, I love talking about causal inference, corruption, and inequality. Super fun, I know. If you want to have a coffee chat, reach out over <a href="#" id="emailLink">email</a> or <a href="https://www.linkedin.com/in/lucaspollockmuguruza/" target="_blank" rel="noopener">LinkedIn</a>. My go-to spot is <a href="https://maps.app.goo.gl/cWE8EDyQ6fisvV6b8" target="_blank" rel="noopener">Santa Kafeina</a> in Madrid. There's also <a href="https://maps.app.goo.gl/kQD3MBSTw4hMeN2aA" target="_blank" rel="noopener">this list</a> I'm always adding to, mostly Madrid and London, with places I've loved or saved to check out, so they should all be pretty good.</p>
+                <p class="scroll-animate">Outside PUBLIC, I love talking about causal inference, corruption, and inequality. Super fun, I know.</p>
                 <p class="scroll-animate">I'm also an avid film watcher and am currently writing a short film called Distractions. Check out my <a href="https://letterboxd.com/LucasPollock/" target="_blank">Letterboxd</a> for my film diary, or my playlist, <a href="https://open.spotify.com/playlist/6bJhVqSw0TZwtVDpK2ADuU" target="_blank" rel="noopener">music that will make you look cool if they ask you on the street "what are you listening to?"</a> And if you'd rather go in blind, <a href="https://open.spotify.com/album/7bvmGyFDwpHNRRRZJ0AHvn" target="_blank" rel="noopener" id="blindPick">press play on this</a>.</p>
+                <p class="scroll-animate">If you want to have a coffee chat, reach out over <a href="#" id="emailLink">email</a> or <a href="https://www.linkedin.com/in/lucaspollockmuguruza/" target="_blank" rel="noopener">LinkedIn</a>. If you're ever around Madrid and want to have some amazing coffee, check out <a href="https://maps.app.goo.gl/cWE8EDyQ6fisvV6b8" target="_blank" rel="noopener">Santa Kafeina</a>. Literally my go-to spot. If you want to explore the city like I do, check out <a href="https://maps.app.goo.gl/kQD3MBSTw4hMeN2aA" target="_blank" rel="noopener">this list</a> I'm always adding to, with places I've loved or want to try, mostly in Madrid and London.</p>
                 <p class="scroll-animate">Oh, and if you want to try something I find cool, and maybe you do as well, <a href="#" id="paletteOpen">click here</a>.</p>
             </div>
         </section>
@@ -527,6 +528,14 @@
                 <p class="pp-src">Suárez Miranda, <em>Viajes de varones prudentes</em>, Libro IV, Cap. XLV, Lérida, 1658</p>
                 <p class="pp-hint">try selecting the text</p>
             </div>
+            <div class="trace-ctl">
+                <h4>Writing style</h4>
+                <p>Gen z drops the capitals and the full stops, and a few words change too. The lower case follows you around the site.</p>
+                <div class="trace-presets" role="group" aria-label="Writing style">
+                    <button type="button" data-writing="normal" aria-pressed="true">Normal</button>
+                    <button type="button" data-writing="genz" aria-pressed="false">Gen z</button>
+                </div>
+            </div>
             <div class="trace-ctl" id="traceCtl">
                 <h4>The cursor</h4>
                 <p>Pick a style for the line that follows your cursor, and move it around to try it. It always takes the accent colour.</p>
@@ -538,7 +547,7 @@
             </div>
             <div class="palette-actions">
                 <button class="palette-btn palette-btn-save" id="paletteSave">keep it</button>
-                <button class="palette-reset-link" id="paletteReset">back to lucas' colours and cursor</button>
+                <button class="palette-reset-link" id="paletteReset">back to lucas' original</button>
             </div>
         </div>
     </div>
@@ -670,13 +679,13 @@
         const presetWrap=document.getElementById('palettePresets');
         PALETTE_PRESETS.forEach(p=>{const b=document.createElement('button');b.className='palette-preset';b.innerHTML=`<span class="palette-preset-dots"><i style="background:${p.paper}"></i><i style="background:${p.accent}"></i><i style="background:${p.ink}"></i></span>${p.name}`;b.addEventListener('click',()=>{colourDirty=true;writeInputs(p);applyPalette(p)});presetWrap.appendChild(b)});
         function openPalette(){colourDirty=false;syncTrace();writeInputs(savedPalette()||PALETTE_DEFAULT);pOverlay.classList.add('open');pOverlay.setAttribute('aria-hidden','false')}
-        function closePalette(){pOverlay.classList.remove('open');pOverlay.setAttribute('aria-hidden','true');if(window.CursorTrace)CursorTrace.load();const saved=savedPalette();if(saved&&localStorage.getItem('theme')==='custom')applyPalette(saved);else SitePalette.render();syncThemeUI()}
+        function closePalette(){pOverlay.classList.remove('open');pOverlay.setAttribute('aria-hidden','true');if(window.CursorTrace)CursorTrace.load();setWriting(SitePalette.genzSaved());const saved=savedPalette();if(saved&&localStorage.getItem('theme')==='custom')applyPalette(saved);else SitePalette.render();syncThemeUI()}
         document.getElementById('paletteOpen').addEventListener('click',e=>{e.preventDefault();openPalette()});
         document.getElementById('paletteClose').addEventListener('click',closePalette);
         pOverlay.addEventListener('click',e=>{if(e.target===pOverlay)closePalette()});
         document.addEventListener('keydown',e=>{if(e.key==='Escape'&&pOverlay.classList.contains('open'))closePalette()});
-        document.getElementById('paletteSave').addEventListener('click',()=>{if(window.CursorTrace)CursorTrace.save();if(colourDirty){const p=readInputs();applyPalette(p);localStorage.setItem('customPalette',JSON.stringify(p));localStorage.setItem('theme','custom')}pOverlay.classList.remove('open');pOverlay.setAttribute('aria-hidden','true');syncThemeUI()});
-        document.getElementById('paletteReset').addEventListener('click',()=>{clearPalette();if(localStorage.getItem('theme')==='custom')localStorage.setItem('theme','light');SitePalette.setScheme('og');writeInputs(PALETTE_DEFAULT);colourDirty=false;if(window.CursorTrace){CursorTrace.reset();syncTrace()}syncThemeUI()});
+        document.getElementById('paletteSave').addEventListener('click',()=>{if(window.CursorTrace)CursorTrace.save();SitePalette.saveGenz(writingOn);if(colourDirty){const p=readInputs();applyPalette(p);localStorage.setItem('customPalette',JSON.stringify(p));localStorage.setItem('theme','custom')}pOverlay.classList.remove('open');pOverlay.setAttribute('aria-hidden','true');syncThemeUI()});
+        document.getElementById('paletteReset').addEventListener('click',()=>{clearPalette();if(localStorage.getItem('theme')==='custom')localStorage.setItem('theme','light');SitePalette.setScheme('og');writeInputs(PALETTE_DEFAULT);colourDirty=false;if(window.CursorTrace){CursorTrace.reset();syncTrace()}setWriting(false);SitePalette.saveGenz(false);syncThemeUI()});
         window.matchMedia('(prefers-color-scheme:light)').addEventListener('change',()=>{const t=localStorage.getItem('theme');if(!t||t==='auto'){SitePalette.render();syncThemeUI()}});
 
         const topbar=document.getElementById('topbar');let ticking=false;
@@ -821,11 +830,49 @@
         {const link=document.getElementById('blindPick'),pick=()=>{const rest=BLIND.filter(u=>u!==link.href);link.href=(rest.length?rest:BLIND)[Math.floor(Math.random()*(rest.length||BLIND.length))]};
         pick();link.addEventListener('click',()=>setTimeout(pick))}
 
+        /* GEN Z WRITING: palette.js does the lower case on every page. Here, a few phrases on
+           this page change as well: [normal, gen z]. Each must sit inside one run of text
+           (no link in the middle). Full stops at the end of the About paragraphs go too. */
+        const GENZ=[
+            ["Hey!","heyyy"],
+            ["Super fun, I know.","super fun ik 💀"],
+            ["I'm also an avid film watcher","i'm also lowkey obsessed with film"],
+            ["some amazing coffee","coffee that actually slaps"],
+            ["Literally my go-to spot.","literally my go-to, no notes."],
+            ["something I find cool, and maybe you do as well,","something kinda fire,"],
+            ["Feel free to give my dissertation a look","it kinda ate ngl, have a look"],
+            ["And if you'd rather go in blind,","or if you trust me on aux,"],
+            ["If you want to have a coffee chat, reach out over","if you wanna yap over coffee, hmu on"],
+            ["Working papers","still cooking"],
+            ["MSc coursework","academic weapon era"],
+            ["Things I built","things i cooked"],
+            ["Things I found","living in my head rent free"],
+        ];
+        const GENZ_STAMPS={new:'just dropped',abandoned:'flop era'};
+        const GENZ_UPDATED=['Last updated','last touched grass'];
+        let writingOn=false,genzUndo=[];
+        function setWriting(on){
+            document.querySelectorAll('[data-writing]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.writing==='genz')===on));
+            if(on===writingOn)return;writingOn=on;SitePalette.genz(on);
+            if(on){
+                const put=(n,v)=>{if(v!==n.data){genzUndo.push([n,n.data]);n.data=v}};
+                document.querySelectorAll('.about-content p,.tc-sec h3,.tc-stamp').forEach(el=>{
+                    const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n,last;
+                    while(n=w.nextNode()){last=n;let v=n.data;if(el.matches('.tc-stamp'))v=GENZ_STAMPS[v.trim()]||v;else GENZ.forEach(([a,b])=>{v=v.replace(a,b)});put(n,v)}
+                    if(last&&el.matches('p'))put(last,last.data.replace(/\.$/,''));
+                });
+            }else{genzUndo.reverse().forEach(([n,v])=>{n.data=v});genzUndo=[]}
+            const fi=document.getElementById('footerInfo');fi.textContent=on?fi.textContent.replace(...GENZ_UPDATED):fi.textContent.replace(GENZ_UPDATED[1],GENZ_UPDATED[0]);
+            tcRefresh();updateScrollIndicator();
+        }
+        document.querySelectorAll('[data-writing]').forEach(b=>b.addEventListener('click',()=>setWriting(b.dataset.writing==='genz')));
+        setWriting(SitePalette.genzSaved());
+
         /* the address is put together on click, so it isn't sitting in the page for scrapers */
         document.getElementById('emailLink').addEventListener('click',e=>{e.preventDefault();location.href='mailto:'+['lucas-pollock',['outlook','com'].join('.')].join('@')});
 
         let showGreeting=false,footerSwapping=false;const footerInfo=document.getElementById('footerInfo');const LAST_UPDATED='Last updated: December 2026';
-        setInterval(()=>{if(document.hidden||footerSwapping)return;footerSwapping=true;footerInfo.classList.add('fade-out');setTimeout(()=>{footerInfo.textContent=showGreeting?LAST_UPDATED:getTimeBasedGreeting();showGreeting=!showGreeting;requestAnimationFrame(()=>requestAnimationFrame(()=>{footerInfo.classList.remove('fade-out');footerSwapping=false}))},650)},7500);
+        setInterval(()=>{if(document.hidden||footerSwapping)return;footerSwapping=true;footerInfo.classList.add('fade-out');setTimeout(()=>{footerInfo.textContent=showGreeting?(writingOn?LAST_UPDATED.replace(...GENZ_UPDATED):LAST_UPDATED):getTimeBasedGreeting();showGreeting=!showGreeting;requestAnimationFrame(()=>requestAnimationFrame(()=>{footerInfo.classList.remove('fade-out');footerSwapping=false}))},650)},7500);
 
     </script>
 <script>(function(){if(!('highlights' in CSS)||typeof Highlight!=='function')return;var iOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);if(!iOS)return;document.addEventListener('selectionchange',function(){var s=document.getSelection();if(!s||s.isCollapsed||!s.rangeCount){CSS.highlights.delete('selmirror');return}var h=new Highlight();for(var i=0;i<s.rangeCount;i++)h.add(s.getRangeAt(i));CSS.highlights.set('selmirror',h)})})();</script>

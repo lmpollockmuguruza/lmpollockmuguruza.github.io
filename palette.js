@@ -226,7 +226,21 @@
         return m ? lum([+m[1], +m[2], +m[3]]) <= 0.5 : false;
     }
 
+    /* ── Gen z writing ───────────────────────────────────────────────────
+       Everything in lower case, picked in the "Your mode" panel and kept in
+       localStorage under 'genz'. What the reader types, and code, stay as they are. */
+    var gzCss = document.createElement('style');
+    gzCss.textContent = 'html.genz body,html.genz body *:not(input,textarea,pre,pre *,code,code *){text-transform:lowercase!important}' +
+        'html.genz :is(input,textarea,pre,code){text-transform:none}';
+    document.head.appendChild(gzCss);
+    function genz(yes) { html.classList.toggle('genz', !!yes); }
+    function genzSaved() { return get('genz') === '1'; }
+    genz(genzSaved());
+
     window.SitePalette = {
+        genz: genz,
+        genzSaved: genzSaved,
+        saveGenz: function (yes) { put('genz', yes ? '1' : '0'); },
         VARS: VARS,
         DEFAULT: DEFAULT,
         apply: apply,
