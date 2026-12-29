@@ -15,20 +15,19 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
     <script src="../palette.js"></script>
+    <script src="../theme-ctl.js"></script>
     <script src="../lpm-mark.js" defer></script>
     <link rel="stylesheet" href="../pdf-viewer.css">
     <script src="../cursor-trace.js" defer></script>
     <script src="../re-ink.js" defer></script>
     <style>
         .post{max-width:38rem;margin:0 auto;padding:7.5rem 1.5rem 6rem}
-        .topbar .topbar-right,.topbar .theme-toggle{display:flex!important}
         .post h1{font-family:'EB Garamond',Georgia,serif;font-size:2.4rem;font-weight:400;line-height:1.2;letter-spacing:0;margin-bottom:2rem;color:var(--ink)}
         .post p{font-size:1.02rem;line-height:1.8;margin-bottom:1.35rem;color:var(--ink)}
         .post a{color:var(--burgundy);font-weight:500;text-decoration:none}
         .post a:hover{text-decoration:underline;text-underline-offset:3px}
         @media(max-width:768px){.post{padding-top:6rem}.post h1{font-size:2rem}}
     </style>
-    <script>SitePalette.render()</script>
 </head>
 <body>
     <a class="skip-link" href="#post">Skip to the text</a>
@@ -40,10 +39,7 @@
             <span class="reink">lucas</span>
         </a>
         <div class="topbar-right">
-            <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-                <svg class="icon-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/></svg>
-                <svg class="icon-sun" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"/></svg>
-            </button>
+            <theme-ctl></theme-ctl>
         </div>
     </nav>
 
@@ -63,8 +59,6 @@
     </main>
 
     <script>
-        /* with a scheme or custom palette on, palette.js handles this click first */
-        document.getElementById('themeToggle').addEventListener('click',()=>SitePalette.setMode(SitePalette.mode()==='dark'?'light':'dark'));
         /* the address is put together on click, so it isn't sitting in the page for scrapers */
         document.getElementById('emailLink').addEventListener('click',e=>{e.preventDefault();location.href='mailto:'+['lucas-pollock',['outlook','com'].join('.')].join('@')});
         const bar=document.getElementById('topbar'),onScroll=()=>bar.classList.toggle('scrolled',scrollY>20);

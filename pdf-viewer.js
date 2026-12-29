@@ -21,45 +21,6 @@
 (function () {
     'use strict';
 
-    var html = document.documentElement;
-
-    /* ─── Theme ─────────────────────────────────────────────────────────── */
-    function initialTheme() {
-        var saved = localStorage.getItem('theme');
-        if (saved === 'dark') return 'dark';
-        if (saved === 'light') return 'light';
-        if (!saved || saved === 'auto') {
-            return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        }
-        /* 'custom' — palette.js has already painted the reader's own colours
-           and cleared data-theme, so leave the light base underneath it. */
-        return 'light';
-    }
-
-    function applyTheme(theme) {
-        if (theme === 'dark') html.setAttribute('data-theme', 'dark');
-        else html.removeAttribute('data-theme');
-    }
-
-    applyTheme(initialTheme());
-
-    function bindToggle(el) {
-        if (!el) return;
-        el.addEventListener('click', function () {
-            var next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-            applyTheme(next);
-            localStorage.setItem('theme', next);
-        });
-    }
-
-    bindToggle(document.getElementById('themeToggle'));
-    bindToggle(document.getElementById('themeToggleEnd'));
-
-    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
-        var saved = localStorage.getItem('theme');
-        if (!saved || saved === 'auto') applyTheme(e.matches ? 'dark' : 'light');
-    });
-
     /* ─── Topbar ────────────────────────────────────────────────────────── */
     var topbar = document.getElementById('topbar');
     if (topbar) {

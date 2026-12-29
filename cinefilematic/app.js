@@ -617,29 +617,6 @@ function wireScroll() {
     }
 }
 
-/* ═══════════════ THEME ═══════════════ */
-
-(function () {
-    const html = document.documentElement;
-    function initial() {
-        const s = localStorage.getItem('theme');
-        if (s === 'dark' || s === 'light') return s;
-        return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    }
-    function apply(t) { t === 'dark' ? html.setAttribute('data-theme', 'dark') : html.removeAttribute('data-theme'); }
-    const customPalette = () => !!(window.SitePalette && SitePalette.active());
-    if (!customPalette()) apply(initial());
-    document.addEventListener('DOMContentLoaded', () => {
-        $('themeToggle').addEventListener('click', () => {
-            const t = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-            apply(t); localStorage.setItem('theme', t);
-        });
-    });
-    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
-        if (!customPalette() && !localStorage.getItem('theme')) apply(e.matches ? 'dark' : 'light');
-    });
-})();
-
 /* ═══════════════ INIT ═══════════════ */
 
 function init() {

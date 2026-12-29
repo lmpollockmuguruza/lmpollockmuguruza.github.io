@@ -115,6 +115,7 @@
 
         /* a custom palette replaces light/dark rather than layering on it */
         html.removeAttribute('data-theme');
+        html.classList.add('painted');
         on = true;
         emit();
     }
@@ -122,6 +123,7 @@
     /* take the painted colours off, leaving what is saved alone */
     function unpaint() {
         VARS.forEach(function (k) { html.style.removeProperty('--' + k); });
+        html.classList.remove('painted');
         on = false;
     }
 
@@ -132,7 +134,7 @@
     }
 
     /* ── Colour schemes ──────────────────────────────────────────────────
-       Picked from the top bar: lucas' own colours (og), Berzosa and LSE.
+       Picked from the colour circle (theme-ctl.js): lucas' own colours (og), Berzosa and LSE.
        (Berzosa is still stored as 'vercel', so saved choices keep working.)
        Each comes in light and dark; the Light/Dark switch picks which.
        og is the stylesheet itself, so it paints nothing. */
@@ -174,15 +176,15 @@
         }
         var sc = scheme(), m = mode();
         if (SCHEMES[sc]) apply(SCHEMES[sc][m]);
-        else { unpaint(); emit(); }
+        else unpaint();
         if (m === 'dark') html.setAttribute('data-theme', 'dark');
         else html.removeAttribute('data-theme');
+        emit();
     }
 
     function setMode(m) {
         if (get('theme') === 'custom') clear();
         put('theme', m === 'dark' ? 'dark' : 'light');
-        if (get('gallery-theme')) put('gallery-theme', m === 'dark' ? 'dark' : 'light');
         render();
     }
 
@@ -258,25 +260,10 @@
         active: function () { return on; }
     };
 
-    /* Apply before first paint. On lucas' own colours each page keeps its
-       own light/dark start-up, so there is nothing to do here. */
-    if (get('theme') === 'custom' || scheme() !== 'og') render();
-
-    /* The theme toggles on the other pages: under a custom palette they drop it
-       and go back to lucas' colours; under Berzosa or LSE they flip that scheme
-       between light and dark. Capture the click before the page's own handler. */
-    document.addEventListener('click', function (e) {
-        if (!on || !e.target || !e.target.closest) return;
-        if (!e.target.closest('.theme-toggle,#themeToggle')) return;
-        e.preventDefault();
-        e.stopPropagation();
-        if (get('theme') === 'custom') {
-            clear();
-            put('theme', 'light');
-            if (get('gallery-theme')) put('gallery-theme', 'light');
-            html.removeAttribute('data-theme');
-        } else {
-            setMode(mode() === 'dark' ? 'light' : 'dark');
-        }
-    }, true);
+    /* Apply before first paint, and follow the system until a mode is chosen. */
+    render();
+    matchMedia('(prefers-color-scheme: light)').addEventListener('change', function () {
+        var t = get('theme');
+        if (!t || t === 'auto') render();
+    });
 }());
