@@ -1983,14 +1983,14 @@ function renderDash(){
 
   /* capture first, always */
   h += '<div class="card capture">'
-     + '<div class="capture-label"><span class="eyebrow">Capture</span><span class="capture-hint">one action, zero fields</span></div>'
+     + '<div class="capture-label"><span class="eyebrow">Capture</span></div>'
      + '<textarea id="dashCapture" placeholder="What just occurred to you?"></textarea>'
      + '<div class="capture-foot"><span class="faint" style="font-size:.72rem">No title, no type, no category. You can leave it at that forever.</span>'
      + '<div class="btn-row"><span class="kbd">⌘ ⏎</span><button class="btn btn-sm btn-primary" data-dashsave="1">Keep it</button></div></div></div>';
 
   if (!ideas.length){
     h += '<div class="empty card" style="margin-top:1.4rem"><h3>Nothing here yet</h3>'
-       + '<p>The box above is the whole of it. Write the thing you have been half-thinking about on the walk to work, and press ⌘↵. Everything else in this tool only ever unfolds on request.</p>'
+       + '<p>The box above is the whole of it. Write the thing you have been half-thinking about on the walk to work, and press ⌘↵. </p>'
        + '<div class="btn-row" style="justify-content:center"><button class="btn" data-go="about">Read what this is for</button></div></div>';
     return void ($('#v-dash').innerHTML = h + '</div>');
   }
