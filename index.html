@@ -22,7 +22,9 @@
             --bg:#f2efe9;--bg-warm:#e9e5dd;
             --bg-card:rgba(255,255,255,0.55);--bg-card-hover:rgba(255,255,255,0.75);
             --bg-glass:rgba(255,255,255,0.35);--bg-glass-strong:rgba(255,255,255,0.55);
-            --ink:#1a1816;--ink-soft:#3d3833;--ink-muted:#7a7368;--ink-faint:#b0a99e;--ink-ghost:#d4cfc8;
+            --ink:#1a1816;
+            /* the one secondary text colour, mixed from whichever ink and paper are in use */
+            --ink-2:color-mix(in srgb,var(--ink) 70%,var(--bg));
             --burgundy:#6b2737;--burgundy-soft:#8b3747;--burgundy-dark:#4a1825;
             --burgundy-wash:rgba(107,39,55,0.05);--burgundy-glow:rgba(107,39,55,0.10);
             --border:rgba(255,255,255,0.6);--border-subtle:rgba(26,24,22,0.06);
@@ -31,7 +33,7 @@
             --glass-shadow:0 4px 24px rgba(26,24,22,0.04),0 1px 3px rgba(26,24,22,0.03);
             --glass-shadow-hover:0 8px 32px rgba(107,39,55,0.07),0 2px 8px rgba(107,39,55,0.04);
             --glass-shadow-elevated:0 12px 44px rgba(107,39,55,0.1),0 4px 12px rgba(107,39,55,0.05),0 6px 20px rgba(26,24,22,0.04);
-            --radius:20px;--radius-sm:12px;--radius-xs:8px;
+            --radius:6px;--radius-sm:4px;--radius-xs:4px;
             --ease:cubic-bezier(0.4,0,0.2,1);--ease-spring:cubic-bezier(0.16,1,0.3,1);
             --transition:0.35s cubic-bezier(0.4,0,0.2,1);
         }
@@ -39,7 +41,7 @@
             --bg:#111110;--bg-warm:#1a1917;
             --bg-card:rgba(255,255,255,0.04);--bg-card-hover:rgba(255,255,255,0.07);
             --bg-glass:rgba(255,255,255,0.03);--bg-glass-strong:rgba(255,255,255,0.06);
-            --ink:#e8e4dd;--ink-soft:#c8c2b8;--ink-muted:#8a8279;--ink-faint:#5a554e;--ink-ghost:#3a3632;
+            --ink:#e8e4dd;
             --burgundy:#c4707f;--burgundy-soft:#d4909f;--burgundy-dark:#e8a0ad;
             --burgundy-wash:rgba(196,112,127,0.06);--burgundy-glow:rgba(196,112,127,0.12);
             --border:rgba(255,255,255,0.08);--border-subtle:rgba(255,255,255,0.04);
@@ -50,7 +52,7 @@
             --glass-shadow-elevated:0 12px 44px rgba(196,112,127,0.15),0 4px 12px rgba(196,112,127,0.08),0 6px 20px rgba(0,0,0,0.15);
         }
         html{font-size:16px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;scroll-behavior:smooth}
-        body{font-family:'DM Sans',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--ink-soft);min-height:100vh;min-height:100dvh;line-height:1.65;transition:background-color .5s var(--ease),color .5s var(--ease);overflow-x:hidden}
+        body{font-family:'DM Sans',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;min-height:100dvh;line-height:1.65;transition:background-color .5s var(--ease),color .5s var(--ease);overflow-x:hidden}
         body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.02;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-repeat:repeat;background-size:256px}
         [data-theme="dark"] body::before{opacity:.035}
         .ambient{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
@@ -63,7 +65,7 @@
         ::selection{background:var(--selection,var(--burgundy));color:var(--bg)}
         ::-moz-selection{background:var(--selection,var(--burgundy));color:var(--bg)}
         ::highlight(selmirror){background-color:var(--selection,var(--burgundy));color:var(--bg)}
-        ::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--ink-ghost);border-radius:3px}::-webkit-scrollbar-thumb:hover{background:var(--burgundy)}
+        ::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--ink-2);border-radius:3px}::-webkit-scrollbar-thumb:hover{background:var(--burgundy)}
 
         /* LOADING */
         .loading-screen{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;background:var(--bg);transition:opacity .8s var(--ease),visibility .8s var(--ease),background-color .6s var(--ease)}
@@ -74,7 +76,7 @@
         .loading-screen.flying .loading-text{opacity:0}
         .intro-mark{--lpm-size:120px;--lpm-ink:var(--ink);--lpm-dot:var(--burgundy);display:block;width:var(--lpm-size);height:var(--lpm-size);margin:0 auto 1.6rem;opacity:0;animation:fadeUp .6s var(--ease-spring) forwards}
         .loading-content{text-align:center}
-        .greeting{font-family:'EB Garamond',Georgia,serif;font-size:2.8rem;font-weight:400;color:var(--ink);letter-spacing:-.03em;opacity:0;animation:fadeUp .8s var(--ease-spring) .1s forwards}
+        .greeting{font-family:'EB Garamond',Georgia,serif;font-size:2.8rem;font-weight:400;color:var(--ink);opacity:0;animation:fadeUp .8s var(--ease-spring) .1s forwards}
         .loading-name{font-family:'DM Sans',sans-serif;font-size:.82rem;font-weight:400;color:var(--burgundy);letter-spacing:.04em;opacity:0;animation:fadeUp .6s var(--ease-spring) .35s forwards;margin-top:.75rem}
 
         /* SCROLL INDICATOR */
@@ -83,36 +85,37 @@
         /* TOPBAR */
         .topbar{position:fixed;top:0;left:0;right:0;z-index:100;padding:.9rem 2.5rem;display:flex;align-items:center;justify-content:space-between;background:transparent;transition:all .5s var(--ease)}
         .topbar.scrolled{background:var(--bg-glass);backdrop-filter:blur(var(--glass-blur)) saturate(1.4);-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(1.4);border-bottom:var(--glass-border);box-shadow:0 1px 8px rgba(0,0,0,.02)}
+        .topbar-left,.topbar-right{flex:1}
         .topbar-left{display:flex;align-items:center}
-        .topbar-name{display:inline-flex;align-items:center;gap:10px;font-family:'EB Garamond',Georgia,serif;font-size:1.05rem;font-weight:500;color:var(--ink);text-decoration:none;letter-spacing:-.01em;transition:color var(--transition)}
+        .topbar-name{display:inline-flex;align-items:center;gap:10px;font-family:'EB Garamond',Georgia,serif;font-size:1.05rem;font-weight:500;color:var(--ink);text-decoration:none;transition:color var(--transition)}
         .topbar-name:hover{color:var(--burgundy)}
         .brandmark{--lpm-size:28px;--lpm-ink:var(--ink);--lpm-dot:var(--burgundy);display:inline-block;flex:none;width:var(--lpm-size);height:var(--lpm-size)}
         .topbar-nav{display:flex;align-items:center;gap:0;list-style:none}
-        .topbar-nav a{display:inline-flex;align-items:center;padding:.45rem .9rem;font-size:.76rem;font-weight:400;letter-spacing:.02em;color:var(--ink-muted);text-decoration:none;position:relative;transition:color var(--transition)}
+        .topbar-nav a{display:inline-flex;align-items:center;padding:.45rem .9rem;font-size:.76rem;font-weight:400;letter-spacing:.02em;color:var(--ink-2);text-decoration:none;position:relative;transition:color var(--transition)}
         .topbar-nav a::after{content:'';position:absolute;bottom:0;left:.9rem;right:.9rem;height:1.5px;background:var(--burgundy);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease-spring)}
         .topbar-nav a:hover{color:var(--ink)}
         .topbar-nav a:hover::after{transform:scaleX(1)}
         .topbar-nav a.active{color:var(--burgundy)}
         .topbar-nav a.active::after{transform:scaleX(1)}
-        .topbar-right{display:flex;align-items:center;gap:.5rem}
+        .topbar-right{display:flex;align-items:center;justify-content:flex-end;gap:.5rem}
         /* THEME — a Light/Dark switch and a colour-scheme picker (OG, Vercel, LSE) */
         .theme-ctl{display:flex;align-items:center;gap:.5rem}
         .mode-switch{display:inline-flex;padding:3px;border:var(--glass-border);border-radius:999px;background:var(--bg-glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-        .mode-switch button{min-height:28px;padding:0 .8rem;border:0;border-radius:999px;background:none;font-family:'DM Sans',sans-serif;font-size:.72rem;letter-spacing:.02em;color:var(--ink-muted);cursor:pointer;transition:color var(--transition),background var(--transition)}
+        .mode-switch button{min-height:28px;padding:0 .8rem;border:0;border-radius:999px;background:none;font-family:'DM Sans',sans-serif;font-size:.72rem;letter-spacing:.02em;color:var(--ink-2);cursor:pointer;transition:color var(--transition),background var(--transition)}
         .mode-switch button:hover{color:var(--burgundy)}
         .mode-switch button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
         .scheme{position:relative;display:flex}
         .scheme i,.scheme-btn i{display:block;flex:none;width:16px;height:16px;border-radius:50%;border:1px solid var(--border-subtle);background:linear-gradient(135deg,var(--sp,var(--bg)) 50%,var(--sa,var(--burgundy)) 50%)}
         .scheme-btn{display:grid;place-items:center;width:36px;height:36px;padding:0;border:var(--glass-border);border-radius:50%;background:var(--bg-glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);cursor:pointer;transition:border-color var(--transition),box-shadow var(--transition)}
         .scheme-btn:hover,.scheme.open .scheme-btn{border-color:var(--border-hover);box-shadow:0 2px 12px var(--burgundy-glow)}
-        .scheme-btn i{width:18px;height:18px;background:linear-gradient(135deg,var(--bg) 50%,var(--burgundy) 50%);border-color:var(--ink-ghost)}
-        .scheme-pop{position:absolute;right:0;top:calc(100% + 10px);z-index:5;min-width:190px;padding:6px;display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--border-subtle);border-radius:14px;box-shadow:0 18px 40px -16px rgba(0,0,0,.35);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s var(--ease),transform .3s var(--ease-spring),visibility 0s .3s}
+        .scheme-btn i{width:18px;height:18px;background:linear-gradient(135deg,var(--bg) 50%,var(--burgundy) 50%);border-color:var(--ink-2)}
+        .scheme-pop{position:absolute;right:0;top:calc(100% + 10px);z-index:5;min-width:190px;padding:6px;display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--border-subtle);border-radius:6px;box-shadow:0 18px 40px -16px rgba(0,0,0,.35);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s var(--ease),transform .3s var(--ease-spring),visibility 0s .3s}
         .scheme.open .scheme-pop{opacity:1;visibility:visible;transform:none;transition:opacity .2s var(--ease),transform .3s var(--ease-spring)}
-        .scheme-pop button{display:flex;align-items:center;gap:.7rem;min-height:40px;padding:0 .75rem;border:0;border-radius:9px;background:none;font-family:'DM Sans',sans-serif;font-size:.8rem;color:var(--ink-soft);text-align:left;white-space:nowrap;cursor:pointer;transition:background var(--transition),color var(--transition)}
+        .scheme-pop button{display:flex;align-items:center;gap:.7rem;min-height:40px;padding:0 .75rem;border:0;border-radius:4px;background:none;font-family:'DM Sans',sans-serif;font-size:.8rem;color:var(--ink);text-align:left;white-space:nowrap;cursor:pointer;transition:background var(--transition),color var(--transition)}
         .scheme-pop button:hover{background:var(--burgundy-wash);color:var(--ink)}
         .scheme-pop button[aria-pressed=true]{color:var(--burgundy);font-weight:500}
         .scheme-pop button[aria-pressed=true] i{box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--burgundy)}
-        .scheme-pop small{margin-left:auto;padding-left:.8rem;font-size:.66rem;color:var(--ink-faint)}
+        .scheme-pop small{margin-left:auto;padding-left:.8rem;font-size:.66rem;color:var(--ink-2)}
         /* inside the floating menu: the picker lies flat as a row of chips */
         .theme-ctl.flat{flex-direction:column;align-items:flex-start;gap:.75rem;margin-top:14px}
         .theme-ctl.flat .scheme-btn{display:none}
@@ -126,30 +129,28 @@
         .fnav{--fnav-bg:var(--bg);--fnav-rule:var(--border-subtle);position:fixed;top:14px;left:50%;z-index:120;width:min(420px,calc(100vw - 32px));opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,-14px);transition:opacity .25s var(--ease),transform .35s var(--ease-spring),visibility 0s .35s}
         @supports(background:color-mix(in srgb,red 50%,blue)){.fnav{--fnav-bg:color-mix(in srgb,var(--bg) 84%,transparent);--fnav-rule:color-mix(in srgb,var(--ink) 12%,transparent)}}
         body.fnav-on .fnav{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,0);transition:opacity .25s var(--ease),transform .35s var(--ease-spring)}
-        .fnav-pill{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:8px 8px 8px 16px;background:var(--fnav-bg);backdrop-filter:blur(var(--glass-blur)) saturate(1.4);-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(1.4);border:1px solid var(--fnav-rule);border-radius:18px;box-shadow:0 10px 30px -12px rgba(0,0,0,.28)}
-        .fnav-brand{display:inline-flex;align-items:center;gap:10px;min-width:0;font-family:'EB Garamond',Georgia,serif;font-size:1rem;font-weight:500;color:var(--ink);text-decoration:none;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;transition:color var(--transition)}
-        .fnav-brand>span{overflow:hidden;text-overflow:ellipsis}
+        .fnav-pill{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:8px 8px 8px 16px;background:var(--fnav-bg);backdrop-filter:blur(var(--glass-blur)) saturate(1.4);-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(1.4);border:1px solid var(--fnav-rule);border-radius:6px;box-shadow:0 10px 30px -12px rgba(0,0,0,.28)}
+        .fnav-brand{display:inline-flex;align-items:center;gap:10px;min-width:0;font-family:'EB Garamond',Georgia,serif;font-size:1rem;font-weight:500;color:var(--ink);text-decoration:none;white-space:nowrap;overflow:hidden;transition:color var(--transition)}
+        /* the name shows here only once the one in the header has scrolled away */
+        .fnav-brand>span{overflow:hidden;text-overflow:ellipsis;opacity:0;visibility:hidden;transition:opacity .25s var(--ease),visibility .25s}
+        body.name-away .fnav-brand>span{opacity:1;visibility:visible}
         .fnav-brand:hover{color:var(--burgundy)}
-        .fnav-btn{display:inline-flex;align-items:center;gap:8px;flex:none;min-height:40px;padding:0 14px;border:1px solid var(--fnav-rule);border-radius:999px;background:none;font-family:'DM Sans',sans-serif;font-size:.78rem;letter-spacing:.02em;color:var(--ink-soft);cursor:pointer;transition:color var(--transition),border-color var(--transition),background var(--transition)}
+        .fnav-btn{display:inline-flex;align-items:center;gap:8px;flex:none;min-height:40px;padding:0 14px;border:1px solid var(--fnav-rule);border-radius:999px;background:none;font-family:'DM Sans',sans-serif;font-size:.78rem;letter-spacing:.02em;color:var(--ink);cursor:pointer;transition:color var(--transition),border-color var(--transition),background var(--transition)}
         .fnav-btn:hover{color:var(--burgundy);border-color:var(--border-hover);background:var(--burgundy-wash)}
         .fnav-btn i{position:relative;display:block;width:14px;height:10px}
         .fnav-btn i::before,.fnav-btn i::after{content:'';position:absolute;left:0;right:0;height:1.5px;border-radius:1px;background:currentColor;transition:transform .25s var(--ease-spring),top .25s var(--ease-spring)}
         .fnav-btn i::before{top:1px}.fnav-btn i::after{top:7.5px}
         body.fnav-menu .fnav-btn i::before{top:4.25px;transform:rotate(45deg)}
         body.fnav-menu .fnav-btn i::after{top:4.25px;transform:rotate(-45deg)}
-        .fnav-panel{position:absolute;top:calc(100% + 8px);left:0;right:0;padding:16px 20px 18px;background:var(--fnav-bg);backdrop-filter:blur(var(--glass-blur)) saturate(1.4);-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(1.4);border:1px solid var(--fnav-rule);border-radius:18px;box-shadow:0 18px 40px -16px rgba(0,0,0,.35);max-height:calc(100vh - 110px);overflow-y:auto;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .2s var(--ease),transform .3s var(--ease-spring),visibility 0s .3s}
+        .fnav-panel{position:absolute;top:calc(100% + 8px);left:0;right:0;padding:16px 20px 18px;background:var(--fnav-bg);backdrop-filter:blur(var(--glass-blur)) saturate(1.4);-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(1.4);border:1px solid var(--fnav-rule);border-radius:6px;box-shadow:0 18px 40px -16px rgba(0,0,0,.35);max-height:calc(100vh - 110px);overflow-y:auto;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .2s var(--ease),transform .3s var(--ease-spring),visibility 0s .3s}
         body.fnav-menu .fnav-panel{opacity:1;visibility:visible;transform:none;transition:opacity .2s var(--ease),transform .3s var(--ease-spring)}
-        .fnav-links{display:flex;flex-direction:column;counter-reset:n}
-        .fnav-links a[data-section]{display:flex;align-items:center;min-height:52px;border-bottom:1px solid var(--fnav-rule);font-family:'EB Garamond',Georgia,serif;font-size:1.35rem;font-weight:400;letter-spacing:-.015em;color:var(--ink);text-decoration:none;transition:color var(--transition)}
-        .fnav-links>a:first-child{border-top:1px solid var(--fnav-rule)}
-        .fnav-links a[data-section]::before{counter-increment:n;content:counter(n,decimal-leading-zero);width:2.6em;flex:none;font-family:'DM Sans',sans-serif;font-size:.72rem;letter-spacing:.04em;color:var(--ink-faint);font-variant-numeric:tabular-nums;transition:color var(--transition)}
+        .fnav-links{display:flex;flex-direction:column}
+        .fnav-links a[data-section]{display:flex;align-items:center;min-height:46px;font-family:'EB Garamond',Georgia,serif;font-size:1.35rem;font-weight:400;color:var(--ink);text-decoration:none;transition:color var(--transition)}
         .fnav-links a[data-section]:hover,.fnav-links a[data-section].active{color:var(--burgundy)}
-        .fnav-links a[data-section]:hover::before,.fnav-links a[data-section].active::before{color:var(--burgundy)}
         /* Of Interest opens a compact list of the things I built — on hover, or with the chevron on touch */
-        .fnav-group{border-bottom:1px solid var(--fnav-rule)}
         .fnav-row{display:flex;align-items:center}
-        .fnav-row a[data-section]{flex:1;border-bottom:0}
-        .fnav-sub-btn{display:grid;place-items:center;flex:none;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:none;color:var(--ink-faint);cursor:pointer;transition:color var(--transition),background var(--transition)}
+        .fnav-row a[data-section]{flex:1}
+        .fnav-sub-btn{display:grid;place-items:center;flex:none;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:none;color:var(--ink-2);cursor:pointer;transition:color var(--transition),background var(--transition)}
         .fnav-sub-btn:hover{color:var(--burgundy);background:var(--burgundy-wash)}
         .fnav-sub-btn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s var(--ease-spring)}
         .fnav-group.open .fnav-sub-btn svg{transform:rotate(180deg)}
@@ -157,10 +158,9 @@
         .fnav-group.open .fnav-sub{grid-template-rows:1fr}
         .fnav-sub-in{min-height:0;overflow:hidden;visibility:hidden;transition:visibility 0s .3s}
         .fnav-group.open .fnav-sub-in{visibility:visible;transition:none}
-        .fnav-sub-list{display:flex;flex-direction:column;padding:0 0 8px calc(.72rem * 2.6)}
-        .fnav-sub-list a{display:flex;align-items:center;gap:.6rem;min-height:30px;padding:0 .5rem;margin-left:-.5rem;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:.8rem;color:var(--ink-muted);text-decoration:none;transition:color var(--transition),background var(--transition)}
+        .fnav-sub-list{display:flex;flex-direction:column;padding:0 0 8px}
+        .fnav-sub-list a{display:flex;align-items:center;gap:.6rem;min-height:30px;padding:0 .5rem 0 0;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:.8rem;color:var(--ink-2);text-decoration:none;transition:color var(--transition),background var(--transition)}
         .fnav-sub-list a span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-        .fnav-new{font-style:normal;font-size:.62rem;font-weight:500;letter-spacing:.06em;color:var(--burgundy);margin-left:.3rem}
         .fnav-sub-list a svg{flex:none;width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;opacity:.45;transition:opacity var(--transition),transform .3s var(--ease-spring)}
         .fnav-sub-list a:hover,.fnav-sub-list a:focus-visible{color:var(--burgundy);background:var(--burgundy-wash)}
         .fnav-sub-list a:hover svg{opacity:1;transform:translate(1px,-1px)}
@@ -176,14 +176,14 @@
         .profile-img{width:110px;height:110px;border-radius:var(--radius-sm);object-fit:cover;border:1px solid var(--border-subtle);flex-shrink:0;transition:transform .5s var(--ease-spring),box-shadow .5s var(--ease)}
         .profile-img:hover{transform:scale(1.04);box-shadow:0 8px 32px rgba(107,39,55,.1)}
         .profile-text{flex:1;padding-top:.2rem}
-        .profile-text h1{font-family:'EB Garamond',Georgia,serif;font-size:2rem;font-weight:400;letter-spacing:-.03em;line-height:1.15;color:var(--ink);margin-bottom:.6rem}
-        .profile-role{font-size:.85rem;color:var(--ink-muted);line-height:1.55;margin-bottom:.3rem}
+        .profile-text h1{font-family:'EB Garamond',Georgia,serif;font-size:2rem;font-weight:400;line-height:1.15;color:var(--ink);margin-bottom:.6rem}
+        .profile-role{font-size:.85rem;color:var(--ink-2);line-height:1.55;margin-bottom:.3rem}
         .profile-role a{color:var(--burgundy);text-decoration:none;transition:color var(--transition)}
         .profile-role a:hover{color:var(--burgundy-soft)}
-        .profile-edu{font-size:.8rem;color:var(--ink-faint);line-height:1.5;padding-top:.5rem;border-top:1px solid var(--border-subtle)}
+        .profile-edu{font-size:.8rem;color:var(--ink-2);line-height:1.5}
         .social-row{display:flex;align-items:center;gap:1rem;margin-top:.8rem;padding-bottom:1.6rem;border-bottom:1px solid var(--border-subtle);opacity:0;animation:fadeUp .6s var(--ease-spring) .25s forwards}
         .social-link{display:flex;align-items:center;justify-content:center;width:28px;height:28px;transition:all var(--transition)}
-        .social-link svg{width:18px;height:18px;fill:var(--ink-faint);transition:all var(--transition)}
+        .social-link svg{width:18px;height:18px;fill:var(--ink-2);transition:all var(--transition)}
         .social-link:hover svg{fill:var(--burgundy);transform:translateY(-2px)}
 
         /* SECTION TABS */
@@ -191,7 +191,7 @@
         /* CONTENT SECTIONS */
         .content-section{display:none;padding:2.5rem 0 6rem}
         .content-section.active{display:block}
-        .content-section>h2{font-family:'EB Garamond',Georgia,serif;font-size:1.8rem;font-weight:400;letter-spacing:-.02em;line-height:1.2;color:var(--ink);margin-bottom:2rem;opacity:0;transform:translateY(20px);animation:fadeUp .7s var(--ease-spring) .1s forwards}
+        .content-section>h2{font-family:'EB Garamond',Georgia,serif;font-size:1.8rem;font-weight:400;line-height:1.2;color:var(--ink);margin-bottom:2rem;opacity:0;transform:translateY(20px);animation:fadeUp .7s var(--ease-spring) .1s forwards}
         .scroll-animate{opacity:0;transform:translateY(24px);transition:all .7s var(--ease-spring)}
         .scroll-animate.visible{opacity:1;transform:translateY(0)}
         .scroll-animate:nth-child(2){transition-delay:.08s}
@@ -201,7 +201,7 @@
         .scroll-animate:nth-child(6){transition-delay:.40s}
 
         /* ABOUT */
-        .about-content p{font-size:.95rem;line-height:1.8;color:var(--ink-soft);margin-bottom:1rem}
+        .about-content p{font-size:.95rem;line-height:1.8;color:var(--ink);margin-bottom:1rem}
         .about-content a{color:var(--burgundy);text-decoration:none;font-weight:500;position:relative;transition:color var(--transition)}
         .about-content a::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:1.5px;background:var(--burgundy);transition:width .35s var(--ease-spring)}
         .about-content a:hover::after{width:100%}
@@ -213,18 +213,15 @@
            and a second tap follows the link. */
         .tc{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:2rem}
         .tc-sec+.tc-sec{margin-top:2.2rem}
-        .tc-sec h3{font-family:'EB Garamond',Georgia,serif;font-style:italic;font-weight:400;font-size:1.08rem;line-height:1.3;color:var(--ink-muted);margin:0 0 .3rem;padding-bottom:.45rem;border-bottom:1px solid var(--border-subtle)}
-        .tc-count{font-family:'DM Sans',sans-serif;font-style:normal;font-size:.72rem;color:var(--burgundy);margin-left:.35rem;font-variant-numeric:tabular-nums}
-        .tc-intro{font-size:.86rem;line-height:1.7;color:var(--ink-muted);margin:.7rem 0 .4rem}
+        .tc-sec h3{font-family:'EB Garamond',Georgia,serif;font-weight:500;font-size:1.25rem;line-height:1.3;color:var(--ink);margin:0 0 .4rem}
+        .tc-intro{font-size:.86rem;line-height:1.7;color:var(--ink-2);margin:.7rem 0 .4rem}
         .tc-intro a{color:var(--burgundy);text-decoration:none}
         .tc-intro a:hover{color:var(--burgundy-soft)}
         .tc-intro i{font-family:'EB Garamond',Georgia,serif;font-size:.95rem}
-        .tc-row{display:flex;align-items:baseline;padding:.42rem 0;text-decoration:none;color:var(--ink);font-family:'EB Garamond',Georgia,serif;font-size:1.06rem;line-height:1.3;-webkit-tap-highlight-color:transparent}
+        .tc-row{display:flex;align-items:baseline;justify-content:space-between;gap:1.5rem;padding:.42rem 0;text-decoration:none;color:var(--ink);font-family:'EB Garamond',Georgia,serif;font-size:1.06rem;line-height:1.3;-webkit-tap-highlight-color:transparent}
         .tc-t{transition:color var(--transition)}
-        .tc-lead{flex:1 1 24px;min-width:24px;margin:0 .6rem;border-bottom:1px dotted var(--ink-muted);opacity:.5;transform:translateY(-4px);transition:border-color .2s,opacity .2s}
-        .tc-m{flex:none;max-width:42%;font-family:'DM Sans',sans-serif;font-size:.72rem;line-height:1.35;color:var(--ink-muted);text-align:right}
+        .tc-m{flex:none;max-width:42%;font-family:'DM Sans',sans-serif;font-size:.72rem;line-height:1.35;color:var(--ink-2);text-align:right}
         .tc-row.on .tc-t,.tc-row:focus-visible .tc-t{color:var(--burgundy)}
-        .tc-row.on .tc-lead{border-bottom:1px solid var(--burgundy);opacity:1}
         .tc-row:focus-visible{outline:2px solid var(--burgundy);outline-offset:3px;border-radius:2px}
         /* the note's source text: read by screen readers with the link, shown in the margin */
         .tc-src{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
@@ -233,23 +230,18 @@
         .tc-more:hover{color:var(--burgundy-soft)}
         .tc-more:hover::after{transform:translateX(4px)}
         .tc-margin{position:relative}
-        .tc-note{position:absolute;left:0;right:0;top:0;padding-left:.9rem;border-left:1px solid var(--burgundy);transition:top .45s var(--ease-spring)}
-        .tc-note .tc-ns{display:block;margin:0;font-family:'EB Garamond',Georgia,serif;font-style:italic;font-size:.95rem;line-height:1.5;color:var(--ink-soft)}
-        .tc-note .tc-ns i{font-style:normal}
-        .tc-note .tc-nm{display:block;margin:.5rem 0 0;font-size:.72rem;line-height:1.4;color:var(--ink-muted)}
-        .stag{display:inline-block;margin-top:.5rem;font-family:'DM Sans',sans-serif;font-size:.66rem;line-height:1.6;letter-spacing:.02em;color:var(--burgundy);border:1px solid var(--burgundy);border-radius:3px;padding:0 .4rem;transform:rotate(-2deg)}
+        .tc-note{position:absolute;left:0;right:0;top:0;transition:top .45s var(--ease-spring)}
+        .tc-note .tc-ns{display:block;margin:0;font-family:'EB Garamond',Georgia,serif;font-size:1rem;line-height:1.45;color:var(--ink)}
+        .tc-note .tc-nm{display:block;margin:.5rem 0 0;font-size:.72rem;line-height:1.4;color:var(--ink-2)}
         .tc{position:relative}
-        .tc-new{display:inline-block;margin-left:.45rem;font-family:'DM Sans',sans-serif;font-size:.62rem;font-weight:500;line-height:1.5;letter-spacing:.06em;text-transform:lowercase;color:var(--burgundy);border:1px solid var(--burgundy-glow);background:var(--burgundy-wash);border-radius:100px;padding:0 .45rem;vertical-align:.15em;white-space:nowrap}
-        .tc-new-note{margin:0 0 .45rem;vertical-align:0}
-        .tc-note .tc-new-note{display:inline-block}
-        .tc-d{display:block;font-family:'DM Sans',sans-serif;font-size:.72rem;line-height:1.4;color:var(--ink-muted);margin-top:.15rem}
+        .tc-stamp{display:inline-block;margin-left:.1rem;font-family:'DM Sans',sans-serif;font-size:.68rem;line-height:1.5;color:var(--ink-2);border:1px solid currentColor;border-radius:3px;padding:0 .35rem;vertical-align:.12em;white-space:nowrap}
+        .tc-stamp.new{color:var(--burgundy)}
+        .tc-d{display:block;font-family:'DM Sans',sans-serif;font-size:.72rem;line-height:1.4;color:var(--ink-2);margin-top:.15rem}
         .tc-static{cursor:default}
-        .tc-static:hover .tc-lead{opacity:.9}
-        .tc-group{font-family:'DM Sans',sans-serif;font-size:.68rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);margin:1.1rem 0 .1rem}
+        .tc-group{font-family:'DM Sans',sans-serif;font-size:.8rem;font-weight:500;color:var(--ink-2);margin:1.1rem 0 .1rem}
         .tc-sec h3+.tc-group{margin-top:.8rem}
-        .tc-foot{font-size:.78rem;font-style:italic;color:var(--ink-faint);margin-top:.6rem}
-        .tc-aside{align-self:start;position:sticky;top:5.5rem;padding-left:.9rem;border-left:1px solid var(--burgundy)}
-        .tc-aside-lede{font-family:'EB Garamond',Georgia,serif;font-style:italic;font-size:.95rem;line-height:1.5;color:var(--ink-soft);margin-bottom:.8rem}
+        .tc-foot{font-size:.78rem;color:var(--ink-2);margin-top:.6rem}
+        .tc-aside{align-self:start;position:sticky;top:5.5rem}
         .tc-aside .cv-links{flex-direction:column;align-items:flex-start;gap:.55rem;margin-top:0}
         .tc-aside .cv-update{font-size:.72rem;margin-top:.9rem}
         @media(max-width:700px){
@@ -261,21 +253,21 @@
         }
 
         /* CV */
-        .cv-link{display:inline-flex;align-items:center;gap:.4rem;font-size:.85rem;font-weight:500;color:var(--burgundy);letter-spacing:.02em;text-decoration:none;border-bottom:1px solid var(--burgundy-glow);padding-bottom:2px;transition:color var(--transition),border-color var(--transition);margin-top:.5rem}
-        .cv-link:hover{color:var(--burgundy-soft);border-bottom-color:var(--burgundy-soft)}
+        .cv-link{display:inline-flex;align-items:center;gap:.4rem;font-size:.85rem;font-weight:500;color:var(--burgundy);letter-spacing:.02em;text-decoration:none;transition:color var(--transition),border-color var(--transition);margin-top:.5rem}
+        .cv-link:hover{color:var(--burgundy-soft)}
         .cv-link::after{content:'→';transition:transform .3s var(--ease-spring)}
         .cv-link:hover::after{transform:translateX(3px)}
         .cv-links{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1.3rem;margin-top:.5rem}
         .cv-links .cv-link{margin-top:0}
-        .cv-link-secondary{display:inline-flex;align-items:center;gap:.35rem;font-size:.78rem;font-weight:400;color:var(--ink-muted);letter-spacing:.02em;text-decoration:none;border-bottom:1px solid var(--border-subtle);padding-bottom:2px;transition:color var(--transition),border-color var(--transition)}
-        .cv-link-secondary:hover{color:var(--burgundy);border-bottom-color:var(--burgundy-glow)}
+        .cv-link-secondary{display:inline-flex;align-items:center;gap:.35rem;font-size:.78rem;font-weight:400;color:var(--ink-2);letter-spacing:.02em;text-decoration:none;transition:color var(--transition),border-color var(--transition)}
+        .cv-link-secondary:hover{color:var(--burgundy)}
         .cv-link-secondary svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-        .cv-update{font-size:.82rem;color:var(--ink-faint);margin-top:.75rem;font-style:italic}
+        .cv-update{font-size:.82rem;color:var(--ink-2);margin-top:.75rem}
 
         /* FOOTER */
-        .footer{position:fixed;bottom:0;left:0;right:0;padding:1.1rem 2.5rem calc(1.1rem + env(safe-area-inset-bottom));z-index:100;background:var(--bg-glass);backdrop-filter:blur(var(--glass-blur)) saturate(1.4);-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(1.4);border-top:var(--glass-border);box-shadow:0 -1px 8px rgba(0,0,0,.02);display:flex;justify-content:space-between;align-items:center;font-size:.78rem;color:var(--ink-muted);transition:all .3s ease}
-        .footer-email{font-family:'DM Sans',monospace;letter-spacing:.03em;font-weight:400;color:var(--ink-faint)}
-        .footer-info{color:var(--ink-faint);transition:opacity .6s ease}
+        .footer{position:fixed;bottom:0;left:0;right:0;padding:1.1rem 2.5rem calc(1.1rem + env(safe-area-inset-bottom));z-index:100;background:var(--bg-glass);backdrop-filter:blur(var(--glass-blur)) saturate(1.4);-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(1.4);border-top:var(--glass-border);box-shadow:0 -1px 8px rgba(0,0,0,.02);display:flex;justify-content:space-between;align-items:center;font-size:.78rem;color:var(--ink-2);transition:all .3s ease}
+        .footer-email{font-family:'DM Sans',monospace;letter-spacing:.03em;font-weight:400;color:var(--ink-2)}
+        .footer-info{color:var(--ink-2);transition:opacity .6s ease}
         .footer-info.fade-out{opacity:0}
 
         /* ANIMATIONS */
@@ -287,43 +279,43 @@
         .palette-overlay.open{opacity:1;pointer-events:auto}
         .palette-modal{position:relative;width:min(560px,100%);max-height:85dvh;overflow-y:auto;background:var(--bg);border:var(--glass-border);border-radius:var(--radius);box-shadow:var(--glass-shadow-hover);padding:2.2rem 2.4rem 2rem;transform:translateY(12px) scale(.98);transition:transform .4s var(--ease-spring)}
         .palette-overlay.open .palette-modal{transform:translateY(0) scale(1)}
-        .palette-close{position:absolute;top:1rem;right:1.1rem;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border:none;background:none;color:var(--ink-faint);font-size:1.2rem;cursor:pointer;border-radius:50%;transition:all var(--transition)}
+        .palette-close{position:absolute;top:1rem;right:1.1rem;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border:none;background:none;color:var(--ink-2);font-size:1.2rem;cursor:pointer;border-radius:50%;transition:all var(--transition)}
         .palette-close:hover{color:var(--burgundy);background:var(--burgundy-wash)}
         .palette-title{font-family:'EB Garamond',serif;font-size:1.7rem;font-weight:500;color:var(--ink);margin-bottom:.5rem}
-        .palette-sub{font-size:.85rem;color:var(--ink-muted);margin-bottom:1.6rem}
+        .palette-sub{font-size:.85rem;color:var(--ink-2);margin-bottom:1.6rem}
         .palette-swatches{display:flex;gap:1.8rem;margin-bottom:1.5rem}
         .palette-swatch{display:flex;flex-direction:column;align-items:center;gap:.5rem;cursor:pointer}
-        .palette-swatch span{font-size:.72rem;letter-spacing:.06em;color:var(--ink-muted)}
+        .palette-swatch span{font-size:.72rem;letter-spacing:.06em;color:var(--ink-2)}
         .palette-swatch input[type=color]{-webkit-appearance:none;appearance:none;width:46px;height:46px;border:1px solid var(--border-subtle);border-radius:50%;cursor:pointer;background:none;padding:0;transition:transform .3s var(--ease-spring),box-shadow var(--transition)}
         .palette-swatch input[type=color]:hover{transform:scale(1.08);box-shadow:0 4px 16px rgba(0,0,0,.12)}
         .palette-swatch input[type=color]::-webkit-color-swatch-wrapper{padding:0;border-radius:50%}
         .palette-swatch input[type=color]::-webkit-color-swatch{border:none;border-radius:50%}
         .palette-swatch input[type=color]::-moz-color-swatch{border:none;border-radius:50%}
         .palette-presets{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.6rem}
-        .palette-preset{display:inline-flex;align-items:center;gap:.55rem;padding:.45rem .85rem;border:1px solid var(--border-subtle);border-radius:var(--radius-xs);background:var(--bg-card);cursor:pointer;font-family:inherit;font-size:.72rem;letter-spacing:.04em;color:var(--ink-muted);transition:all var(--transition)}
+        .palette-preset{display:inline-flex;align-items:center;gap:.55rem;padding:.45rem .85rem;border:1px solid var(--border-subtle);border-radius:var(--radius-xs);background:var(--bg-card);cursor:pointer;font-family:inherit;font-size:.72rem;letter-spacing:.04em;color:var(--ink-2);transition:all var(--transition)}
         .palette-preset:hover{border-color:var(--border-hover);color:var(--ink);transform:translateY(-1px)}
         .palette-preset-dots{display:flex}
         .palette-preset-dots i{width:13px;height:13px;border-radius:50%;border:1px solid rgba(0,0,0,.08)}
         .palette-preset-dots i+i{margin-left:-4px}
         .palette-preview{border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:1.3rem 1.5rem;margin-bottom:1.6rem;max-height:220px;overflow-y:auto;background:var(--bg-card)}
         .palette-preview .pp-title{font-family:'EB Garamond',serif;font-size:1.05rem;font-weight:500;color:var(--ink);margin-bottom:.15rem}
-        .palette-preview .pp-attr{font-size:.7rem;color:var(--ink-muted);margin-bottom:.8rem}
-        .palette-preview .pp-body{font-family:'EB Garamond',serif;font-size:.92rem;line-height:1.7;color:var(--ink-soft);margin-bottom:.7rem}
-        .palette-preview .pp-src{font-size:.7rem;font-style:italic;color:var(--ink-faint);margin-bottom:.7rem}
-        .palette-preview .pp-hint{font-size:.68rem;letter-spacing:.08em;color:var(--burgundy);text-transform:uppercase}
+        .palette-preview .pp-attr{font-size:.7rem;color:var(--ink-2);margin-bottom:.8rem}
+        .palette-preview .pp-body{font-family:'EB Garamond',serif;font-size:.92rem;line-height:1.7;color:var(--ink);margin-bottom:.7rem}
+        .palette-preview .pp-src{font-size:.7rem;color:var(--ink-2);margin-bottom:.7rem}
+        .palette-preview .pp-hint{font-size:.68rem;color:var(--burgundy)}
         /* the cursor line, in the same panel */
         .trace-ctl{margin:-.2rem 0 1.6rem;padding-top:1.3rem;border-top:1px solid var(--border-subtle)}
         .trace-ctl h4{font-family:'EB Garamond',serif;font-size:1.15rem;font-weight:500;color:var(--ink);margin-bottom:.3rem}
-        .trace-ctl>p{font-size:.8rem;color:var(--ink-muted);margin-bottom:.9rem}
+        .trace-ctl>p{font-size:.8rem;color:var(--ink-2);margin-bottom:.9rem}
         .trace-presets{display:flex;flex-wrap:wrap;gap:.5rem}
-        .trace-presets button{padding:.42rem .8rem;border:1px solid var(--border-subtle);border-radius:var(--radius-xs);background:var(--bg-card);font-family:inherit;font-size:.72rem;letter-spacing:.04em;color:var(--ink-muted);cursor:pointer;transition:all var(--transition)}
+        .trace-presets button{padding:.42rem .8rem;border:1px solid var(--border-subtle);border-radius:var(--radius-xs);background:var(--bg-card);font-family:inherit;font-size:.72rem;letter-spacing:.04em;color:var(--ink-2);cursor:pointer;transition:all var(--transition)}
         .trace-presets button:hover{border-color:var(--border-hover);color:var(--ink)}
         .trace-presets button[aria-pressed=true]{border-color:var(--burgundy);color:var(--burgundy);background:var(--burgundy-wash)}
         .trace-tune{margin-top:.9rem}
-        .trace-tune summary{font-size:.74rem;letter-spacing:.03em;color:var(--ink-muted);cursor:pointer;width:max-content;text-decoration:underline;text-underline-offset:3px}
+        .trace-tune summary{font-size:.74rem;letter-spacing:.03em;color:var(--ink-2);cursor:pointer;width:max-content;text-decoration:underline;text-underline-offset:3px}
         .trace-tune summary:hover{color:var(--burgundy)}
         .trace-grid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem 1.4rem;margin-top:.9rem}
-        .trace-grid label{display:flex;flex-direction:column;gap:.25rem;font-size:.7rem;color:var(--ink-muted)}
+        .trace-grid label{display:flex;flex-direction:column;gap:.25rem;font-size:.7rem;color:var(--ink-2)}
         .trace-grid label>span{display:flex;justify-content:space-between;gap:.5rem}
         .trace-grid label>span b{font-weight:500;color:var(--burgundy);font-variant-numeric:tabular-nums}
         .trace-grid input[type=range]{width:100%;accent-color:var(--burgundy);margin:0}
@@ -331,10 +323,10 @@
         @media(max-width:520px){.trace-grid{grid-template-columns:1fr}}
         @media(pointer:coarse),(prefers-reduced-motion:reduce){.trace-ctl{display:none}}
         .palette-actions{display:flex;gap:.7rem;flex-wrap:wrap}
-        .palette-btn{padding:.6rem 1.2rem;font-family:inherit;font-size:.78rem;letter-spacing:.03em;color:var(--ink-muted);background:none;border:1px solid var(--border-subtle);border-radius:var(--radius-xs);cursor:pointer;transition:all var(--transition)}
+        .palette-btn{padding:.6rem 1.2rem;font-family:inherit;font-size:.78rem;letter-spacing:.03em;color:var(--ink-2);background:none;border:1px solid var(--border-subtle);border-radius:var(--radius-xs);cursor:pointer;transition:all var(--transition)}
         .palette-btn:hover{border-color:var(--border-hover);color:var(--burgundy)}
         .palette-btn-save{color:var(--burgundy);background:var(--burgundy-wash);border-color:var(--burgundy-glow)}
-        .palette-reset-link{background:none;border:none;padding:.6rem .2rem;font-family:inherit;font-size:.78rem;letter-spacing:.03em;color:var(--ink-muted);cursor:pointer;text-decoration:underline;text-underline-offset:3px;transition:color var(--transition)}
+        .palette-reset-link{background:none;border:none;padding:.6rem .2rem;font-family:inherit;font-size:.78rem;letter-spacing:.03em;color:var(--ink-2);cursor:pointer;text-decoration:underline;text-underline-offset:3px;transition:color var(--transition)}
         .palette-reset-link:hover{color:var(--burgundy)}
         /* MOBILE */
         @media(max-width:768px){
@@ -368,7 +360,7 @@
     <div class="scroll-indicator" id="scrollIndicator"></div>
 
     <nav class="topbar" id="topbar">
-        <div class="topbar-left"><a href="#" class="topbar-name"><lpm-mark class="brandmark" id="headerMark" trigger="a" aria-hidden="true" weight="8"></lpm-mark><span class="reink">Lucas Pollock Muguruza</span></a></div>
+        <div class="topbar-left"><a href="#" class="topbar-name" aria-label="Lucas Pollock Muguruza, home"><lpm-mark class="brandmark" id="headerMark" trigger="a" aria-hidden="true" weight="8"></lpm-mark></a></div>
         <ul class="topbar-nav">
             <li><a href="#about" class="nav-link active">About</a></li>
             <li><a href="#projects" class="nav-link">Research</a></li>
@@ -393,7 +385,7 @@
     <div class="fnav-scrim" id="fnavScrim"></div>
     <div class="fnav" id="fnav">
         <div class="fnav-pill">
-            <a href="#" class="fnav-brand" id="fnavBrand" tabindex="-1"><lpm-mark class="brandmark" trigger="a" aria-hidden="true" weight="8"></lpm-mark><span><span class="reink">Lucas Pollock Muguruza</span></span></a>
+            <a href="#" class="fnav-brand" id="fnavBrand" tabindex="-1" aria-label="Lucas Pollock Muguruza, back to top"><lpm-mark class="brandmark" trigger="a" aria-hidden="true" weight="8"></lpm-mark><span><span class="reink">Lucas Pollock Muguruza</span></span></a>
             <button type="button" class="fnav-btn" id="fnavBtn" aria-expanded="false" aria-controls="fnavPanel" tabindex="-1"><i aria-hidden="true"></i><span>Menu</span></button>
         </div>
         <div class="fnav-panel" id="fnavPanel">
@@ -455,31 +447,31 @@
             <div class="tc">
             <div class="tc-main">
             <section class="tc-sec scroll-animate">
-                <h3>Substack<span class="tc-count">3</span></h3>
+                <h3>Substack</h3>
                 <p class="tc-intro">I sometimes write on <a href="https://lucaspollockmuguruza.substack.com/" target="_blank" rel="noopener">Substack</a>, where <i>Lucas' Notes</i> collects the more exploratory ideas — the ones that are not research yet, and may never be. Three recent ones:</p>
-                <a class="tc-row" href="https://lucaspollockmuguruza.substack.com/p/7-whose-work-is-it" target="_blank" rel="noopener"><span class="tc-t">#7 Whose work is it?</span><span class="tc-lead" aria-hidden="true"></span><span class="tc-m">Substack</span><span class="tc-src"><span class="tc-ns">Some thoughts on taste, credit, and what makes AI-assisted work ours</span><span class="tc-nm">Substack · Lucas' Notes</span></span></a>
-                <a class="tc-row" href="https://lucaspollockmuguruza.substack.com/p/6-what-skill-are-we-actually-losing" target="_blank" rel="noopener"><span class="tc-t">#6 What skill are we actually losing?</span><span class="tc-lead" aria-hidden="true"></span><span class="tc-m">Substack</span><span class="tc-src"><span class="tc-ns">On cognitive debt, and where exactly it accrues</span><span class="tc-nm">Substack · Lucas' Notes</span></span></a>
-                <a class="tc-row" href="https://lucaspollockmuguruza.substack.com/p/5-collectively-personal" target="_blank" rel="noopener"><span class="tc-t">#5 Collectively Personal</span><span class="tc-lead" aria-hidden="true"></span><span class="tc-m">Substack</span><span class="tc-src"><span class="tc-ns">Not AI, not Political Economy. Film, and writing, and what has stopped me from doing one but cherishing the other in the meantime</span><span class="tc-nm">Substack · Lucas' Notes</span></span></a>
+                <a class="tc-row" href="https://lucaspollockmuguruza.substack.com/p/7-whose-work-is-it" target="_blank" rel="noopener"><span class="tc-t">#7 Whose work is it?</span><span class="tc-src"><span class="tc-ns">Some thoughts on taste, credit, and what makes AI-assisted work ours</span></span></a>
+                <a class="tc-row" href="https://lucaspollockmuguruza.substack.com/p/6-what-skill-are-we-actually-losing" target="_blank" rel="noopener"><span class="tc-t">#6 What skill are we actually losing?</span><span class="tc-src"><span class="tc-ns">On cognitive debt, and where exactly it accrues</span></span></a>
+                <a class="tc-row" href="https://lucaspollockmuguruza.substack.com/p/5-collectively-personal" target="_blank" rel="noopener"><span class="tc-t">#5 Collectively Personal</span><span class="tc-src"><span class="tc-ns">Not AI, not Political Economy. Film, and writing, and what has stopped me from doing one but cherishing the other in the meantime</span></span></a>
                 <a href="https://lucaspollockmuguruza.substack.com/" class="tc-more" target="_blank" rel="noopener">Read on Substack</a>
             </section>
             <section class="tc-sec scroll-animate">
-                <h3>Working papers<span class="tc-count">1</span></h3>
-                <a class="tc-row" href="papers/seeing-only-the-winners/"><span class="tc-t">Seeing Only the Winners: Selective Visibility, Congested Routes and Disappointment in Entry Markets</span><span class="tc-lead" aria-hidden="true"></span><span class="tc-m">2026</span><span class="tc-src"><span class="tc-ns">Graduates learn how hard it is to enter a career partly by watching the outcomes of others, and online those outcomes are selectively visible: offers are announced, rejections are not.</span><span class="tc-nm">2026 · preliminary and incomplete; comments welcome</span></span></a>
+                <h3>Working papers</h3>
+                <a class="tc-row" href="papers/seeing-only-the-winners/"><span class="tc-t">Seeing Only the Winners: Selective Visibility, Congested Routes and Disappointment in Entry Markets</span><span class="tc-m">2026</span><span class="tc-src"><span class="tc-ns">Graduates learn how hard it is to enter a career partly by watching the outcomes of others, and online those outcomes are selectively visible: offers are announced, rejections are not.</span><span class="tc-nm">Preliminary and incomplete; comments welcome</span></span></a>
             </section>
             <section class="tc-sec scroll-animate">
-                <h3>MSc coursework<span class="tc-count">3</span></h3>
-                <a class="tc-row" href="papers/msc-dissertation/"><span class="tc-t">Corruption, Social Networks, and School Cheating</span><span class="tc-lead" aria-hidden="true"></span><span class="tc-m">MSc PSPE Dissertation</span><span class="tc-src"><span class="tc-ns">Do social networks moderate the effects of corruption on exam cheating? How do rural localities differ from urban localities in their response to corruption revelations?</span><span class="tc-nm">MSc PSPE Dissertation · Department of Government, LSE, 2024-25</span></span></a>
-                <a class="tc-row" href="papers/causal-inference-reappraisal/"><span class="tc-t">Tellez, 2022 — Empirical Reappraisal</span><span class="tc-lead" aria-hidden="true"></span><span class="tc-m">MSc coursework</span><span class="tc-src"><span class="tc-ns">Empirical reappraisal of <i>Land, Opportunism, and Displacement in Civil Wars: Evidence from Colombia</i> by Tellez (2022) with modern difference-in-differences estimators.</span><span class="tc-nm">MSc coursework</span></span></a>
-                <a class="tc-row" href="papers/cultural-backlash/"><span class="tc-t">Cultural Backlash Theory — Empirical Assessment</span><span class="tc-lead" aria-hidden="true"></span><span class="tc-m">MSc coursework</span><span class="tc-src"><span class="tc-ns">Empirical assessment of cultural backlash theory with European data and modern difference-in-differences estimators.</span><span class="tc-nm">MSc coursework</span></span></a>
+                <h3>MSc coursework</h3>
+                <a class="tc-row" href="papers/msc-dissertation/"><span class="tc-t">Corruption, Social Networks, and School Cheating</span><span class="tc-m">Dissertation</span><span class="tc-src"><span class="tc-ns">Do social networks moderate the effects of corruption on exam cheating? How do rural localities differ from urban localities in their response to corruption revelations?</span><span class="tc-nm">Department of Government, LSE, 2024-25</span></span></a>
+                <a class="tc-row" href="papers/causal-inference-reappraisal/"><span class="tc-t">Tellez, 2022 — Empirical Reappraisal</span><span class="tc-src"><span class="tc-ns">Empirical reappraisal of <i>Land, Opportunism, and Displacement in Civil Wars: Evidence from Colombia</i> by Tellez (2022) with modern difference-in-differences estimators.</span></span></a>
+                <a class="tc-row" href="papers/cultural-backlash/"><span class="tc-t">Cultural Backlash Theory — Empirical Assessment</span><span class="tc-src"><span class="tc-ns">Empirical assessment of cultural backlash theory with European data and modern difference-in-differences estimators.</span></span></a>
             </section>
             <section class="tc-sec scroll-animate">
-                <h3>Publications<span class="tc-count">6</span></h3>
-                <a class="tc-row" href="https://www.public.io/blog-post/ai-and-the-future-of-policy-evaluation" target="_blank" rel="noopener"><span class="tc-t">AI and the future of policy evaluation</span><span class="tc-lead" aria-hidden="true"></span><span class="tc-m">PUBLIC</span><span class="tc-src"><span class="tc-ns">A short blog with some thoughts on the use of AI and the future of policy evaluation, in preparation for PUBLIC's 3rd Evaluation Guidebook.</span><span class="tc-nm">PUBLIC</span></span></a>
-                <a class="tc-row" href="https://broadpeak.ch/blog/" target="_blank" rel="noopener"><span class="tc-t">AI &amp; Inequality Trilogy</span><span class="tc-lead" aria-hidden="true"></span><span class="tc-m">Broadpeak</span><span class="tc-src"><span class="tc-ns">Covering public interests, economic expectations, and governance solutions to distributional concerns regarding artificial intelligence (AI) development. Interviewed professionals and academics in AI sphere.</span><span class="tc-nm">Broadpeak · Policy Analyst</span></span></a>
-                <a class="tc-row" href="https://broadpeak.ch/blog/" target="_blank" rel="noopener"><span class="tc-t">Migration Trilogy</span><span class="tc-lead" aria-hidden="true"></span><span class="tc-m">Broadpeak</span><span class="tc-src"><span class="tc-ns">Discussing legal debates, economic impact and the use of data in the context of refugees and migration. Interviewed thought-leaders, academics and practitioners working on refugees and migration.</span><span class="tc-nm">Broadpeak · Policy Analyst</span></span></a>
-                <a class="tc-row" href="https://broadpeak.ch/mother-of-rains/" target="_blank" rel="noopener"><span class="tc-t">Indian Monsoon Article</span><span class="tc-lead" aria-hidden="true"></span><span class="tc-m">Broadpeak</span><span class="tc-src"><span class="tc-ns">Exploring socioeconomic impacts and political considerations of the Indian-South Asian Monsoon's potential tipping point, making use of the most recent evidence on its variability and importance.</span><span class="tc-nm">Broadpeak · Policy Analyst</span></span></a>
-                <a class="tc-row" href="https://broadpeak.ch/keeping-rainy-beats/" target="_blank" rel="noopener"><span class="tc-t">West African Monsoon Article</span><span class="tc-lead" aria-hidden="true"></span><span class="tc-m">Broadpeak</span><span class="tc-src"><span class="tc-ns">Exploring socioeconomic impacts and political considerations of the West African Monsoon's potential tipping point, making use of the most recent evidence on its variability and importance.</span><span class="tc-nm">Broadpeak · Policy Analyst</span></span></a>
-                <a class="tc-row" href="https://broadpeak.ch/amoc/" target="_blank" rel="noopener"><span class="tc-t">AMOC Article</span><span class="tc-lead" aria-hidden="true"></span><span class="tc-m">Broadpeak</span><span class="tc-src"><span class="tc-ns">Exploring socioeconomic impacts and political considerations of the Atlantic Meridional Overturning Circulation's (AMOC) weakening, making use of the most recent evidence on its potential collapse.</span><span class="tc-nm">Broadpeak · Policy Analyst</span></span></a>
+                <h3>Publications</h3>
+                <a class="tc-row" href="https://www.public.io/blog-post/ai-and-the-future-of-policy-evaluation" target="_blank" rel="noopener"><span class="tc-t">AI and the future of policy evaluation</span><span class="tc-m">PUBLIC</span><span class="tc-src"><span class="tc-ns">A short blog with some thoughts on the use of AI and the future of policy evaluation, in preparation for PUBLIC's 3rd Evaluation Guidebook.</span></span></a>
+                <a class="tc-row" href="https://broadpeak.ch/blog/" target="_blank" rel="noopener"><span class="tc-t">AI &amp; Inequality Trilogy</span><span class="tc-m">Broadpeak</span><span class="tc-src"><span class="tc-ns">Covering public interests, economic expectations, and governance solutions to distributional concerns regarding artificial intelligence (AI) development. Interviewed professionals and academics in AI sphere.</span></span></a>
+                <a class="tc-row" href="https://broadpeak.ch/blog/" target="_blank" rel="noopener"><span class="tc-t">Migration Trilogy</span><span class="tc-m">Broadpeak</span><span class="tc-src"><span class="tc-ns">Discussing legal debates, economic impact and the use of data in the context of refugees and migration. Interviewed thought-leaders, academics and practitioners working on refugees and migration.</span></span></a>
+                <a class="tc-row" href="https://broadpeak.ch/mother-of-rains/" target="_blank" rel="noopener"><span class="tc-t">Indian Monsoon Article</span><span class="tc-m">Broadpeak</span><span class="tc-src"><span class="tc-ns">Exploring socioeconomic impacts and political considerations of the Indian-South Asian Monsoon's potential tipping point, making use of the most recent evidence on its variability and importance.</span></span></a>
+                <a class="tc-row" href="https://broadpeak.ch/keeping-rainy-beats/" target="_blank" rel="noopener"><span class="tc-t">West African Monsoon Article</span><span class="tc-m">Broadpeak</span><span class="tc-src"><span class="tc-ns">Exploring socioeconomic impacts and political considerations of the West African Monsoon's potential tipping point, making use of the most recent evidence on its variability and importance.</span></span></a>
+                <a class="tc-row" href="https://broadpeak.ch/amoc/" target="_blank" rel="noopener"><span class="tc-t">AMOC Article</span><span class="tc-m">Broadpeak</span><span class="tc-src"><span class="tc-ns">Exploring socioeconomic impacts and political considerations of the Atlantic Meridional Overturning Circulation's (AMOC) weakening, making use of the most recent evidence on its potential collapse.</span></span></a>
             </section>
             </div>
             <div class="tc-margin" aria-hidden="true"><div class="tc-note"></div></div>
@@ -491,26 +483,26 @@
             <div class="tc">
             <div class="tc-main">
             <section class="tc-sec scroll-animate" data-built>
-                <h3>Things I built<span class="tc-count">7</span></h3>
-                <a class="tc-row" href="https://lmpollockmuguruza.github.io/prior/" target="_blank" rel="noopener"><span class="tc-t">Prior</span><span class="tc-lead" aria-hidden="true"></span><span class="tc-m">added 3 Aug 2026</span><span class="tc-src"><span class="tc-ns">An attempt to build something useful for researchers with lots of ideas in a long but unstructured pipeline</span><span class="tc-nm">2026 · added 3 Aug 2026</span><span class="stag">vibe-coded</span></span></a>
-                <a class="tc-row" data-new="2026-11-22" href="https://lmpollockmuguruza.github.io/cinefilematic/" target="_blank" rel="noopener"><span class="tc-t">Cinefilematic</span><span class="tc-lead" aria-hidden="true"></span><span class="tc-m">redesigned 22 Nov 2026</span><span class="tc-src"><span class="tc-ns">A fun side-project that tries to combine my love for film with vibe-coding quizzes</span><span class="tc-nm">2026 · added 2 Jun 2026 · redesigned 22 Nov 2026</span><span class="stag">vibe-coded</span></span></a>
-                <a class="tc-row" href="https://lmpollockmuguruza.github.io/gallery/" target="_blank" rel="noopener"><span class="tc-t">Gallery</span><span class="tc-lead" aria-hidden="true"></span><span class="tc-m">added 12 Feb 2026</span><span class="tc-src"><span class="tc-ns">A gallery of my own pictures with a scrolling and visualisation idea that helps you actually look at pictures rather than scroll past them</span><span class="tc-nm">2026 · added 12 Feb 2026</span><span class="stag">vibe-coded</span></span></a>
-                <a class="tc-row" href="https://lmpollockmuguruza.github.io/did-it-rain/" target="_blank" rel="noopener"><span class="tc-t">Did it rain?</span><span class="tc-lead" aria-hidden="true"></span><span class="tc-m">added 12 Feb 2026</span><span class="tc-src"><span class="tc-ns">A tool that tells you how long it's been raining straight in London and Manchester, plus 200 other cities around the world</span><span class="tc-nm">2026 · added 12 Feb 2026</span><span class="stag">vibe-coded</span></span></a>
-                <a class="tc-row" href="https://lmpollockmuguruza.github.io/architecture/" target="_blank" rel="noopener"><span class="tc-t">Architecture</span><span class="tc-lead" aria-hidden="true"></span><span class="tc-m">added 7 Feb 2026</span><span class="tc-src"><span class="tc-ns">An unprincipled idea of what I think architecture should be (or at least from what my eyes have seen)</span><span class="tc-nm">2026 · added 7 Feb 2026</span><span class="stag">vibe-coded</span></span></a>
-                <a class="tc-row" href="https://lmpollockmuguruza.github.io/pl-vibe-quiz/" target="_blank" rel="noopener"><span class="tc-t">Premier League Quiz</span><span class="tc-lead" aria-hidden="true"></span><span class="tc-m">added 10 Jan 2026</span><span class="tc-src"><span class="tc-ns">A "what's my team" quiz I vibe coded with Claude. It's really worth a click, even if just for the vibes yk?</span><span class="tc-nm">2026 · added 10 Jan 2026</span><span class="stag">vibe-coded</span></span></a>
-                <a class="tc-row" href="https://lmpollockmuguruza.github.io/fund-strategy-game/" target="_blank" rel="noopener"><span class="tc-t">Fund Strategy — Private Markets Simulator</span><span class="tc-lead" aria-hidden="true"></span><span class="tc-m">added 10 Jan 2026</span><span class="tc-src"><span class="tc-ns">A simulator of being your own VC/PE fund. Buy companies, improve your fund, make your investors happy. For feedback, reach out to Claude.</span><span class="tc-nm">2026 · added 10 Jan 2026</span><span class="stag">vibe-coded</span></span></a>
+                <h3>Things I built</h3>
+                <a class="tc-row" href="https://lmpollockmuguruza.github.io/prior/" target="_blank" rel="noopener"><span class="tc-t">Prior <span class="tc-stamp">abandoned</span></span><span class="tc-m">added 3 Aug 2026</span><span class="tc-src"><span class="tc-ns">An attempt to build something useful for researchers with lots of ideas in a long but unstructured pipeline</span></span></a>
+                <a class="tc-row" data-new="2026-11-22" href="https://lmpollockmuguruza.github.io/cinefilematic/" target="_blank" rel="noopener"><span class="tc-t">Cinefilematic</span><span class="tc-m">redesigned 22 Nov 2026</span><span class="tc-src"><span class="tc-ns">A fun side-project that tries to combine my love for film with vibe-coding quizzes</span><span class="tc-nm">Added 2 Jun 2026</span></span></a>
+                <a class="tc-row" href="https://lmpollockmuguruza.github.io/gallery/" target="_blank" rel="noopener"><span class="tc-t">Gallery</span><span class="tc-m">added 12 Feb 2026</span><span class="tc-src"><span class="tc-ns">A gallery of my own pictures with a scrolling and visualisation idea that helps you actually look at pictures rather than scroll past them</span></span></a>
+                <a class="tc-row" href="https://lmpollockmuguruza.github.io/did-it-rain/" target="_blank" rel="noopener"><span class="tc-t">Did it rain? <span class="tc-stamp">abandoned</span></span><span class="tc-m">added 12 Feb 2026</span><span class="tc-src"><span class="tc-ns">A tool that tells you how long it's been raining straight in London and Manchester, plus 200 other cities around the world</span></span></a>
+                <a class="tc-row" href="https://lmpollockmuguruza.github.io/architecture/" target="_blank" rel="noopener"><span class="tc-t">Architecture</span><span class="tc-m">added 7 Feb 2026</span><span class="tc-src"><span class="tc-ns">An unprincipled idea of what I think architecture should be (or at least from what my eyes have seen)</span></span></a>
+                <a class="tc-row" href="https://lmpollockmuguruza.github.io/pl-vibe-quiz/" target="_blank" rel="noopener"><span class="tc-t">Premier League Quiz <span class="tc-stamp">abandoned</span></span><span class="tc-m">added 10 Jan 2026</span><span class="tc-src"><span class="tc-ns">A "what's my team" quiz I vibe coded with Claude. It's really worth a click, even if just for the vibes yk?</span></span></a>
+                <a class="tc-row" href="https://lmpollockmuguruza.github.io/fund-strategy-game/" target="_blank" rel="noopener"><span class="tc-t">Fund Strategy — Private Markets Simulator <span class="tc-stamp">abandoned</span></span><span class="tc-m">added 10 Jan 2026</span><span class="tc-src"><span class="tc-ns">A simulator of being your own VC/PE fund. Buy companies, improve your fund, make your investors happy. For feedback, reach out to Claude.</span></span></a>
             </section>
             <section class="tc-sec scroll-animate">
-                <h3>Things I found<span class="tc-count">9</span></h3>
-                <a class="tc-row" href="https://danioffline.substack.com/p/everyone-wants-to-be-a-dj-no-one" target="_blank" rel="noopener"><span class="tc-t">everyone wants to be a DJ, no one wants to dance</span><span class="tc-lead" aria-hidden="true"></span><span class="tc-m">Dani Offline, 2025</span><span class="tc-src"><span class="tc-ns">A wonderful essay I have interpreted as a call to enjoy art rather than use it for the well-intentioned goal of being artists.</span><span class="tc-nm">essay · by Dani Offline · 2025 · added 29 Dec 2025</span></span></a>
-                <a class="tc-row" href="https://www.newyorker.com/culture/open-questions/should-you-just-give-up" target="_blank" rel="noopener"><span class="tc-t">Should you just give up?</span><span class="tc-lead" aria-hidden="true"></span><span class="tc-m">Joshua Rothman, 2024</span><span class="tc-src"><span class="tc-ns">An article that is best described by its deck: Sisyphus couldn't stop pushing his boulder — but you can.</span><span class="tc-nm">article · by Joshua Rothman · 2024 · added 29 Dec 2025</span></span></a>
-                <a class="tc-row" href="https://www.are.na/" target="_blank" rel="noopener"><span class="tc-t">Are.na</span><span class="tc-lead" aria-hidden="true"></span><span class="tc-m">various, 2014</span><span class="tc-src"><span class="tc-ns">A philosophical and design inspiration I didn't know I had until I saw it today</span><span class="tc-nm">website · by various · 2014 · added 12 Feb 2026</span></span></a>
-                <a class="tc-row" href="https://sublime.app/" target="_blank" rel="noopener"><span class="tc-t">Sublime</span><span class="tc-lead" aria-hidden="true"></span><span class="tc-m">Sari Azout, 2025</span><span class="tc-src"><span class="tc-ns">A different yet familiar approach to content I encourage people to try out. Also, I wish I knew how to add those sounds after clicking</span><span class="tc-nm">website · by Sari Azout · 2025 · added 12 Feb 2026</span></span></a>
-                <a class="tc-row" href="https://ape.socialcatalystlab.org/" target="_blank" rel="noopener"><span class="tc-t">Project APE (Autonomous Policy Evaluation)</span><span class="tc-lead" aria-hidden="true"></span><span class="tc-m">Social Catalyst Lab (University of Zurich), 2026</span><span class="tc-src"><span class="tc-ns">One of the most interesting projects right now in the AI + social science world. I remain agnostic on what it will find, but if you pinch me I’d say it will not be able to create novel ideas, not necessarily because it is bad at doing so even with proper supervision, but because novel ideas are often papers someone decided not to try (or tried) for a variety of reasons (e.g., lack of quality data, inappropriate methods, null results), and an AI may overestimate it’s capacity to go beyond these (or simply lacks the private information of select researchers).</span><span class="tc-nm">project · by Social Catalyst Lab (University of Zurich) · 2026 · added 14 Feb 2026</span></span></a>
-                <a class="tc-row" href="https://cicl.stanford.edu/papers/gerstenberg2021csm.pdf" target="_blank" rel="noopener"><span class="tc-t">A Counterfactual Simulation Model of Causal Judgments for Physical Events</span><span class="tc-lead" aria-hidden="true"></span><span class="tc-m">Gerstenberg et al., 2021</span><span class="tc-src"><span class="tc-ns">A paper which I found by accident but interestingly provides a well-explained theory from psychology for causal judgements of physical events. Too often we err on the side of knowledge, mistaking its edge for the end</span><span class="tc-nm">paper · by Gerstenberg et al. · 2021 · added 2 Apr 2026</span></span></a>
-                <a class="tc-row" href="https://www.aeaweb.org/articles?id=10.1257/jel.20241665" target="_blank" rel="noopener"><span class="tc-t">The Economics of Attention</span><span class="tc-lead" aria-hidden="true"></span><span class="tc-m">Loewenstein &amp; Wojtowicz, 2025</span><span class="tc-src"><span class="tc-ns">A paper I somehow always come back to in gloomy days</span><span class="tc-nm">paper · by Loewenstein &amp; Wojtowicz · 2025 · added 11 Apr 2026</span></span></a>
-                <a class="tc-row" href="https://cruxevals.com/open-world-evaluations.pdf" target="_blank" rel="noopener"><span class="tc-t">Open-world evaluations for measuring frontier AI capabilities</span><span class="tc-lead" aria-hidden="true"></span><span class="tc-m">Kapoor et al., 2026</span><span class="tc-src"><span class="tc-ns">A very interesting take on how we can start testing AI capabilities beyond benchmarks.</span><span class="tc-nm">paper · by Kapoor et al. · 2026 · added 17 Apr 2026</span></span></a>
-                <a class="tc-row" data-new="2026-11-22" href="https://www.hup.harvard.edu/file/feeds/PDF/9780674302457_sample.pdf" target="_blank" rel="noopener"><span class="tc-t">The Riddle of Poetry</span><span class="tc-lead" aria-hidden="true"></span><span class="tc-m">Jorge Luis Borges, 1967</span><span class="tc-src"><span class="tc-ns">The first of Borges' Norton lectures at Harvard, free to read as a sample of <i>This Craft of Verse</i>. Absolutely incredible.</span><span class="tc-nm">lecture · by Jorge Luis Borges · 1967 · added 22 Nov 2026</span></span></a>
+                <h3>Things I found</h3>
+                <a class="tc-row" href="https://danioffline.substack.com/p/everyone-wants-to-be-a-dj-no-one" target="_blank" rel="noopener"><span class="tc-t">everyone wants to be a DJ, no one wants to dance</span><span class="tc-m">Dani Offline, 2025</span><span class="tc-src"><span class="tc-ns">A wonderful essay I have interpreted as a call to enjoy art rather than use it for the well-intentioned goal of being artists.</span><span class="tc-nm">essay · added 29 Dec 2025</span></span></a>
+                <a class="tc-row" href="https://www.newyorker.com/culture/open-questions/should-you-just-give-up" target="_blank" rel="noopener"><span class="tc-t">Should you just give up?</span><span class="tc-m">Joshua Rothman, 2024</span><span class="tc-src"><span class="tc-ns">An article that is best described by its deck: Sisyphus couldn't stop pushing his boulder — but you can.</span><span class="tc-nm">article · added 29 Dec 2025</span></span></a>
+                <a class="tc-row" href="https://www.are.na/" target="_blank" rel="noopener"><span class="tc-t">Are.na</span><span class="tc-m">various, 2014</span><span class="tc-src"><span class="tc-ns">A philosophical and design inspiration I didn't know I had until I saw it today</span><span class="tc-nm">website · added 12 Feb 2026</span></span></a>
+                <a class="tc-row" href="https://sublime.app/" target="_blank" rel="noopener"><span class="tc-t">Sublime</span><span class="tc-m">Sari Azout, 2025</span><span class="tc-src"><span class="tc-ns">A different yet familiar approach to content I encourage people to try out. Also, I wish I knew how to add those sounds after clicking</span><span class="tc-nm">website · added 12 Feb 2026</span></span></a>
+                <a class="tc-row" href="https://ape.socialcatalystlab.org/" target="_blank" rel="noopener"><span class="tc-t">Project APE (Autonomous Policy Evaluation)</span><span class="tc-m">Social Catalyst Lab (University of Zurich), 2026</span><span class="tc-src"><span class="tc-ns">One of the most interesting projects right now in the AI + social science world. I remain agnostic on what it will find, but if you pinch me I’d say it will not be able to create novel ideas, not necessarily because it is bad at doing so even with proper supervision, but because novel ideas are often papers someone decided not to try (or tried) for a variety of reasons (e.g., lack of quality data, inappropriate methods, null results), and an AI may overestimate it’s capacity to go beyond these (or simply lacks the private information of select researchers).</span><span class="tc-nm">project · added 14 Feb 2026</span></span></a>
+                <a class="tc-row" href="https://cicl.stanford.edu/papers/gerstenberg2021csm.pdf" target="_blank" rel="noopener"><span class="tc-t">A Counterfactual Simulation Model of Causal Judgments for Physical Events</span><span class="tc-m">Gerstenberg et al., 2021</span><span class="tc-src"><span class="tc-ns">A paper which I found by accident but interestingly provides a well-explained theory from psychology for causal judgements of physical events. Too often we err on the side of knowledge, mistaking its edge for the end</span><span class="tc-nm">paper · added 2 Apr 2026</span></span></a>
+                <a class="tc-row" href="https://www.aeaweb.org/articles?id=10.1257/jel.20241665" target="_blank" rel="noopener"><span class="tc-t">The Economics of Attention</span><span class="tc-m">Loewenstein &amp; Wojtowicz, 2025</span><span class="tc-src"><span class="tc-ns">A paper I somehow always come back to in gloomy days</span><span class="tc-nm">paper · added 11 Apr 2026</span></span></a>
+                <a class="tc-row" href="https://cruxevals.com/open-world-evaluations.pdf" target="_blank" rel="noopener"><span class="tc-t">Open-world evaluations for measuring frontier AI capabilities</span><span class="tc-m">Kapoor et al., 2026</span><span class="tc-src"><span class="tc-ns">A very interesting take on how we can start testing AI capabilities beyond benchmarks.</span><span class="tc-nm">paper · added 17 Apr 2026</span></span></a>
+                <a class="tc-row" data-new="2026-11-22" href="https://www.hup.harvard.edu/file/feeds/PDF/9780674302457_sample.pdf" target="_blank" rel="noopener"><span class="tc-t">The Riddle of Poetry</span><span class="tc-m">Jorge Luis Borges, 1967</span><span class="tc-src"><span class="tc-ns">The first of Borges' Norton lectures at Harvard, free to read as a sample of <i>This Craft of Verse</i>. Absolutely incredible.</span><span class="tc-nm">lecture · added 22 Nov 2026</span></span></a>
             </section>
             </div>
             <div class="tc-margin" aria-hidden="true"><div class="tc-note"></div></div>
@@ -523,42 +515,40 @@
                 <div class="tc-main">
                 <section class="tc-sec scroll-animate">
                     <h3>MSc Coursework</h3>
-                    <p class="tc-intro">During my MSc studies I have undertaken the following coursework:</p>
-                    <div class="tc-row tc-static"><span class="tc-t">Applied Regression Analysis</span><span class="tc-lead" aria-hidden="true"></span><span class="tc-m">MY452 · R</span></div>
-                    <div class="tc-row tc-static"><span class="tc-t">Causal Inference for Observational and Experimental Studies</span><span class="tc-lead" aria-hidden="true"></span><span class="tc-m">MY457 · R</span></div>
-                    <div class="tc-row tc-static"><span class="tc-t">Longitudinal Data Analysis*</span><span class="tc-lead" aria-hidden="true"></span><span class="tc-m">ST442 · R</span></div>
-                    <div class="tc-row tc-static"><span class="tc-t">Quantitative Analysis for Political Science</span><span class="tc-lead" aria-hidden="true"></span><span class="tc-m">GV481 · R</span></div>
-                    <div class="tc-row tc-static"><span class="tc-t">Game Theory for Political Science</span><span class="tc-lead" aria-hidden="true"></span><span class="tc-m">GV4C8</span></div>
-                    <div class="tc-row tc-static"><span class="tc-t">Political Economy of Inequality</span><span class="tc-lead" aria-hidden="true"></span><span class="tc-m">GV4L6</span></div>
-                    <div class="tc-row tc-static"><span class="tc-t">Political Science and Political Economy: Current Issues</span><span class="tc-lead" aria-hidden="true"></span><span class="tc-m">GV482 · R</span></div>
-                    <a class="tc-row" href="papers/msc-dissertation/"><span class="tc-t">Dissertation: “Corruption, Social Networks, and School Cheating”<span class="tc-d">Department of Government · supervised by Prof Sarah Brierley</span></span><span class="tc-lead" aria-hidden="true"></span><span class="tc-m">GV499</span></a>
-                    <div class="tc-row tc-static"><span class="tc-t">Micro and Macro Economics (for Public Policy)*</span><span class="tc-lead" aria-hidden="true"></span><span class="tc-m">PP440</span></div>
-                    <div class="tc-row tc-static"><span class="tc-t">Intro to Maths/R for Political Science*</span><span class="tc-lead" aria-hidden="true"></span><span class="tc-m">GV4L8/9</span></div>
+                    <div class="tc-row tc-static"><span class="tc-t">Applied Regression Analysis</span><span class="tc-m">MY452 · R</span></div>
+                    <div class="tc-row tc-static"><span class="tc-t">Causal Inference for Observational and Experimental Studies</span><span class="tc-m">MY457 · R</span></div>
+                    <div class="tc-row tc-static"><span class="tc-t">Longitudinal Data Analysis*</span><span class="tc-m">ST442 · R</span></div>
+                    <div class="tc-row tc-static"><span class="tc-t">Quantitative Analysis for Political Science</span><span class="tc-m">GV481 · R</span></div>
+                    <div class="tc-row tc-static"><span class="tc-t">Game Theory for Political Science</span><span class="tc-m">GV4C8</span></div>
+                    <div class="tc-row tc-static"><span class="tc-t">Political Economy of Inequality</span><span class="tc-m">GV4L6</span></div>
+                    <div class="tc-row tc-static"><span class="tc-t">Political Science and Political Economy: Current Issues</span><span class="tc-m">GV482 · R</span></div>
+                    <a class="tc-row" href="papers/msc-dissertation/"><span class="tc-t">Dissertation: “Corruption, Social Networks, and School Cheating”<span class="tc-d">Department of Government · supervised by Prof Sarah Brierley</span></span><span class="tc-m">GV499</span></a>
+                    <div class="tc-row tc-static"><span class="tc-t">Micro and Macro Economics (for Public Policy)*</span><span class="tc-m">PP440</span></div>
+                    <div class="tc-row tc-static"><span class="tc-t">Intro to Maths/R for Political Science*</span><span class="tc-m">GV4L8/9</span></div>
                     <p class="tc-foot">(* Indicates audited or non-assessed courses)</p>
                 </section>
                 <section class="tc-sec scroll-animate">
                     <h3>Skills</h3>
                     <h4 class="tc-group">Quantitative &amp; Statistical Methods</h4>
-                    <div class="tc-row tc-static"><span class="tc-t">Causal Inference (experimental &amp; observational designs)</span><span class="tc-lead" aria-hidden="true"></span><span class="tc-m">Advanced</span></div>
-                    <div class="tc-row tc-static"><span class="tc-t">Panel / Longitudinal Data Analysis</span><span class="tc-lead" aria-hidden="true"></span><span class="tc-m">Advanced</span></div>
-                    <div class="tc-row tc-static"><span class="tc-t">Cross-sectional Survey Analysis</span><span class="tc-lead" aria-hidden="true"></span><span class="tc-m">Advanced</span></div>
-                    <div class="tc-row tc-static"><span class="tc-t">Applied Regression Modelling</span><span class="tc-lead" aria-hidden="true"></span><span class="tc-m">Advanced</span></div>
-                    <div class="tc-row tc-static"><span class="tc-t">Data Cleaning &amp; Preprocessing</span><span class="tc-lead" aria-hidden="true"></span><span class="tc-m">Advanced</span></div>
-                    <div class="tc-row tc-static"><span class="tc-t">Time Series Analysis</span><span class="tc-lead" aria-hidden="true"></span><span class="tc-m">Foundational</span></div>
+                    <div class="tc-row tc-static"><span class="tc-t">Causal Inference (experimental &amp; observational designs)</span><span class="tc-m">Advanced</span></div>
+                    <div class="tc-row tc-static"><span class="tc-t">Panel / Longitudinal Data Analysis</span><span class="tc-m">Advanced</span></div>
+                    <div class="tc-row tc-static"><span class="tc-t">Cross-sectional Survey Analysis</span><span class="tc-m">Advanced</span></div>
+                    <div class="tc-row tc-static"><span class="tc-t">Applied Regression Modelling</span><span class="tc-m">Advanced</span></div>
+                    <div class="tc-row tc-static"><span class="tc-t">Data Cleaning &amp; Preprocessing</span><span class="tc-m">Advanced</span></div>
+                    <div class="tc-row tc-static"><span class="tc-t">Time Series Analysis</span><span class="tc-m">Foundational</span></div>
                     <h4 class="tc-group">Programming &amp; Software</h4>
-                    <div class="tc-row tc-static"><span class="tc-t">R / RStudio (dplyr, ggplot2, fixest, fect, did, etc.)</span><span class="tc-lead" aria-hidden="true"></span><span class="tc-m">Advanced</span></div>
-                    <div class="tc-row tc-static"><span class="tc-t">LaTeX</span><span class="tc-lead" aria-hidden="true"></span><span class="tc-m">Proficient</span></div>
-                    <div class="tc-row tc-static"><span class="tc-t">Microsoft Excel / Power BI</span><span class="tc-lead" aria-hidden="true"></span><span class="tc-m">Proficient</span></div>
-                    <div class="tc-row tc-static"><span class="tc-t">Version Control / GitHub</span><span class="tc-lead" aria-hidden="true"></span><span class="tc-m">Foundational</span></div>
-                    <div class="tc-row tc-static"><span class="tc-t">IBM SPSS</span><span class="tc-lead" aria-hidden="true"></span><span class="tc-m">Foundational</span></div>
-                    <div class="tc-row tc-static"><span class="tc-t">Adobe Photoshop</span><span class="tc-lead" aria-hidden="true"></span><span class="tc-m">Foundational</span></div>
+                    <div class="tc-row tc-static"><span class="tc-t">R / RStudio (dplyr, ggplot2, fixest, fect, did, etc.)</span><span class="tc-m">Advanced</span></div>
+                    <div class="tc-row tc-static"><span class="tc-t">LaTeX</span><span class="tc-m">Proficient</span></div>
+                    <div class="tc-row tc-static"><span class="tc-t">Microsoft Excel / Power BI</span><span class="tc-m">Proficient</span></div>
+                    <div class="tc-row tc-static"><span class="tc-t">Version Control / GitHub</span><span class="tc-m">Foundational</span></div>
+                    <div class="tc-row tc-static"><span class="tc-t">IBM SPSS</span><span class="tc-m">Foundational</span></div>
+                    <div class="tc-row tc-static"><span class="tc-t">Adobe Photoshop</span><span class="tc-m">Foundational</span></div>
                     <h4 class="tc-group">Languages</h4>
-                    <div class="tc-row tc-static"><span class="tc-t">English</span><span class="tc-lead" aria-hidden="true"></span><span class="tc-m">Native</span></div>
-                    <div class="tc-row tc-static"><span class="tc-t">Spanish</span><span class="tc-lead" aria-hidden="true"></span><span class="tc-m">Native</span></div>
+                    <div class="tc-row tc-static"><span class="tc-t">English</span><span class="tc-m">Native</span></div>
+                    <div class="tc-row tc-static"><span class="tc-t">Spanish</span><span class="tc-m">Native</span></div>
                 </section>
                 </div>
                 <aside class="tc-aside scroll-animate">
-                    <p class="tc-aside-lede">Read my complete CV for details on education, experience, and research — in the browser, in a separate window, or as a PDF.</p>
                     <div class="cv-links">
                         <a href="cv/" class="cv-link">Read CV</a>
                         <a href="cv/Lucas-Pollock-Muguruza-CV.pdf" class="cv-link-secondary" target="_blank" rel="noopener">
@@ -612,7 +602,7 @@
 
     <footer class="footer">
         <span class="footer-email">lucas-pollock[at]outlook[dot]com</span>
-        <span class="footer-info" id="footerInfo">Last updated: November 2026</span>
+        <span class="footer-info" id="footerInfo">Last updated: December 2026</span>
     </footer>
 
     <script>
@@ -763,10 +753,9 @@
         document.querySelectorAll('#ofinterest [data-built] .tc-row').forEach(card=>{
             const t=card.querySelector('.tc-t'),a=document.createElement('a');
             a.href=card.getAttribute('href');a.target='_blank';a.rel='noopener';
-            const span=document.createElement('span');span.textContent=t?t.textContent.trim():a.href;
+            const span=document.createElement('span');span.textContent=t?t.firstChild.textContent.trim():a.href;
             a.append(span);a.insertAdjacentHTML('beforeend','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>');
             a.addEventListener('click',()=>setFnavMenu(false));
-            if(tcIsNew(card))span.insertAdjacentHTML('beforeend',' <em class="fnav-new">new</em>');
             fnavSubList.append(a);
         });
         function setFnavSub(on){fnavOI.classList.toggle('open',on);fnavSubBtn.setAttribute('aria-expanded',on);fnavSubBtn.setAttribute('aria-label',on?'Hide things I built':'Show things I built')}
@@ -774,6 +763,7 @@
         if(window.matchMedia('(hover:hover)').matches){let subT;fnavOI.addEventListener('mouseenter',()=>{subT=setTimeout(()=>setFnavSub(true),140)});fnavOI.addEventListener('mouseleave',()=>clearTimeout(subT))}
         function navScroll(){
             const on=!wideNav.matches||window.scrollY>FNAV_AT,b=document.body;
+            b.classList.toggle('name-away',window.scrollY>FNAV_AT);
             if(on===b.classList.contains('fnav-on'))return;
             if(!on)setFnavMenu(false);
             b.classList.toggle('fnav-on',on);topbar.classList.toggle('away',on&&wideNav.matches);
@@ -804,10 +794,9 @@
            line, and with touch the first tap shows the note and the second follows the link. */
         const tcNarrow=window.matchMedia('(max-width:700px)');
         function tcIsNew(r){const d=r.dataset.new&&new Date(r.dataset.new+'T00:00:00');return !!d&&!isNaN(d)&&(Date.now()-d)/864e5<45}
-        document.querySelectorAll('.tc-sec').forEach(s=>{const c=s.querySelector('.tc-count');if(c)c.textContent=s.querySelectorAll('.tc-row').length});
         /* NEW — give a line data-new="YYYY-MM-DD" (the day it was added or redesigned) and it
            wears a small "new" mark for 45 days, then drops it on its own */
-        document.querySelectorAll('.tc-row[data-new]').forEach(r=>{if(tcIsNew(r)){r.classList.add('is-new');r.querySelector('.tc-t').insertAdjacentHTML('beforeend','<span class="tc-new">new</span>')}});
+        document.querySelectorAll('.tc-row[data-new]').forEach(r=>{if(tcIsNew(r)){r.classList.add('is-new');r.querySelector('.tc-t').insertAdjacentHTML('beforeend',' <span class="tc-stamp new">new</span>')}});
         /* the line's distance from the top of the contents, from layout offsets so the
            entrance slide doesn't skew it; each category's slide makes it an offsetParent
            of its own, so walk up to the contents adding each step */
@@ -817,7 +806,6 @@
             if(!note||!src)return;
             tc.querySelectorAll('.tc-row').forEach(r=>r.classList.toggle('on',r===row));
             note.innerHTML=src.innerHTML;
-            if(row.classList.contains('is-new'))note.insertAdjacentHTML('afterbegin','<span class="tc-new tc-new-note">new</span>');
             if(tcNarrow.matches){row.after(note);note.style.top='';return}
             if(note.parentNode!==margin)margin.append(note);
             note.style.top=Math.max(0,Math.min(tcPos(row,margin),margin.clientHeight-note.offsetHeight))+'px';
@@ -848,7 +836,7 @@
         window.addEventListener('hashchange',()=>{if(SECTION_IDS.includes(hashSection()))switchSection(hashSection())});
         navScroll();
 
-        let showGreeting=false,footerSwapping=false;const footerInfo=document.getElementById('footerInfo');const LAST_UPDATED='Last updated: November 2026';
+        let showGreeting=false,footerSwapping=false;const footerInfo=document.getElementById('footerInfo');const LAST_UPDATED='Last updated: December 2026';
         setInterval(()=>{if(document.hidden||footerSwapping)return;footerSwapping=true;footerInfo.classList.add('fade-out');setTimeout(()=>{footerInfo.textContent=showGreeting?LAST_UPDATED:getTimeBasedGreeting();showGreeting=!showGreeting;requestAnimationFrame(()=>requestAnimationFrame(()=>{footerInfo.classList.remove('fade-out');footerSwapping=false}))},650)},7500);
 
         document.querySelector('.ra-email-link').addEventListener('click', function(e) {

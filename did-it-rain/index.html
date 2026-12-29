@@ -55,14 +55,13 @@ body{font-family:'DM Sans',-apple-system,sans-serif;background:var(--bg);color:v
 .hero-text{position:relative;z-index:1;text-align:center;pointer-events:none}
 .hero-line-1{font-family:'Instrument Serif',Georgia,serif;font-size:5.5rem;font-weight:400;letter-spacing:-.05em;line-height:.9;color:var(--ink);opacity:0;transform:translateY(30px);transition:all .8s var(--es)}
 .hero-line-1.vis{opacity:1;transform:translateY(0)}
-.hero-line-2{font-family:'Instrument Serif',Georgia,serif;font-size:7rem;font-weight:400;font-style:italic;letter-spacing:-.05em;line-height:.85;color:var(--blue);opacity:0;transform:translateY(40px);transition:all .9s var(--es) .15s}
+.hero-line-2{font-family:'Instrument Serif',Georgia,serif;font-size:7rem;font-weight:400;letter-spacing:-.05em;line-height:.85;color:var(--blue);opacity:0;transform:translateY(40px);transition:all .9s var(--es) .15s}
 .hero-line-2.vis{opacity:1;transform:translateY(0)}
 .hero-lbl{font-family:'DM Mono',monospace;font-size:.55rem;font-weight:400;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-f);margin-bottom:1rem;opacity:0;transform:translateY(15px);transition:all .6s var(--es);display:flex;align-items:center;justify-content:center;gap:.5rem}
 .hero-lbl::before,.hero-lbl::after{content:'';width:5px;height:5px;border-radius:1px;background:var(--ink-g);display:inline-block}
 .hero-lbl.vis{opacity:1;transform:translateY(0)}
 .hero-sub{font-size:.85rem;color:var(--ink-m);margin-top:1.5rem;line-height:1.65;max-width:340px;margin-left:auto;margin-right:auto;opacity:0;transform:translateY(20px);transition:all .7s var(--es) .35s}
 .hero-sub.vis{opacity:1;transform:translateY(0)}
-.hero-sub em{font-family:'Instrument Serif',Georgia,serif;font-size:.95rem;color:var(--ink-s);font-style:italic}
 .scroll-hint{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.5rem;opacity:0;transition:opacity .6s var(--e) .8s;z-index:1}
 .scroll-hint.vis{opacity:1}
 .scroll-hint-label{font-family:'DM Mono',monospace;font-size:.5rem;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-f)}
@@ -108,7 +107,7 @@ body{font-family:'DM Sans',-apple-system,sans-serif;background:var(--bg);color:v
 .digit-roller.breathing{animation:breathe 4s ease-in-out infinite}
 @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.012)}}
 .su{display:block;font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-f);margin-top:.6rem}
-.quip{margin-top:2rem;text-align:center;font-family:'Instrument Serif',Georgia,serif;font-size:1.05rem;font-style:italic;color:var(--ink-m);line-height:1.55;padding-top:1.5rem;border-top:1px solid var(--brd);min-height:2.5em;transition:opacity .4s var(--e)}
+.quip{margin-top:2rem;text-align:center;font-family:'Instrument Serif',Georgia,serif;font-size:1.05rem;color:var(--ink-m);line-height:1.55;padding-top:1.5rem;border-top:1px solid var(--brd);min-height:2.5em;transition:opacity .4s var(--e)}
 .card-rain{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:var(--section-r);z-index:0}
 .card-drop{position:absolute;width:1.5px;background:var(--blue-p);opacity:0;border-radius:1px}
 @keyframes dropFall{0%{transform:translateY(-12px);opacity:0}8%{opacity:.4}100%{transform:translateY(80px);opacity:0}}
@@ -206,7 +205,7 @@ body{font-family:'DM Sans',-apple-system,sans-serif;background:var(--bg);color:v
 .cs-option-country{font-family:'DM Mono',monospace;font-size:.5rem;color:var(--ink-f);letter-spacing:.04em}
 .cs-option:hover .cs-option-country{color:var(--blue)}
 .cs-option.hidden{display:none}
-.cs-no-results{padding:.75rem .9rem;font-size:.72rem;color:var(--ink-f);font-style:italic;text-align:center}
+.cs-no-results{padding:.75rem .9rem;font-size:.72rem;color:var(--ink-f);text-align:center}
 /* Lite result card */
 .cs-lite{margin-top:1.25rem;display:none;animation:liteIn .5s var(--es)}
 .cs-lite.vis{display:block}
@@ -227,7 +226,7 @@ body{font-family:'DM Sans',-apple-system,sans-serif;background:var(--bg);color:v
 .cs-lite-bars{margin-top:.8rem;position:relative;z-index:1}
 .cs-lite-bars-title{font-family:'DM Mono',monospace;font-size:.48rem;color:var(--ink-f);letter-spacing:.06em;text-transform:uppercase;margin-bottom:.35rem}
 .cs-lite-bar-g{display:flex;gap:2px;align-items:flex-end;height:40px}
-.cs-lite-quip{text-align:center;font-family:'Instrument Serif',Georgia,serif;font-size:.88rem;font-style:italic;color:var(--ink-m);margin-top:.8rem;padding-top:.7rem;border-top:1px solid var(--brd);position:relative;z-index:1}
+.cs-lite-quip{text-align:center;font-family:'Instrument Serif',Georgia,serif;font-size:.88rem;color:var(--ink-m);margin-top:.8rem;padding-top:.7rem;border-top:1px solid var(--brd);position:relative;z-index:1}
 .cs-lite-loading{text-align:center;padding:1.5rem;position:relative;z-index:1}
 .cs-lite-loading .spinner{width:18px;height:18px;border-width:1.5px;margin-bottom:.5rem}
 .cs-lite-loading .load-t{font-size:.78rem}
@@ -235,16 +234,16 @@ body{font-family:'DM Sans',-apple-system,sans-serif;background:var(--bg);color:v
 /* FOOTER */
 .pf{padding:2.5rem 0 4rem;margin-top:1rem;display:flex;align-items:center;justify-content:space-between}
 .pfl{font-family:'DM Mono',monospace;font-size:.62rem;color:var(--ink-f)}.pfl a{color:var(--ink-m);text-decoration:none;transition:color .3s var(--e)}.pfl a:hover{color:var(--blue)}
-.pfr{font-family:'Instrument Serif',Georgia,serif;font-size:.78rem;font-style:italic;color:var(--ink-f)}
+.pfr{font-family:'Instrument Serif',Georgia,serif;font-size:.78rem;color:var(--ink-f)}
 .src{font-family:'DM Mono',monospace;font-size:.5rem;color:var(--ink-g);text-align:center;margin-top:.35rem}.src a{color:var(--ink-f);text-decoration:none;border-bottom:1px dotted var(--ink-g)}.src a:hover{color:var(--blue)}
 
 /* UTILITY */
 .loading{text-align:center;padding:5rem 1rem}
 .spinner{width:24px;height:24px;border:2px solid var(--ink-g);border-top-color:var(--blue);border-radius:50%;animation:spin .7s linear infinite;margin:0 auto .8rem}
 @keyframes spin{to{transform:rotate(360deg)}}
-.load-t{font-family:'Instrument Serif',Georgia,serif;font-size:.95rem;font-style:italic;color:var(--ink-f)}
+.load-t{font-family:'Instrument Serif',Georgia,serif;font-size:.95rem;color:var(--ink-f)}
 .demo-b{display:flex;align-items:center;justify-content:center;gap:.4rem;padding:.6rem 1rem;margin-bottom:1rem;background:var(--dry-w);border:1px solid var(--dry-gl);border-radius:var(--rs);font-family:'DM Mono',monospace;font-size:.6rem;color:var(--dry)}
-.demo-b em{font-style:italic;opacity:.7}
+
 #app{transition:opacity .3s var(--e)}
 #app.fading{opacity:0}
 
@@ -287,7 +286,7 @@ body{font-family:'DM Sans',-apple-system,sans-serif;background:var(--bg);color:v
             <div class="hero-lbl" id="heroLbl">weather tracker</div>
             <div class="hero-line-1" id="heroL1">did it</div>
             <div class="hero-line-2" id="heroL2">rain?</div>
-            <p class="hero-sub" id="heroSub">Tracking consecutive rainy days in London and Manchester. <em>Because someone has to keep score.</em></p>
+            <p class="hero-sub" id="heroSub">Tracking consecutive rainy days in London and Manchester. Because someone has to keep score.</p>
         </div>
         <div class="scroll-hint" id="scrollHint">
             <span class="scroll-hint-label">scroll</span>
@@ -420,7 +419,7 @@ function render(){
     var bars='';
     l30.forEach(function(p,i){var r=p!=null&&p>TH,h=r?Math.max(12,(p/mx)*100):5,it=l30d[i]===ts;var d=new Date(l30d[i]),lb=d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});var del=(i*0.02).toFixed(2);bars+='<div class="bw'+(it?' tb':'')+'"><div class="tip">'+lb+' \u00b7 '+(r?'\u{1F327}\uFE0F '+p.toFixed(1)+'mm':'\u2600\uFE0F dry')+'</div><div class="bf '+(r?'rb':'db')+(r&&p>4?' hv':'')+'" style="height:'+h+'%;animation-delay:'+del+'s"></div></div>'});
 
-    var html=(isDemo?'<div class="demo-b">\u26A0\uFE0F Preview mode \u2014 simulated data. <em>Live data loads on GitHub Pages.</em></div>':'')+
+    var html=(isDemo?'<div class="demo-b">\u26A0\uFE0F Preview mode \u2014 simulated data. Live data loads on GitHub Pages.</div>':'')+
     '<div class="section-panel mc '+(s.raining?'raining':'dry')+'" id="mainCard"><div class="mc-mood"></div>'+(s.raining?'<div class="card-rain" id="cardRain"></div>':'')+
     '<div class="live-dot" id="liveDot">live</div><div class="city-label">'+C[city].name+'</div>'+
     '<div style="text-align:center;position:relative;z-index:1"><div class="pill '+(tr?'rp':'dp')+'"><span class="pdot"></span>'+(tr?'Raining \u00b7 '+tp.toFixed(1)+'mm':'Dry right now')+'</div></div>'+
@@ -492,7 +491,7 @@ function renderCal(){
         h+='<div class="cal-st"><div class="csi"><strong>'+rainD+'</strong> rainy</div><div class="csi"><strong>'+total.toFixed(0)+'mm</strong> total</div><div class="csi"><strong>'+(dwd?Math.round(rainD/dwd*100):0)+'%</strong> of days</div></div>';con.innerHTML=h;
     }
     if(isDemo){var data={time:[],precipitation_sum:[]};for(var d=1;d<=last;d++){var ds=y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');if(ds>ts)break;data.time.push(ds);var seed=Math.sin((d*31+(m+1)*7+y)*9301)*.5+.5;data.precipitation_sum.push(seed<(city==='manchester'?.52:.45)?+((0.3+seed*8).toFixed(1)):0)}build(data)}
-    else{api(city,start,ae).then(build).catch(function(){con.innerHTML='<div style="text-align:center;padding:.75rem;font-size:.65rem;color:var(--ink-f);font-style:italic">Could not load this month.</div>'})}
+    else{api(city,start,ae).then(build).catch(function(){con.innerHTML='<div style="text-align:center;padding:.75rem;font-size:.65rem;color:var(--ink-f)">Could not load this month.</div>'})}
 }
 APP.lk=function(){
     var inp=document.getElementById('lkD'),res=document.getElementById('lkR'),btn=document.getElementById('lkB'),ds=inp.value;if(!ds)return;btn.disabled=true;btn.textContent='Checking\u2026';
@@ -501,7 +500,7 @@ APP.lk=function(){
     res.parentNode.insertBefore(shimmer,res.nextSibling);
     function rmShim(){var sh=document.querySelector('.lk-shimmer');if(sh)sh.remove()}
     function show(lp,mp){rmShim();var lr=lp>TH,mr=mp>TH,any=lr||mr;var d=new Date(ds),nice=d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});res.className='lk-res vis '+(any?'rr':'dr');res.innerHTML='<div class="res-t">'+nice+'</div><div class="res-b"><strong>London:</strong> '+(lr?'\u{1F327}\uFE0F '+lp.toFixed(1)+'mm':'\u2600\uFE0F No rain')+' \u00b7 <strong>Manchester:</strong> '+(mr?'\u{1F327}\uFE0F '+mp.toFixed(1)+'mm':'\u2600\uFE0F No rain')+'</div>';btn.disabled=false;btn.textContent='Check'}
-    function fail(){rmShim();res.className='lk-res vis';res.innerHTML='<div class="res-b" style="font-style:italic;color:var(--ink-f)">Could not fetch data for that date.</div>';btn.disabled=false;btn.textContent='Check'}
+    function fail(){rmShim();res.className='lk-res vis';res.innerHTML='<div class="res-b" style="color:var(--ink-f)">Could not fetch data for that date.</div>';btn.disabled=false;btn.textContent='Check'}
     if(isDemo){var seed=ds.split('-').reduce(function(a,b){return a+parseInt(b)},0);var rng=Math.sin(seed*9301)*.5+.5;show(rng<.45?(0.5+rng*6):0,rng<.52?(0.8+rng*7):0)}
     else{Promise.all([api('london',ds,ds),api('manchester',ds,ds)]).then(function(r){show(r[0].precipitation_sum[0]||0,r[1].precipitation_sum[0]||0)}).catch(fail)}
 };
@@ -836,7 +835,7 @@ document.querySelectorAll('.city-btn').forEach(function(b){b.addEventListener('c
                 '<div class="cs-lite-quip">\u201C'+quip(sk.raining,sk.streak)+'\u201D</div>';
 
         }).catch(function(){
-            lite.innerHTML='<div class="cs-lite-card"><div style="text-align:center;padding:1.25rem;font-size:.72rem;color:var(--ink-f);font-style:italic">Couldn\u2019t fetch data for '+ci.n+'. Try another city?</div></div>';
+            lite.innerHTML='<div class="cs-lite-card"><div style="text-align:center;padding:1.25rem;font-size:.72rem;color:var(--ink-f)">Couldn\u2019t fetch data for '+ci.n+'. Try another city?</div></div>';
         });
     }
 })();
