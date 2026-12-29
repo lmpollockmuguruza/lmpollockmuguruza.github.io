@@ -840,11 +840,16 @@
             ["some amazing coffee","coffee that actually slaps"],
             ["Literally my go-to spot.","literally my go-to, no notes."],
             ["something I find cool, and maybe you do as well,","something kinda fire,"],
+            ["Feel free to give my dissertation a look","it kinda ate ngl, have a look"],
+            ["And if you'd rather go in blind,","or if you trust me on aux,"],
+            ["If you want to have a coffee chat, reach out over","if you wanna yap over coffee, hmu on"],
             ["Working papers","still cooking"],
+            ["MSc coursework","academic weapon era"],
             ["Things I built","things i cooked"],
             ["Things I found","living in my head rent free"],
         ];
         const GENZ_STAMPS={new:'just dropped',abandoned:'flop era'};
+        const GENZ_UPDATED=['Last updated','last touched grass'];
         let writingOn=false,genzUndo=[];
         function setWriting(on){
             document.querySelectorAll('[data-writing]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.writing==='genz')===on));
@@ -857,6 +862,7 @@
                     if(last&&el.matches('p'))put(last,last.data.replace(/\.$/,''));
                 });
             }else{genzUndo.reverse().forEach(([n,v])=>{n.data=v});genzUndo=[]}
+            const fi=document.getElementById('footerInfo');fi.textContent=on?fi.textContent.replace(...GENZ_UPDATED):fi.textContent.replace(GENZ_UPDATED[1],GENZ_UPDATED[0]);
             tcRefresh();updateScrollIndicator();
         }
         document.querySelectorAll('[data-writing]').forEach(b=>b.addEventListener('click',()=>setWriting(b.dataset.writing==='genz')));
@@ -866,7 +872,7 @@
         document.getElementById('emailLink').addEventListener('click',e=>{e.preventDefault();location.href='mailto:'+['lucas-pollock',['outlook','com'].join('.')].join('@')});
 
         let showGreeting=false,footerSwapping=false;const footerInfo=document.getElementById('footerInfo');const LAST_UPDATED='Last updated: December 2026';
-        setInterval(()=>{if(document.hidden||footerSwapping)return;footerSwapping=true;footerInfo.classList.add('fade-out');setTimeout(()=>{footerInfo.textContent=showGreeting?LAST_UPDATED:getTimeBasedGreeting();showGreeting=!showGreeting;requestAnimationFrame(()=>requestAnimationFrame(()=>{footerInfo.classList.remove('fade-out');footerSwapping=false}))},650)},7500);
+        setInterval(()=>{if(document.hidden||footerSwapping)return;footerSwapping=true;footerInfo.classList.add('fade-out');setTimeout(()=>{footerInfo.textContent=showGreeting?(writingOn?LAST_UPDATED.replace(...GENZ_UPDATED):LAST_UPDATED):getTimeBasedGreeting();showGreeting=!showGreeting;requestAnimationFrame(()=>requestAnimationFrame(()=>{footerInfo.classList.remove('fade-out');footerSwapping=false}))},650)},7500);
 
     </script>
 <script>(function(){if(!('highlights' in CSS)||typeof Highlight!=='function')return;var iOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);if(!iOS)return;document.addEventListener('selectionchange',function(){var s=document.getSelection();if(!s||s.isCollapsed||!s.rangeCount){CSS.highlights.delete('selmirror');return}var h=new Highlight();for(var i=0;i<s.rangeCount;i++)h.add(s.getRangeAt(i));CSS.highlights.set('selmirror',h)})})();</script>
