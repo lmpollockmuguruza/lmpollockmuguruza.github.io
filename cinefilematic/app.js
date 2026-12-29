@@ -102,6 +102,13 @@ const DEPTH_BRIEF = {
     'Film is my life': 'obsessive, or works in film, and has seen most of it — reach for the far shelves'
 };
 
+DATA.REWATCH = ['New to me', 'Seen it is fine', 'I want a rewatch'];
+const REWATCH_BRIEF = {
+    'New to me': 'only films they haven’t seen. You can’t know for certain, so judge by how much film they’ve seen, lean away from what they’ve probably caught already, and never pick one they say here that they’ve watched',
+    'Seen it is fine': 'doesn’t mind a rewatch. Don’t hold a film back because they may have seen it; if it’s right for tonight, pick it',
+    'I want a rewatch': 'wants to go back to something. Most of the five should be films they’ve very likely seen already, and for each, say what a return visit gives them tonight that the first one couldn’t'
+};
+
 DATA.LEASH = ['Surprise me', 'Balance', 'Stick to it'];
 const LEASH_BRIEF = {
     'Surprise me': 'Read between the lines. Treat everything below as direction, not instructions. Weigh the overall mood above any single answer and feel free to surprise them: a great unexpected pick beats a literal one.',
@@ -168,7 +175,7 @@ const DEFAULT_STATE = {
     proximity: 50, darkness: 50, endings: '',
     lastFilm: '', lastDir: '', bounced: '',
     still: '', textures: [],
-    runtime: '', company: '', subtitles: 'ok', depth: '',
+    runtime: '', company: '', subtitles: 'ok', depth: '', rewatch: '',
     leash: 'Surprise me', avoid: [], note: ''
 };
 const SAVE_KEY = 'cinefilematic.v5';
@@ -337,7 +344,7 @@ const ANSWERED = {
     4: s => s.proximity !== 50 || s.darkness !== 50 || !!s.endings,
     5: s => !!(s.lastFilm.trim() || s.bounced.trim() || s.lastDir),
     6: s => !!(s.still || s.textures.length),
-    7: s => !!(s.runtime || s.company || s.depth || s.subtitles === 'no'),
+    7: s => !!(s.runtime || s.company || s.depth || s.rewatch || s.subtitles === 'no'),
     8: s => !!(s.avoid.length || s.note.trim() || s.leash !== DEFAULT_STATE.leash)
 };
 
@@ -377,7 +384,9 @@ function buildMarkdown() {
     p(`Read the whole brief first and form one impression of this person and their evening, the way a friend would across a table rather than working through a checklist. Then choose **exactly five films** for tonight, plus one clearly marked wildcard.`);
     p(
         `- **Open with a reading.** Start with one italic sentence interpreting the evening (*"Tonight reads like…"*). Not a summary of their answers but a reading of them. If you've got them wrong, this is how they'll correct you.`,
-        `- **Skip the obvious ten.** Privately note the first ten titles this brief brings to mind. Every brief like this falls toward them. At most one of your five may come from that list, and only if it really is the right film.`,
+        s.rewatch === 'I want a rewatch'
+            ? `- **Familiar, not automatic.** They want a rewatch, so well-known films are welcome, even where another line here steers away from them. Still choose each one for this evening, not because it tops every list.`
+            : `- **Skip the obvious ten.** Privately note the first ten titles this brief brings to mind. Every brief like this falls toward them. At most one of your five may come from that list, and only if it really is the right film.`,
         `- **Hold the contradictions.** Mixed signals describe a register, not confusion. Don't average them away. Find films that hold both ends, or split the five and say so.`,
         `- **Favour films that came from somewhere.** Particular, personal films that still land with anyone. When torn between two, pick that one.`,
         `- **Hard vs soft.** Runtime, who's watching, subtitles and the hard no's are hard limits. Everything else is weather, not law.`,
@@ -436,6 +445,7 @@ function buildMarkdown() {
     if (s.company) room.push(`- Watching: ${COMPANY_BRIEF[s.company]}`);
     room.push(`- Subtitles: ${s.subtitles === 'no' ? 'rather not tonight' : 'happy to read'}`);
     if (s.depth) room.push(`- How much film they've seen: ${DEPTH_BRIEF[s.depth]}`);
+    if (s.rewatch) room.push(`- Films they've already seen: ${REWATCH_BRIEF[s.rewatch]}`);
     section(`**The practical bit**`, room);
 
     if (s.avoid.length) p(`**Hard no's** *(honour these exactly)*`, `- ${s.avoid.join(', ')}`);
