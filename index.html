@@ -109,8 +109,8 @@
         .fnav-btn i::before{top:1px}.fnav-btn i::after{top:7.5px}
         body.fnav-menu .fnav-btn i::before{top:4.25px;transform:rotate(45deg)}
         body.fnav-menu .fnav-btn i::after{top:4.25px;transform:rotate(-45deg)}
-        .fnav-panel{position:absolute;top:calc(100% + 8px);left:0;right:0;padding:16px 20px 18px;background:var(--fnav-bg);backdrop-filter:blur(var(--glass-blur)) saturate(1.4);-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(1.4);border:1px solid var(--fnav-rule);border-radius:6px;box-shadow:0 18px 40px -16px rgba(0,0,0,.35);max-height:calc(100vh - 110px);overflow-y:auto;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .2s var(--ease),transform .3s var(--ease-spring),visibility 0s .3s}
-        body.fnav-menu .fnav-panel{opacity:1;visibility:visible;transform:none;transition:opacity .2s var(--ease),transform .3s var(--ease-spring)}
+        .fnav-panel{position:absolute;top:calc(100% + 8px);left:0;right:0;padding:16px 20px 18px;background:var(--fnav-bg);backdrop-filter:blur(var(--glass-blur)) saturate(1.4);-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(1.4);border:1px solid var(--fnav-rule);border-radius:6px;box-shadow:0 18px 40px -16px rgba(0,0,0,.35);max-height:calc(100vh - 110px);overflow-y:auto;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-8px);transition:opacity .2s var(--ease),transform .3s var(--ease-spring),visibility 0s .3s}
+        body.fnav-menu .fnav-panel{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition:opacity .2s var(--ease),transform .3s var(--ease-spring)}
         .fnav-links{display:flex;flex-direction:column}
         .fnav-links a[data-section]{display:flex;align-items:center;min-height:46px;font-family:'EB Garamond',Georgia,serif;font-size:1.35rem;font-weight:400;color:var(--ink);text-decoration:none;transition:color var(--transition)}
         .fnav-links a[data-section]:hover,.fnav-links a[data-section].active{color:var(--burgundy)}
@@ -743,6 +743,7 @@
         document.getElementById('emailLink').addEventListener('click',e=>{e.preventDefault();location.href='mailto:'+['lucas-pollock',['outlook','com'].join('.')].join('@')});
 
         let showGreeting=false,footerSwapping=false;const footerInfo=document.getElementById('footerInfo');const LAST_UPDATED='Last updated: December 2026';
+        function getTimeBasedGreeting(){const h=new Date().getHours();if(h>=5&&h<12)return"Good morning";if(h>=12&&h<18)return"Good afternoon";return"Good evening"}
         setInterval(()=>{if(document.hidden||footerSwapping)return;footerSwapping=true;footerInfo.classList.add('fade-out');setTimeout(()=>{footerInfo.textContent=showGreeting?(writingOn?LAST_UPDATED.replace(...GENZ_UPDATED):LAST_UPDATED):getTimeBasedGreeting();showGreeting=!showGreeting;requestAnimationFrame(()=>requestAnimationFrame(()=>{footerInfo.classList.remove('fade-out');footerSwapping=false}))},650)},7500);
 
     </script>
