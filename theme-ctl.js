@@ -39,9 +39,10 @@
         'theme-ctl .ctl-mode button{height:30px;padding:0;border-radius:3px;font-size:.75rem;color:var(--ctl-soft);transition:background .3s,color .3s}',
         'theme-ctl .ctl-mode button:hover{color:var(--ink)}',
         'theme-ctl .ctl-mode button[aria-pressed=true]{background:var(--ink);color:var(--bg)}',
-        /* laid flat: three equal chips, with the switch the same width below */
+        /* laid flat: three equal chips, with the switch the same width below. Visibility is
+           inherited, so the buttons can't be tapped while the panel holding them is closed */
         'theme-ctl[flat] .ctl-btn,theme-ctl[flat] small{display:none}',
-        'theme-ctl[flat] .ctl-menu{position:static;width:auto;padding:0;border:0;background:none;box-shadow:none;opacity:1;visibility:visible;transform:none;transition:none}',
+        'theme-ctl[flat] .ctl-menu{position:static;width:auto;padding:0;border:0;background:none;box-shadow:none;opacity:1;visibility:inherit;transform:none;transition:none}',
         'theme-ctl[flat] .ctl-schemes{grid-template-columns:repeat(3,1fr);gap:8px}',
         'theme-ctl[flat] .ctl-schemes button{justify-content:center;gap:8px;height:42px;padding:0 6px;border:1px solid var(--ctl-line)}',
         'theme-ctl[flat] .ctl-schemes button[aria-pressed=true]{border-color:var(--burgundy)}',
