@@ -374,7 +374,7 @@
                 <p class="scroll-animate">I am also an <a href="https://www.lse.ac.uk/study-at-lse/graduate/msc-political-science-political-science-and-political-economy" target="_blank">MSc in Political Science and Political Economy</a> graduate from the London School of Economics, where I finished with the second best overall and dissertation. Feel free to give my dissertation a look <a href="papers/msc-dissertation/">here</a> :)</p>
                 <p class="scroll-animate">Here you'll find examples of my projects and other things I find interesting. You can also check my latest CV, updated July 2026, <a href="cv/">here</a>.</p>
                 <p class="scroll-animate">Outside PUBLIC, I love talking about causal inference, corruption, and inequality. Super fun, I know.</p>
-                <p class="scroll-animate">I also love movies. I'm writing a short one called Distractions, about two people working out, too late, why they didn't work out. Check out my <a href="https://letterboxd.com/LucasPollock/" target="_blank">Letterboxd</a> for my film diary, or my playlist, <a href="https://open.spotify.com/playlist/6bJhVqSw0TZwtVDpK2ADuU" target="_blank" rel="noopener">music that will make you look cool if they ask you on the street "what are you listening to?"</a> And if you'd rather go in blind, <a href="https://open.spotify.com/album/7bvmGyFDwpHNRRRZJ0AHvn" target="_blank" rel="noopener" id="blindPick">press play on this</a>.</p>
+                <p class="scroll-animate"><a href="i-love-movies/" id="moviesLink">I also love movies</a>. I'm writing a short one called Distractions, about two people working out, too late, why they didn't work out. Check out my <a href="https://letterboxd.com/LucasPollock/" target="_blank">Letterboxd</a> for my film diary, or my playlist, <a href="https://open.spotify.com/playlist/6bJhVqSw0TZwtVDpK2ADuU" target="_blank" rel="noopener">music that will make you look cool if they ask you on the street "what are you listening to?"</a> And if you'd rather go in blind, <a href="https://open.spotify.com/album/7bvmGyFDwpHNRRRZJ0AHvn" target="_blank" rel="noopener" id="blindPick">press play on this</a>.</p>
                 <p class="scroll-animate">If you want to have a coffee chat, reach out over <a href="#" id="emailLink">email</a> or <a href="https://www.linkedin.com/in/lucaspollockmuguruza/" target="_blank" rel="noopener">LinkedIn</a>. If you're ever around Madrid and want to have some amazing coffee, check out <a href="https://maps.app.goo.gl/cWE8EDyQ6fisvV6b8" target="_blank" rel="noopener">Santa Kafeina</a>. Literally my go-to spot. If you want to explore the city like I do, check out <a href="https://maps.app.goo.gl/kQD3MBSTw4hMeN2aA" target="_blank" rel="noopener">this list</a> I'm always adding to, with places I've loved or want to try, mostly in Madrid and London.</p>
                 <p class="scroll-animate">Oh, and if you want to try something I find cool, and maybe you do as well, <a href="#" id="paletteOpen">click here</a>.</p>
             </div>
@@ -422,6 +422,7 @@
             <div class="tc-main">
             <section class="tc-sec scroll-animate" data-built>
                 <h3>Things I built</h3>
+                <a class="tc-row" data-new="2026-12-30" href="https://lmpollockmuguruza.github.io/i-love-movies/" target="_blank" rel="noopener"><span class="tc-t">I love movies</span><span class="tc-lead" aria-hidden="true"></span><span class="tc-m">added 30 Dec 2026</span><span class="tc-src"><span class="tc-ns">A cute lil game where you are asked to find the intruder, with a bunch of hidden easter eggs for movie fans. I love using AI for these cute lil things.</span></span></a>
                 <a class="tc-row" data-new="2026-11-22" href="https://lmpollockmuguruza.github.io/cinefilematic/" target="_blank" rel="noopener"><span class="tc-t">Cinefilematic</span><span class="tc-lead" aria-hidden="true"></span><span class="tc-m">redesigned 22 Nov 2026</span><span class="tc-src"><span class="tc-ns">A fun side-project that tries to combine my love for film with vibe-coding quizzes</span><span class="tc-nm">Added 2 Jun 2026</span></span></a>
                 <a class="tc-row" href="https://lmpollockmuguruza.github.io/gallery/" target="_blank" rel="noopener"><span class="tc-t">Gallery</span><span class="tc-lead" aria-hidden="true"></span><span class="tc-m">added 12 Feb 2026</span><span class="tc-src"><span class="tc-ns">A gallery of my own pictures with a scrolling and visualisation idea that helps you actually look at pictures rather than scroll past them</span></span></a>
                 <a class="tc-row" href="https://lmpollockmuguruza.github.io/architecture/" target="_blank" rel="noopener"><span class="tc-t">Architecture</span><span class="tc-lead" aria-hidden="true"></span><span class="tc-m">added 7 Feb 2026</span><span class="tc-src"><span class="tc-ns">An unprincipled idea of what I think architecture should be (or at least from what my eyes have seen)</span></span></a>
@@ -707,7 +708,7 @@
         const GENZ=[
             ["Hey!","heyyy"],
             ["Super fun, I know.","super fun ik 💀"],
-            ["I also love movies.","i'm also lowkey obsessed with movies."],
+            ["I also love movies","i'm also lowkey obsessed with movies"],
             ["some amazing coffee","coffee that actually slaps"],
             ["Literally my go-to spot.","literally my go-to, no notes."],
             ["something I find cool, and maybe you do as well,","something kinda fire,"],
@@ -738,6 +739,36 @@
         }
         document.querySelectorAll('[data-writing]').forEach(b=>b.addEventListener('click',()=>setWriting(b.dataset.writing==='genz')));
         setWriting(SitePalette.genzSaved());
+
+        /* I ALSO LOVE MOVIES: the page scrolls up and out until only bare paper is left, and
+           the game (i-love-movies/) opens on that same paper, where a stage crew builds the
+           street. "getin" tells it to, and which paper to start on. Without motion, with a new
+           tab, or from anywhere else, it is an ordinary link to the finished street. */
+        {
+            const link=document.getElementById('moviesLink');let flight=null,warm=false;
+            const warmUp=()=>{if(warm)return;warm=true;fetch(link.href).catch(()=>{warm=false})};
+            ['pointerenter','focus','touchstart'].forEach(n=>link.addEventListener(n,warmUp,{passive:true}));
+            link.addEventListener('click',e=>{
+                if(reduceMotion||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||!document.body.animate)return;
+                e.preventDefault();if(flight)return;warmUp();
+                /* the bars step aside, then the page travels far enough for its last line to clear the top */
+                const page=document.querySelector('.page'),far=Math.max(innerHeight,page.getBoundingClientRect().bottom)+40;
+                document.documentElement.style.overflow='hidden';
+                flight=[page.animate({translate:['0 0','0 '+-far+'px']},{duration:Math.min(1500,700+far*.35),easing:'cubic-bezier(.6,0,.85,.7)',fill:'forwards'})];
+                [['.topbar',-1],['.fnav',-1],['.scroll-indicator',-1],['.footer',1]].forEach(([q,d])=>flight.push(document.querySelector(q).animate({translate:['0 0','0 '+d*140+'px']},{duration:450,easing:'cubic-bezier(.5,0,.75,0)',fill:'forwards'})));
+                flight.push(document.querySelector('.ambient').animate({opacity:[1,0]},{duration:600,fill:'forwards'}));
+                flight[0].finished.then(()=>{
+                    try{sessionStorage.setItem('getin',getComputedStyle(document.body).backgroundColor)}catch(err){}
+                    location.href=link.href;
+                }).catch(()=>{});
+            });
+            /* coming back with the back button, the page scrolls down into place again */
+            window.addEventListener('pageshow',e=>{
+                if(!e.persisted||!flight)return;const f=flight;flight=null;
+                document.documentElement.style.overflow='';
+                f.forEach(a=>{a.updatePlaybackRate(-1.6);a.play();a.finished.then(()=>a.cancel()).catch(()=>{})});
+            });
+        }
 
         /* the address is put together on click, so it isn't sitting in the page for scrapers */
         document.getElementById('emailLink').addEventListener('click',e=>{e.preventDefault();location.href='mailto:'+['lucas-pollock',['outlook','com'].join('.')].join('@')});
