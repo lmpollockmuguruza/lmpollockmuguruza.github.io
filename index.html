@@ -68,18 +68,6 @@
         ::highlight(selmirror){background-color:var(--selection,var(--burgundy));color:var(--bg)}
         ::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--ink-2);border-radius:3px}::-webkit-scrollbar-thumb:hover{background:var(--burgundy)}
 
-        /* LOADING */
-        .loading-screen{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;background:var(--bg);transition:opacity .8s var(--ease),visibility .8s var(--ease),background-color .6s var(--ease)}
-        .loading-screen.hidden{opacity:0;visibility:hidden;pointer-events:none}
-        .loading-screen.flying{background-color:transparent;pointer-events:none}
-        .loading-screen.skipped{transition-duration:.3s}
-        .loading-text{transition:opacity .4s var(--ease)}
-        .loading-screen.flying .loading-text{opacity:0}
-        .intro-mark{--lpm-size:120px;--lpm-ink:var(--ink);--lpm-dot:var(--burgundy);display:block;width:var(--lpm-size);height:var(--lpm-size);margin:0 auto 1.6rem;opacity:0;animation:fadeUp .6s var(--ease-spring) forwards}
-        .loading-content{text-align:center}
-        .greeting{font-family:'EB Garamond',Georgia,serif;font-size:2.8rem;font-weight:400;color:var(--ink);opacity:0;animation:fadeUp .8s var(--ease-spring) .1s forwards}
-        .loading-name{font-family:'DM Sans',sans-serif;font-size:.82rem;font-weight:400;color:var(--burgundy);letter-spacing:.04em;opacity:0;animation:fadeUp .6s var(--ease-spring) .35s forwards;margin-top:.75rem}
-
         /* SCROLL INDICATOR */
         .scroll-indicator{position:fixed;top:0;left:0;right:0;height:2px;z-index:200;background:linear-gradient(90deg,var(--burgundy),var(--burgundy-soft));transform-origin:left;transform:scaleX(0);transition:transform .2s var(--ease)}
 
@@ -219,7 +207,7 @@
         .tc-row:focus-visible{outline:2px solid var(--burgundy);outline-offset:3px;border-radius:2px}
         /* the note's source text: read by screen readers with the link, shown in the margin */
         .tc-src{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
-        .tc-more{display:inline-flex;align-items:center;gap:.4rem;margin-top:.6rem;font-size:.76rem;font-weight:500;color:var(--burgundy);text-decoration:none;letter-spacing:.02em}
+        .tc-more{display:flex;width:fit-content;align-items:center;gap:.4rem;margin-top:.6rem;font-size:.76rem;font-weight:500;color:var(--burgundy);text-decoration:none;letter-spacing:.02em}
         .tc-more::after{content:'→';transition:transform .3s var(--ease-spring)}
         .tc-more:hover{color:var(--burgundy-soft)}
         .tc-more:hover::after{transform:translateX(4px)}
@@ -313,28 +301,17 @@
             /* small beside the name, the portrait is cropped in to the face */
             body:not(.on-about) .profile-img{transform:scale(2.1);transform-origin:46% 47%}
             .profile-text h1{font-size:1.6rem}
-            .on-about .profile-hero{padding:5rem 0 1.5rem;border-bottom:0;flex-flow:column nowrap;align-items:flex-start;justify-content:center;gap:1.25rem;min-height:calc(100svh - 8.5rem)}
+            .on-about .profile-hero{padding:6rem 0 1.5rem;border-bottom:0;flex-flow:column nowrap;align-items:flex-start;gap:1.25rem}
             .on-about .profile-photo{width:66.667%;aspect-ratio:4/5;min-height:220px;max-height:calc(100svh - 22.8rem)}
             .on-about .profile-text{flex:none}
             .on-about #about{padding-top:0}
             .content-section{padding-bottom:calc(7rem + env(safe-area-inset-bottom))}
             .footer{padding:.6rem 1.5rem calc(.6rem + env(safe-area-inset-bottom));flex-direction:column;gap:.15rem;text-align:center}
         }
-        @media(max-width:480px){.greeting{font-size:2.2rem}.intro-mark{--lpm-size:100px}}
         @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}.ambient-orb{animation:none!important}}
     </style>
 </head>
 <body class="on-about">
-    <div class="loading-screen" id="loadingScreen">
-        <div class="loading-content">
-            <lpm-mark class="intro-mark" id="introMark" trigger="none" weight="5" aria-hidden="true"></lpm-mark>
-            <div class="loading-text">
-                <h1 class="greeting" id="greeting">Good evening</h1>
-                <p class="loading-name">Welcome to Lucas' portfolio</p>
-            </div>
-        </div>
-    </div>
-
     <div class="ambient"><div class="ambient-orb"></div><div class="ambient-orb"></div><div class="ambient-orb"></div></div>
     <div class="scroll-indicator" id="scrollIndicator"></div>
 
@@ -391,7 +368,8 @@
         <section id="about" class="content-section active">
             <h2><span class="reink">About</span></h2>
             <div class="about-content">
-                <p class="scroll-animate">Hey!<br>I'm Lucas.</p>
+                <p class="scroll-animate">Hey!</p>
+                <p class="scroll-animate">I'm Lucas.</p>
                 <p class="scroll-animate">Since January 2026, I am an Associate within the Commercial, Spend, and Impact team at <a href="https://www.public.io/" target="_blank">PUBLIC, a Solita company</a>. For a short write-up of my first year, read <a href="one-year-at-public/">here</a>.</p>
                 <p class="scroll-animate">I am also an <a href="https://www.lse.ac.uk/study-at-lse/graduate/msc-political-science-political-science-and-political-economy" target="_blank">MSc in Political Science and Political Economy</a> graduate from the London School of Economics, where I finished with the second best overall and dissertation. Feel free to give my dissertation a look <a href="papers/msc-dissertation/">here</a> :)</p>
                 <p class="scroll-animate">Here you'll find examples of my projects and other things I find interesting. You can also check my latest CV, updated July 2026, <a href="cv/">here</a>.</p>
@@ -519,56 +497,8 @@
     </footer>
 
     <script>
-        function getTimeBasedGreeting(){const h=new Date().getHours();if(h>=5&&h<12)return"Good morning";if(h>=12&&h<18)return"Good afternoon";return"Good evening"}
-        document.getElementById('greeting').textContent=getTimeBasedGreeting();
-
-        /* WELCOME — on the first visit of a session the mark plays L → P → M → circle,
-           then flies up into the header slot as the screen clears. Later visits get the
-           short greeting. Click or any key skips; if a step stalls (6s for the show,
-           2s for the flight) the screen goes regardless. */
-        const loadingScreen=document.getElementById('loadingScreen'),introMark=document.getElementById('introMark'),headerMark=document.getElementById('headerMark');
+        const headerMark=document.getElementById('headerMark');
         const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        let introDone=false,introSafety=setTimeout(endIntro,6000);
-        function endIntro(skipped){
-            if(introDone)return;introDone=true;clearTimeout(introSafety);
-            introMark.getAnimations().forEach(a=>a.cancel());
-            headerMark.style.opacity='';introMark.style.visibility='hidden';
-            if(skipped===true)loadingScreen.classList.add('skipped');
-            loadingScreen.classList.add('hidden');
-            loadingScreen.removeEventListener('click',skipIntro);window.removeEventListener('keydown',skipIntro);
-        }
-        function skipIntro(){endIntro(true)}
-        loadingScreen.addEventListener('click',skipIntro);window.addEventListener('keydown',skipIntro);
-        /* FLIP the big mark into the header mark's place, thickening the stroke as it
-           shrinks so it lands at the header's weight. No flight when the top bar is
-           hidden (phones) or motion is reduced: the screen just fades. */
-        async function flyToHeader(){
-            const b=headerMark.getBoundingClientRect();
-            if(reduceMotion||!b.width)return;
-            const a=introMark.getBoundingClientRect();
-            const dx=(b.left+b.width/2)-(a.left+a.width/2),dy=(b.top+b.height/2)-(a.top+a.height/2),s=b.width/a.width;
-            const w0=+introMark.getAttribute('weight')||5,w1=+headerMark.getAttribute('weight')||8,t0=performance.now(),D=700;
-            headerMark.style.opacity='0';
-            loadingScreen.classList.add('flying');
-            (function grow(now){const u=Math.min(1,(now-t0)/D);introMark.setAttribute('weight',(w0+(w1-w0)*u).toFixed(2));if(u<1&&!introDone)requestAnimationFrame(grow)})(t0);
-            const anim=introMark.animate([{transform:'translate(0,0) scale(1)'},{transform:`translate(${dx}px,${dy}px) scale(${s})`}],{duration:D,easing:'cubic-bezier(0.16,1,0.3,1)',fill:'forwards'});
-            await anim.finished;
-        }
-        const pageLoaded=document.readyState==='complete'?Promise.resolve():new Promise(r=>window.addEventListener('load',r,{once:true}));
-        let introSeen=false;try{introSeen=sessionStorage.getItem('introSeen')==='1'}catch(e){}
-        if(introSeen){pageLoaded.then(()=>setTimeout(endIntro,1500))}
-        else Promise.all([customElements.whenDefined('lpm-mark'),pageLoaded]).then(async()=>{
-            if(introDone)return;
-            clearTimeout(introSafety);introSafety=setTimeout(endIntro,6000);
-            try{sessionStorage.setItem('introSeen','1')}catch(e){}
-            await new Promise(r=>setTimeout(r,250));
-            if(introDone)return;
-            await introMark.play({speed:1.55});
-            if(introDone)return;
-            /* the show itself runs ~5s; give the flight its own allowance */
-            clearTimeout(introSafety);introSafety=setTimeout(endIntro,2000);
-            await flyToHeader();
-        }).catch(()=>{}).finally(()=>endIntro());
 
         /* YOUR MODE — custom palette. The colours themselves live in palette.js,
            which every page sharing this scheme loads, so a choice made here
